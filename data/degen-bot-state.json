@@ -16,16 +16,22 @@
       "pickLiq": 33441.68,
       "peak": 0.0001507,
       "last": {
-        "price": 0.0001507,
-        "liq": 33441.68,
-        "mcap": 150472
+        "price": 0.00002828,
+        "liq": 13832.39,
+        "mcap": 28233,
+        "at": 1797936714388
       },
       "score": 81,
       "base": {
         "creatorBal": 0,
         "top10": 18.151929825288388
       },
-      "status": "mon"
+      "status": "sell",
+      "sent": {
+        "liq": 1797936714388,
+        "peak": 1797936714388,
+        "pick": 1797936714388
+      }
     },
     {
       "key": "solana:5pjp7eybnhbpw9mr97ogccpmrkmqhhvi3shdq2ijpump",
@@ -39,10 +45,10 @@
       "pickLiq": 23204.64,
       "peak": 0.0001372,
       "last": {
-        "price": 0.000001104,
-        "liq": 1164.87,
-        "mcap": 1105,
-        "at": 1797911398764
+        "price": 0.000001086,
+        "liq": 1146.56,
+        "mcap": 1087,
+        "at": 1797936714636
       },
       "score": 92,
       "base": {
@@ -51,9 +57,9 @@
       },
       "status": "sell",
       "sent": {
-        "liq": 1797911398764,
-        "peak": 1797911398764,
-        "pick": 1797911398764
+        "liq": 1797936714636,
+        "peak": 1797936714636,
+        "pick": 1797936714636
       }
     },
     {
@@ -68,10 +74,10 @@
       "pickLiq": 10781.08,
       "peak": 0.00003038,
       "last": {
-        "price": 0.00001372,
-        "liq": 6803.87,
-        "mcap": 13722,
-        "at": 1797911399122
+        "price": 0.00001135,
+        "liq": 6088.58,
+        "mcap": 11360,
+        "at": 1797936714881
       },
       "score": 78,
       "base": {
@@ -80,9 +86,9 @@
       },
       "status": "sell",
       "sent": {
-        "liq": 1797911399122,
-        "peak": 1797911399122,
-        "pick": 1797911399122
+        "liq": 1797936714881,
+        "peak": 1797936714881,
+        "pick": 1797936714881
       }
     },
     {
@@ -97,10 +103,10 @@
       "pickLiq": 91134.16,
       "peak": 0.0009921,
       "last": {
-        "price": 0.000001852,
-        "liq": 2304.79,
-        "mcap": 1853,
-        "at": 1797911399300
+        "price": 0.000001772,
+        "liq": 2229.57,
+        "mcap": 1772,
+        "at": 1797936715136
       },
       "score": 78,
       "base": {
@@ -109,9 +115,9 @@
       },
       "status": "sell",
       "sent": {
-        "liq": 1797911399300,
-        "peak": 1797911399300,
-        "pick": 1797911399300
+        "liq": 1797936715136,
+        "peak": 1797936715136,
+        "pick": 1797936715136
       }
     },
     {
@@ -126,10 +132,10 @@
       "pickLiq": 31984.85,
       "peak": 0.0002017,
       "last": {
-        "price": 0.0000215,
-        "liq": 11635.77,
-        "mcap": 21468,
-        "at": 1797911399479
+        "price": 0.00001841,
+        "liq": 10624.8,
+        "mcap": 18382,
+        "at": 1797936715376
       },
       "score": 80,
       "base": {
@@ -138,9 +144,9 @@
       },
       "status": "sell",
       "sent": {
-        "peak": 1797911399479,
-        "pick": 1797911399479,
-        "liq": 1797911399479
+        "peak": 1797936715376,
+        "pick": 1797936715376,
+        "liq": 1797936715376
       }
     },
     {
@@ -155,10 +161,10 @@
       "pickLiq": 22363.73,
       "peak": 0.0001207,
       "last": {
-        "price": 0.00001468,
-        "liq": 8087.59,
-        "mcap": 14241,
-        "at": 1797911399661
+        "price": 0.000009251,
+        "liq": 6553.07,
+        "mcap": 8974,
+        "at": 1797936715645
       },
       "score": 87,
       "base": {
@@ -167,10 +173,10 @@
       },
       "status": "sell",
       "sent": {
-        "dev": 1797911399961,
-        "liq": 1797911399961,
-        "peak": 1797911399961,
-        "pick": 1797911399961
+        "dev": 1797936716096,
+        "liq": 1797936716096,
+        "peak": 1797936716096,
+        "pick": 1797936716096
       }
     },
     {
@@ -185,21 +191,21 @@
       "pickLiq": 21538.53,
       "peak": 0.0001126,
       "last": {
-        "price": 0.000001178,
-        "liq": 1271.44,
-        "mcap": 1178,
-        "at": 1797911400161
+        "price": 0.000001133,
+        "liq": 1225.81,
+        "mcap": 1134,
+        "at": 1797936716336
       },
       "score": 92,
       "base": {
         "creatorBal": 0,
         "top10": 7.837567309269315
       },
-      "status": "sell",
+      "status": "done",
       "sent": {
-        "liq": 1797911400161,
-        "peak": 1797911400161,
-        "pick": 1797911400161
+        "liq": 1797936716336,
+        "peak": 1797936716336,
+        "pick": 1797936716336
       }
     },
     {
@@ -734,6 +740,8 @@
     "base:0xaf804c67c1809deb5866772838672c99b47f0701",
     "solana:gpqdtzyroawvcweqkgc6mgvjuy2s1g1xase1lvoepump",
     "solana:47qrs2lt6xf5ehxxxctphjzudjp3fyzmkcaut4uapump",
-    "solana:2cjkcvc2jwjaylue2lu9wlvkcrc8qukminwvjmj5pump"
+    "solana:2cjkcvc2jwjaylue2lu9wlvkcrc8qukminwvjmj5pump",
+    "solana:3l7qlv2thbq67jrducgg9gyzjbqv4s8dnbytnuqapump",
+    "solana:83dj7mgtxmks9d7vo4zxve7d8vzykcpef48jrfsgpump"
   ]
 }
