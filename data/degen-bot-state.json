@@ -5,6 +5,29 @@
   ],
   "picks": [
     {
+      "key": "solana:3gshjsyxewdejmyfqwkab24jlkafuimkk5qlbhw7w5wd",
+      "chain": "solana",
+      "address": "3gSHjSYxeWdEJmyFqwkab24jLKAFUimkK5QLbHW7W5WD",
+      "symbol": "BAT",
+      "name": "Bonk Bat",
+      "url": "https://dexscreener.com/solana/h5qs3oxy9mkztedxhuekgai34mennupzwns48cdwdslk",
+      "pickedAt": 1798229084360,
+      "pickPrice": 0.00008075,
+      "pickLiq": 18780.24,
+      "peak": 0.00008075,
+      "last": {
+        "price": 0.00008075,
+        "liq": 18780.24,
+        "mcap": 80752
+      },
+      "score": 72,
+      "base": {
+        "creatorBal": 0,
+        "top10": 28.980283473555218
+      },
+      "status": "mon"
+    },
+    {
       "key": "solana:ftd7egndbcfkzsdqmznjmv7waeolqhr7evqm7lxmpump",
       "chain": "solana",
       "address": "FTd7eGndbcfKzSdqMZNjmv7waeoLQHr7evQm7LXMpump",
@@ -16,16 +39,23 @@
       "pickLiq": 15790.09,
       "peak": 0.0000622,
       "last": {
-        "price": 0.0000622,
-        "liq": 15790.09,
-        "mcap": 62113
+        "price": 0.00002776,
+        "liq": 10523.43,
+        "mcap": 27720,
+        "at": 1798229081366
       },
       "score": 79,
       "base": {
         "creatorBal": 640036937646,
         "top10": 19.47366866958152
       },
-      "status": "mon"
+      "status": "sell",
+      "sent": {
+        "liq": 1798229081667,
+        "peak": 1798229081667,
+        "pick": 1798229081667,
+        "dev": 1798229081667
+      }
     },
     {
       "key": "solana:hc2htqkg3yungumlhdem3trxp4h222x6rfdbtg2vpump",
@@ -39,10 +69,10 @@
       "pickLiq": 16787.4,
       "peak": 0.00007242,
       "last": {
-        "price": 0.000008983,
-        "liq": 5663.88,
-        "mcap": 8984,
-        "at": 1798209321409
+        "price": 0.00000927,
+        "liq": 5750.86,
+        "mcap": 9270,
+        "at": 1798229081857
       },
       "score": 79,
       "base": {
@@ -51,9 +81,9 @@
       },
       "status": "sell",
       "sent": {
-        "liq": 1798209321409,
-        "peak": 1798209321409,
-        "pick": 1798209321409
+        "liq": 1798229081857,
+        "peak": 1798229081857,
+        "pick": 1798229081857
       }
     },
     {
@@ -68,10 +98,10 @@
       "pickLiq": 88390.47,
       "peak": 0.001029,
       "last": {
-        "price": 0.000001608,
-        "liq": 1942.52,
-        "mcap": 1608,
-        "at": 1798209321616
+        "price": 0.000001645,
+        "liq": 1973.54,
+        "mcap": 1645,
+        "at": 1798229082037
       },
       "score": 81,
       "base": {
@@ -80,9 +110,9 @@
       },
       "status": "sell",
       "sent": {
-        "liq": 1798209321616,
-        "peak": 1798209321616,
-        "pick": 1798209321616
+        "liq": 1798229082037,
+        "peak": 1798229082037,
+        "pick": 1798229082037
       }
     },
     {
@@ -97,10 +127,10 @@
       "pickLiq": 15479.47,
       "peak": 0.00009187,
       "last": {
-        "price": 0.00008342,
-        "liq": 19730.24,
-        "mcap": 83422,
-        "at": 1798209321810
+        "price": 0.00006286,
+        "liq": 16929.88,
+        "mcap": 62869,
+        "at": 1798229082227
       },
       "score": 72,
       "base": {
@@ -124,10 +154,10 @@
       "pickLiq": 28034.25,
       "peak": 0.0001917,
       "last": {
-        "price": 0.000001267,
-        "liq": 1382.12,
-        "mcap": 1267,
-        "at": 1798209321810
+        "price": 0.000001214,
+        "liq": 1326.71,
+        "mcap": 1214,
+        "at": 1798229082227
       },
       "score": 86,
       "base": {
@@ -136,9 +166,9 @@
       },
       "status": "sell",
       "sent": {
-        "liq": 1798209321810,
-        "peak": 1798209321810,
-        "pick": 1798209321810
+        "liq": 1798229082227,
+        "peak": 1798229082227,
+        "pick": 1798229082227
       }
     },
     {
@@ -153,21 +183,21 @@
       "pickLiq": 25622.96,
       "peak": 0.000164,
       "last": {
-        "price": 0.00000124,
-        "liq": 1318.84,
-        "mcap": 1240,
-        "at": 1798209322030
+        "price": 0.00000121,
+        "liq": 1287.49,
+        "mcap": 1210,
+        "at": 1798229082411
       },
       "score": 92,
       "base": {
         "creatorBal": 0,
         "top10": 23.24175732447633
       },
-      "status": "sell",
+      "status": "done",
       "sent": {
-        "liq": 1798209322030,
-        "peak": 1798209322030,
-        "pick": 1798209322030
+        "liq": 1798229082411,
+        "peak": 1798229082411,
+        "pick": 1798229082411
       }
     },
     {
@@ -634,38 +664,9 @@
         "peak": 1797835356923,
         "pick": 1797835356923
       }
-    },
-    {
-      "key": "solana:qsrnkweesf4xecbc5hmooynckjhhi2hkbdcwmrxpump",
-      "chain": "solana",
-      "address": "QsRnKwEEsF4xEcBc5HmooynCkjHHi2hkBdCWmRxpump",
-      "symbol": "RTM",
-      "name": "Return To Memes",
-      "url": "https://dexscreener.com/solana/cmypdervwcxabmj3uvgzaozp1nnc2pksr5gkisfjsazr",
-      "pickedAt": 1797607601520,
-      "pickPrice": 0.00005628,
-      "pickLiq": 14664.15,
-      "peak": 0.00005628,
-      "last": {
-        "price": 0.000001892,
-        "liq": 1955.52,
-        "mcap": 1893,
-        "at": 1797792715082
-      },
-      "score": 65,
-      "base": {
-        "creatorBal": 0,
-        "top10": 22.799173081889066
-      },
-      "status": "done",
-      "sent": {
-        "liq": 1797792715082,
-        "peak": 1797792715082,
-        "pick": 1797792715082
-      }
     }
   ],
-  "lastPickAt": 1798209325054,
+  "lastPickAt": 1798229084360,
   "recentKeys": [
     "solana:c2mumlpuxap7ttsuxnuypg41bphvrnrmzdkfn79xpump",
     "solana:7rruhfq2zfdphom65wdecgn2fzgusz4ezrpt5jynpump",
@@ -813,6 +814,9 @@
     "solana:ftd7egndbcfkzsdqmznjmv7waeolqhr7evqm7lxmpump",
     "bsc:0x2bea57c7b48ed030006ba5abb86b8c57d49d7777",
     "solana:efvfjzm2wsjzxim2gqmxsms6t7h8tu8ua3ldercsrepl",
-    "solana:depxqklrkqeia7whycfqmd7zuzur3jshmvvg5a4exl2v"
+    "solana:depxqklrkqeia7whycfqmd7zuzur3jshmvvg5a4exl2v",
+    "solana:aubalvvrhsxnbtwdhzjj7jtcrfnzzdjk6yauyjsbpump",
+    "solana:twptfeubftiqcsf54p1xerzxaddvyfvwz43iqdgpump",
+    "solana:3gshjsyxewdejmyfqwkab24jlkafuimkk5qlbhw7w5wd"
   ]
 }
