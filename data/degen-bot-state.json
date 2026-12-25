@@ -16,16 +16,22 @@
       "pickLiq": 16787.4,
       "peak": 0.00007242,
       "last": {
-        "price": 0.00007242,
-        "liq": 16787.4,
-        "mcap": 72420
+        "price": 0.000019,
+        "liq": 8718.95,
+        "mcap": 19003,
+        "at": 1798159350549
       },
       "score": 79,
       "base": {
         "creatorBal": 0,
         "top10": 24.1887820559175
       },
-      "status": "mon"
+      "status": "sell",
+      "sent": {
+        "liq": 1798159350549,
+        "peak": 1798159350549,
+        "pick": 1798159350549
+      }
     },
     {
       "key": "solana:tombsvhfkq7xnkjrn4tfvhpbziq45axiztwjxbcpump",
@@ -39,18 +45,22 @@
       "pickLiq": 88390.47,
       "peak": 0.001029,
       "last": {
-        "price": 0.0008148,
-        "liq": 87371.96,
-        "mcap": 814779,
-        "at": 1798144701709
+        "price": 0.0002052,
+        "liq": 35225.98,
+        "mcap": 205189,
+        "at": 1798159350763
       },
       "score": 81,
       "base": {
         "creatorBal": 0,
         "top10": 7.34329093740042
       },
-      "status": "mon",
-      "sent": {}
+      "status": "sell",
+      "sent": {
+        "liq": 1798159350763,
+        "peak": 1798159350763,
+        "pick": 1798159350763
+      }
     },
     {
       "key": "solana:f8mgpdnore7bpgznuqpiztfascgpmyw1ywsiybevvqgk",
@@ -62,12 +72,12 @@
       "pickedAt": 1798076671041,
       "pickPrice": 0.00005204,
       "pickLiq": 15479.47,
-      "peak": 0.00006897,
+      "peak": 0.00009187,
       "last": {
-        "price": 0.00004822,
-        "liq": 14923.6,
-        "mcap": 48229,
-        "at": 1798144701710
+        "price": 0.00009187,
+        "liq": 20788.7,
+        "mcap": 91877,
+        "at": 1798159350971
       },
       "score": 72,
       "base": {
@@ -89,10 +99,10 @@
       "pickLiq": 28034.25,
       "peak": 0.0001917,
       "last": {
-        "price": 0.000001235,
-        "liq": 1344.33,
-        "mcap": 1235,
-        "at": 1798144701710
+        "price": 0.000001245,
+        "liq": 1355.51,
+        "mcap": 1245,
+        "at": 1798159350971
       },
       "score": 86,
       "base": {
@@ -101,9 +111,9 @@
       },
       "status": "sell",
       "sent": {
-        "liq": 1798144701710,
-        "peak": 1798144701710,
-        "pick": 1798144701710
+        "liq": 1798159350971,
+        "peak": 1798159350971,
+        "pick": 1798159350971
       }
     },
     {
@@ -118,10 +128,10 @@
       "pickLiq": 25622.96,
       "peak": 0.000164,
       "last": {
-        "price": 0.000001203,
-        "liq": 1280.17,
-        "mcap": 1203,
-        "at": 1798144701986
+        "price": 0.000001198,
+        "liq": 1274.44,
+        "mcap": 1198,
+        "at": 1798159351176
       },
       "score": 92,
       "base": {
@@ -130,9 +140,9 @@
       },
       "status": "sell",
       "sent": {
-        "liq": 1798144701986,
-        "peak": 1798144701986,
-        "pick": 1798144701986
+        "liq": 1798159351176,
+        "peak": 1798159351176,
+        "pick": 1798159351176
       }
     },
     {
@@ -147,10 +157,10 @@
       "pickLiq": 19045.65,
       "peak": 0.00009424,
       "last": {
-        "price": 0.000003255,
-        "liq": 2724.86,
-        "mcap": 3250,
-        "at": 1798144702251
+        "price": 0.000002972,
+        "liq": 2573.72,
+        "mcap": 2967,
+        "at": 1798159351378
       },
       "score": 68,
       "base": {
@@ -159,9 +169,9 @@
       },
       "status": "sell",
       "sent": {
-        "liq": 1798144702251,
-        "peak": 1798144702251,
-        "pick": 1798144702251
+        "liq": 1798159351378,
+        "peak": 1798159351378,
+        "pick": 1798159351378
       }
     },
     {
@@ -179,7 +189,7 @@
         "price": 0.000001227,
         "liq": 1344.15,
         "mcap": 1227,
-        "at": 1798144702523
+        "at": 1798159351588
       },
       "score": 92,
       "base": {
@@ -188,9 +198,9 @@
       },
       "status": "sell",
       "sent": {
-        "liq": 1798144702523,
-        "peak": 1798144702523,
-        "pick": 1798144702523
+        "liq": 1798159351588,
+        "peak": 1798159351588,
+        "pick": 1798159351588
       }
     },
     {
@@ -627,35 +637,6 @@
         "liq": 1797792715082,
         "peak": 1797792715082,
         "pick": 1797792715082
-      }
-    },
-    {
-      "key": "solana:3nxic2jxgrsz8bk6zhpzsg8adknvhuzjdtgtzpgipump",
-      "chain": "solana",
-      "address": "3NXic2JXgRsz8Bk6zHPzsG8aDknVhuzJDtgTZpGipump",
-      "symbol": "Groksia",
-      "name": "Groksia",
-      "url": "https://dexscreener.com/solana/4bghmywe3bhrn3xtfs32bqbzrfjjldruqnuu3ag5ugvs",
-      "pickedAt": 1797551373882,
-      "pickPrice": 0.0001256,
-      "pickLiq": 21766.45,
-      "peak": 0.0001256,
-      "last": {
-        "price": 0.000001199,
-        "liq": 1281.33,
-        "mcap": 1199,
-        "at": 1797733179468
-      },
-      "score": 66,
-      "base": {
-        "creatorBal": 0,
-        "top10": 0
-      },
-      "status": "done",
-      "sent": {
-        "liq": 1797733179468,
-        "peak": 1797733179468,
-        "pick": 1797733179468
       }
     }
   ],
