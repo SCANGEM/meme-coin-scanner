@@ -605,11 +605,189 @@ thead th{background:rgba(16,18,25,.94);-webkit-backdrop-filter:blur(12px);backdr
   .follow-card{padding:24px 18px}
 }
 
+
+/* ================= SCANGEM v14 redesign ================= */
+:root{--bg:#08090d;--surface:#0f1117;--surface-2:#151821;--surface-3:#1b1f2a;--line:#1f232d;--line-2:#2a2f3b;--accent:#7c6cff;--accent-hi:#a294ff}
+body{background:radial-gradient(1200px 500px at 80% -200px,rgba(124,108,255,.10),transparent 60%),var(--bg)}
+main{max-width:1480px;margin:0 auto;padding:20px 24px 48px}
+.topbar{background:rgba(8,9,13,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.topbar-in{max-width:1480px;gap:10px}
+.brand .ver{background:var(--surface-3);border:1px solid var(--line-2);border-radius:6px;padding:1px 6px;font-size:10px;color:var(--muted)}
+.appnav{display:flex;gap:2px;padding:3px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.appnav button{appearance:none;border:0;background:transparent;color:var(--muted);font-weight:500;font-size:13px;padding:7px 12px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.appnav button:hover{color:var(--text);background:var(--surface-2)}
+.appnav button[aria-pressed="true"]{color:#fff;background:var(--surface-3);box-shadow:inset 0 0 0 1px var(--line-2)}
+.viewnav{display:none}
+.pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:4px 0 16px;flex-wrap:wrap}
+.pagehead h1{margin:0;font-size:22px;letter-spacing:-.02em;font-weight:650}
+.pagehead p{margin:4px 0 0;color:var(--muted);font-size:13px;max-width:760px}
+.follow-banner{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--muted);font-size:12.5px}
+.follow-banner a{color:var(--accent-hi);text-decoration:none;font-weight:500}
+.follow-banner button{margin-left:auto;background:none;border:0;color:var(--faint);cursor:pointer;font-size:14px}
+.follow-gate{display:none!important}
+body.follow-locked{overflow:auto}
+.kpis{gap:10px;margin-bottom:16px}
+.kpi{border-radius:12px;background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--line);padding:12px 14px}
+.kpi .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint)}
+.kpi .v{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.hsum{margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);display:grid;gap:8px}
+.hsum-top{font-size:13px}
+.hsum-top b{font-family:var(--mono)}
+.hsum-list{display:flex;flex-wrap:wrap;gap:6px}
+.hchip{font-size:12px;color:var(--muted);border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:3px 9px}
+.hchip b{color:var(--text);font-family:var(--mono)}
+.hsum-src{font-size:12px}
+.hsum-actions{display:flex;flex-wrap:wrap;gap:6px}
+.hsum-actions:empty{display:none}
+.ebadge{display:inline-block;margin:3px 0 0 42px;font-size:10.5px;font-weight:600;letter-spacing:.02em;border-radius:6px;padding:1px 6px;border:1px solid transparent}
+.ebadge.early{color:#c9beff;background:rgba(124,108,255,.14);border-color:rgba(124,108,255,.3)}
+.ebadge.pending{color:var(--warn);background:var(--warn-soft);border-color:rgba(242,184,75,.3)}
+.cand .ebadge,.cand-meta .ebadge{margin:0}
+.chk-row{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--text);cursor:pointer}
+.chk-row input{margin-top:2px;accent-color:var(--accent)}
+.chk-row small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+
+/* view switching */
+body.view-home #degen,body.view-new #degen,body.view-home #portfolio,body.view-new #portfolio,body.view-home #research,body.view-new #research{display:none!important}
+body.view-portfolio main > :not(#portfolio):not(.pagehead),body.view-research main > :not(#research):not(.pagehead),body.view-degen main > :not(#degen):not(.pagehead){display:none!important}
+body.view-degen #degen{display:block!important}
+body.view-portfolio #portfolio,body.view-research #research{display:block}
+#portfolio,#research{display:none}
+.panel.tbl,.cards{ }
+
+/* portfolio */
+#portfolio{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:16px}
+
+/* degen candidates */
+.dg-cands{display:grid;gap:10px}
+.dg-cand-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dg-cand-head h3{margin:0;font-size:15px}
+.dg-cand-sum{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.dg-cand-sum b{color:var(--text);font-family:var(--mono)}
+.dg-disclaimer{font-size:12px;color:var(--muted);border-left:2px solid var(--accent);padding:2px 0 2px 10px;margin:0}
+#dgCandidates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cand{display:flex;gap:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);padding:12px}
+.cand.rejected{opacity:.82;border-color:rgba(240,80,110,.28)}
+.cand-rank{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface-3);font-family:var(--mono);font-size:12px;color:var(--muted)}
+.cand.rejected .cand-rank{color:var(--down);background:var(--down-soft)}
+.cand-main{flex:1;min-width:0;display:grid;gap:8px}
+.cand-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.cand-tok{cursor:pointer;min-width:0}
+.cand-scores{display:flex;gap:8px;flex:none}
+.sc{display:grid;justify-items:end;padding:4px 8px;border-radius:8px;background:var(--surface);border:1px solid var(--line)}
+.sc span{font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.05em}
+.sc b{font-family:var(--mono);font-size:15px}
+.sc small{font-size:10px;color:var(--muted);font-weight:400;margin-left:2px}
+.cand-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:11.5px}
+.band{font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;border:1px solid var(--line-2)}
+.band.rej{color:var(--down);background:var(--down-soft);border-color:rgba(240,80,110,.35)}
+.band.ok{color:var(--up);background:var(--up-soft);border-color:rgba(34,197,139,.35)}
+.band.mix{color:var(--warn);background:var(--warn-soft);border-color:rgba(242,184,75,.35)}
+.band.weak,.band.unk{color:var(--muted);background:var(--surface-3)}
+.clist{font-size:12px;border-radius:8px;padding:7px 10px;border:1px solid var(--line)}
+.clist b{font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.clist ul{margin:4px 0 0;padding-left:16px;display:grid;gap:2px}
+.clist.hard{background:var(--down-soft);border-color:rgba(240,80,110,.3)}.clist.hard b{color:var(--down)}
+.clist.warn{background:var(--warn-soft);border-color:rgba(242,184,75,.25)}.clist.warn b{color:var(--warn)}
+.clist.unk{background:var(--surface)}.clist.unk b{color:var(--muted)}
+.mcats summary{cursor:pointer;font-size:12px;color:var(--muted)}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.mcat{display:grid;gap:1px;padding:6px 8px;border-radius:8px;background:var(--surface);border:1px solid var(--line);font-size:11.5px}
+.mcat b{font-family:var(--mono);font-size:13px}
+.mcat.unknown b{color:var(--faint);font-family:var(--font);font-size:11.5px}
+.mcat small{font-size:10.5px}
+.mcats p{font-size:11px;margin:6px 0 0}
+.cand-actions{display:flex;gap:6px}
+
+/* research */
+#research{display:none}
+body.view-research #research{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;align-items:start}
+.research-toc{position:sticky;top:76px;display:grid;gap:2px;max-height:calc(100dvh - 96px);overflow:auto;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.research-toc a{color:var(--muted);text-decoration:none;font-size:12.5px;padding:5px 8px;border-radius:6px}
+.research-toc a:hover{color:var(--text);background:var(--surface-2)}
+.research-toc a.l3{padding-left:18px;font-size:12px;color:var(--faint)}
+.research-doc{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:26px 30px;font-size:14px;line-height:1.65;color:#d5d8e0}
+.research-doc h1{font-size:26px;letter-spacing:-.02em;margin:0 0 14px;color:var(--text)}
+.research-doc h2{font-size:19px;margin:30px 0 10px;padding-top:14px;border-top:1px solid var(--line);color:var(--text);letter-spacing:-.01em}
+.research-doc h3{font-size:15.5px;margin:20px 0 8px;color:var(--text)}
+.research-doc p{margin:0 0 12px}
+.research-doc li{margin:3px 0}
+.research-doc a{color:var(--accent-hi);overflow-wrap:anywhere}
+.research-doc hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.research-doc code{font-family:var(--mono);font-size:.9em;background:var(--surface-3);padding:1px 5px;border-radius:5px}
+.research-doc .tw{overflow-x:auto;margin:10px 0 16px}
+.research-doc table{border-collapse:collapse;width:100%;font-size:13px}
+.research-doc th,.research-doc td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+.research-doc th{background:var(--surface-2);color:var(--text)}
+.lbl{display:inline-block;font-size:11px;font-weight:600;border-radius:5px;padding:0 5px;margin:0 1px;border:1px solid transparent;white-space:nowrap}
+.lbl-evidence{color:#7fe0b8;background:var(--up-soft);border-color:rgba(34,197,139,.3)}
+.lbl-heuristic{color:#f2c97a;background:var(--warn-soft);border-color:rgba(242,184,75,.3)}
+.lbl-speculation{color:#f29ab0;background:var(--down-soft);border-color:rgba(240,80,110,.3)}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+
+@media (max-width:1100px){
+  .appnav{order:6;flex:1 1 100%;overflow-x:auto}
+  .topbar-in{flex-wrap:wrap}
+}
+@media (max-width:860px){
+  main{padding:12px 14px 104px}
+  .follow-banner{margin-bottom:8px;padding:6px 10px}
+  .pagehead{margin:0 0 10px}
+  .pagehead p{display:none}
+  .kpis{gap:6px;margin-bottom:10px}
+  .kpi{padding:8px 10px}
+  .kpi .v{font-size:17px}
+  .hsum{padding:9px 10px;gap:6px;margin-bottom:8px}
+  .hsum-src{display:none}
+  .appnav{display:none}
+  .viewnav{position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:31;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:5px;background:rgba(18,20,28,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line-2);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+  .viewnav button{appearance:none;border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:500;padding:9px 2px;border-radius:11px;cursor:pointer}
+  .viewnav button[aria-pressed="true"]{color:#fff;background:var(--surface-3)}
+  .mobilebar{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 58px);left:10px;right:10px}
+  body:not(.view-home):not(.view-new) .mobilebar{display:none!important}
+  body.view-home main, body.view-new main{padding-bottom:170px}
+  .pagehead h1{font-size:19px}
+  #dgCandidates{grid-template-columns:1fr}
+  .mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.view-research #research{grid-template-columns:1fr}
+  .research-toc{position:static;max-height:180px}
+  .research-doc{padding:18px 16px;font-size:13.5px}
+  .cand-top{flex-wrap:wrap}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .kpi:nth-child(n+4){display:block}
+  .kpi:nth-child(5){display:none}
+}
+
+
+/* phone layout: one bottom bar (view navigation), list before stats */
+.show-m{display:none}
+.mobilebar{display:none!important}
+@media (min-width:861px){
+  main{display:flex;flex-direction:column}
+  #followBanner{order:1}.pagehead{order:2}.kpis{order:3}#portfolio{order:4}#degen{order:5}.bar{order:6}#chainChips{order:7}#activeFilters{order:8}#hiddenSummary{order:9}#notice{order:10}.panel.tbl{order:11}#cards{order:12}#mTools{order:13}#research{order:14}.disclaimer{order:15}
+}
+@media (max-width:860px){
+  .show-m{display:inline-flex}
+  main{padding-bottom:92px!important}
+  .pagehead{display:none}
+  .bar{margin-top:0}
+  .kpis{margin-top:14px}
+  #autoBtnT,#goT{height:34px;padding:0 10px;font-size:12px}
+  .viewnav{z-index:31}
+}
+
+
+@media (max-width:860px){
+  #research, .research-doc, .research-toc{min-width:0;max-width:100%}
+  .research-doc{overflow-wrap:anywhere}
+  .research-toc{display:flex;flex-wrap:nowrap;overflow-x:auto;max-height:none}
+  .research-toc a{white-space:nowrap}
+}
 </style>
 </head>
-<body class="follow-locked">
+<body>
 
-<div class="follow-gate" id="followGate" role="dialog" aria-modal="true" aria-labelledby="followTitle">
+<div class="follow-gate" id="followGate" hidden role="dialog" aria-modal="true" aria-labelledby="followTitle">
   <div class="follow-card">
     <div class="follow-mark" aria-hidden="true">✦</div>
     <h1 id="followTitle">Stay in the SCANGEM loop</h1>
@@ -639,19 +817,23 @@ thead th{background:rgba(16,18,25,.94);-webkit-backdrop-filter:blur(12px);backdr
         <path d="M19 43 32 57 45 43" stroke="#c9baff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M7 28C9 10 23 3 39 6c8 1 14 6 18 13" stroke="#9a82ff" stroke-width="2" stroke-linecap="round"/>
       </svg></span>
-      <b>SCANGEM</b><span class="ver">v13</span>
+      <b>SCANGEM</b><span class="ver">v14</span>
     </a>
     <div class="live" id="liveState"><span class="dot" id="liveDot"></span><span id="liveText">Connecting…</span></div>
     <div class="spacer"></div>
+    <nav class="appnav" aria-label="Main">
+      <button type="button" data-view="home" aria-pressed="true">Home</button>
+      <button type="button" data-view="new" aria-pressed="false">New launches</button>
+      <button type="button" data-view="degen" aria-pressed="false">Degen</button>
+      <button type="button" data-view="portfolio" aria-pressed="false">Portfolio</button>
+      <button type="button" data-view="research" aria-pressed="false">Research</button>
+    </nav>
     <label class="searchbox">
       <span class="sr">Search tokens</span>
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input type="search" id="search" placeholder="Search name, symbol or address" autocomplete="off">
       <span class="kbd hide-m">/</span>
     </label>
-    <button class="btn hide-m" id="homeBtn" type="button" aria-pressed="true">Home</button>
-    <button class="btn hide-m" id="portfolioBtn" type="button">Portfolio</button>
-    <button class="btn hide-m" id="degenBtn" type="button" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="degenLabel">Degen mode</span></button>
     <button class="btn hide-m" id="autoBtn" type="button" aria-pressed="false" title="Refresh automatically every 90 seconds">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg><span id="autoLabel">Auto off</span>
     </button>
@@ -660,13 +842,8 @@ thead th{background:rgba(16,18,25,.94);-webkit-backdrop-filter:blur(12px);backdr
 </header>
 
 <main>
-  <section class="kpis" aria-label="Scan summary">
-    <div class="kpi"><div class="k">Tokens found</div><div class="v" id="kFound">–</div></div>
-    <div class="kpi"><div class="k">Matching filters</div><div class="v" id="kShown">–</div></div>
-    <div class="kpi"><div class="k" id="kVolLabel">24h volume (shown)</div><div class="v" id="kVol">–</div></div>
-    <div class="kpi"><div class="k">New in last hour</div><div class="v" id="kNew">–</div></div>
-    <div class="kpi"><div class="k">Last scan</div><div class="v" id="kTime">–</div></div>
-  </section>
+  <div class="follow-banner" id="followBanner"><span>Building in public:</span><a href="https://x.com/SCAN_GEM" target="_blank" rel="noopener noreferrer">Follow SCANGEM on X ↗</a><button type="button" id="followDismiss" aria-label="Dismiss">✕</button></div>
+  <div class="pagehead"><div><h1 id="pageTitle">Token discovery</h1><p id="pageSub">Live pairs from DexScreener, GeckoTerminal new pools and the launchpad feed. Market-data risk scores do not check contracts.</p></div></div>
 
   <section class="portfolio" id="portfolio" aria-label="Personal watchlist and portfolio">
     <div class="portfolio-head"><h2>My portfolio</h2><span class="dim">Saved on this browser · live market prices</span><div class="spacer"></div><button class="btn sm" id="portfolioRefresh" type="button">Refresh prices</button></div>
@@ -696,7 +873,13 @@ thead th{background:rgba(16,18,25,.94);-webkit-backdrop-filter:blur(12px);backdr
       <button class="btn sm" id="dgOff" type="button">Turn off</button>
     </div>
     <div class="dg-body">
-      <div class="picks" id="picks"></div>
+      <div class="dg-cands">
+        <div class="dg-cand-head"><h3>Ranked candidates</h3><div class="spacer"></div><button class="btn sm" id="dgShowRejected" type="button">Show rejected (0)</button><button class="btn sm" id="dgRecheck" type="button">Re-check candidates</button></div>
+        <p class="dg-disclaimer">Candidates are screened, not endorsed. A high proposed score means fewer detected risks, not a higher chance of profit. Most new launches fail. Hard rejections use RugCheck or GoPlus data where available; anything missing is shown as unknown, never as a pass. Bundle and funding-cluster checks are not available here.</p>
+        <div class="dg-cand-sum" id="dgCandSummary"></div>
+        <div id="dgCandidates"></div>
+      </div>
+      <details class="dg-legacy"><summary class="dim" style="cursor:pointer;font-size:12px">Alert picks and monitoring</summary><div class="picks" id="picks" style="margin-top:8px"></div></details>
       <section id="dgPerformance" class="dg-performance" aria-live="polite"></section>
       <details id="dgFeedBox"><summary class="dim" style="cursor:pointer;font-size:12px">Alert history (<span id="feedCount">0</span>)</summary><div class="feed" id="feed"></div></details>
       <p class="dg-note"><b>How picks work:</b> Degen now runs two discovery routes: Early Gem Hunter and Momentum Hunter. It reserves candidate slots for both routes, then deep-checks candidates before a card appears. Every pick includes a five-lesson Playbook review: culture &amp; narrative, wallet tracking, trader styles, tools &amp; verification, and capital preservation. These are evidence reviews, not five guaranteed passes; human judgment and unavailable data are labelled. Solana checks use <a href="https://rugcheck.xyz" target="_blank" rel="noopener">RugCheck</a>; supported EVM checks use <a href="https://gopluslabs.io" target="_blank" rel="noopener">GoPlus</a>. A token must still pass the existing hard safety checks. Alerts work while this page is open. <b>Not financial advice. A pick is a screen result, not a promise. Do your own research.</b></p>
@@ -720,6 +903,8 @@ thead th{background:rgba(16,18,25,.94);-webkit-backdrop-filter:blur(12px);backdr
       <button type="button" data-tf="h24" aria-pressed="true">24h</button>
     </div>
     <select id="sortM" class="btn" aria-label="Sort by" style="display:none"></select>
+    <button class="btn show-m" id="autoBtnT" type="button" aria-pressed="false"><span id="autoLabelT">Auto off</span></button>
+    <button class="btn primary show-m" id="goT" type="button"><span id="goLabelT">Scan</span></button>
     <button class="btn" id="filtersBtn" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18M6 12h12M10 19h4"/></svg>Filters <span class="badge" id="fCount" hidden>0</span></button>
   </div>
 
@@ -746,6 +931,15 @@ thead th{background:rgba(16,18,25,.94);-webkit-backdrop-filter:blur(12px);backdr
   </section>
 
   <section class="cards" id="cards" aria-label="Token list"></section>
+  <section class="kpis" aria-label="Scan summary">
+    <div class="kpi"><div class="k">Tokens found</div><div class="v" id="kFound">–</div></div>
+    <div class="kpi"><div class="k">Matching filters</div><div class="v" id="kShown">–</div></div>
+    <div class="kpi"><div class="k" id="kVolLabel">24h volume (shown)</div><div class="v" id="kVol">–</div></div>
+    <div class="kpi"><div class="k">New in last hour</div><div class="v" id="kNew">–</div></div>
+    <div class="kpi"><div class="k">Last scan</div><div class="v" id="kTime">–</div></div>
+  </section>
+  <div class="hsum" id="hiddenSummary" aria-live="polite"></div>
+
   <div class="tools cards-tools" id="mTools" style="margin-top:12px;display:none">
     <button class="btn sm" id="testBtnM" type="button">Test API</button>
     <button class="btn sm" id="shareBtnM" type="button">Share view</button>
@@ -753,16 +947,709 @@ thead th{background:rgba(16,18,25,.94);-webkit-backdrop-filter:blur(12px);backdr
     <button class="btn sm" id="tipsBtnM" type="button">Safety checklist</button>
   </div>
 
+  <section id="research" aria-label="Research methodology"><nav class="research-toc" aria-label="Research contents"><a class="l2" href="#rs2">Before anything else: what this is and isn't</a><a class="l3" href="#rs3">How pump.fun launches work, briefly</a><a class="l2" href="#rs4">1. Token discovery</a><a class="l3" href="#rs5">How traders find tokens before they trend</a><a class="l3" href="#rs6">Where early opportunities come from</a><a class="l3" href="#rs7">Telling a genuine early gem from a random launch</a><a class="l3" href="#rs8">Signals that draw attention in the first few minutes</a><a class="l2" href="#rs9">2. Pre-entry analysis</a><a class="l3" href="#rs10">What traders check before buying</a><a class="l3" href="#rs11">Minimum conditions traders commonly require</a><a class="l3" href="#rs12">Evaluating the core metrics</a><a class="l3" href="#rs13">Which metrics matter more, and why</a><a class="l2" href="#rs14">3. On-chain intelligence</a><a class="l3" href="#rs15">Analysing developer wallets</a><a class="l3" href="#rs16">Tracking smart money, profitable wallets, snipers, insiders and bundlers</a><a class="l3" href="#rs17">Identifying suspicious wallet connections or coordinated buying</a><a class="l3" href="#rs18">Developer history that raises or lowers confidence</a><a class="l2" href="#rs19">4. Identifying potential pumps</a><a class="l3" href="#rs20">Observable signals traders associate with a higher chance of a move</a><a class="l3" href="#rs21">Genuine accumulation vs artificial volume</a><a class="l3" href="#rs22">Recognising buying momentum before it is obvious</a><a class="l3" href="#rs23">Patterns traders report seeing in tokens that later did well</a><a class="l3" href="#rs24">Potential large upside vs likely rug pull</a><a class="l2" href="#rs25">5. Social and narrative analysis</a><a class="l3" href="#rs26">How important are narratives, memes and social momentum?</a><a class="l3" href="#rs27">Evaluating whether attention is growing organically</a><a class="l3" href="#rs28">Identifying a narrative early rather than after it is crowded</a><a class="l2" href="#rs29">6. Entry and risk management</a><a class="l3" href="#rs30">Determining an entry point</a><a class="l3" href="#rs31">When traders refuse to enter even if a token looks promising</a><a class="l3" href="#rs32">Position size, exits and losses</a><a class="l3" href="#rs33">Immediate red flags</a><a class="l2" href="#rs34">7. Real trading checklist</a><a class="l3" href="#rs35">Step 1: Verify the token</a><a class="l3" href="#rs36">Step 2: Mint authority</a><a class="l3" href="#rs37">Step 3: Freeze authority</a><a class="l3" href="#rs38">Step 4: Token-2022 extensions</a><a class="l3" href="#rs39">Step 5: Metadata mutability</a><a class="l3" href="#rs40">Step 6: Liquidity and LP control</a><a class="l3" href="#rs41">Step 7: Liquidity-to-market-cap relationship</a><a class="l3" href="#rs42">Step 8: Launch forensics (creation block and bundles)</a><a class="l3" href="#rs43">Step 9: Holder distribution</a><a class="l3" href="#rs44">Step 10: Wallet clusters</a><a class="l3" href="#rs45">Step 11: Creator holdings and behaviour</a><a class="l3" href="#rs46">Step 12: Deployer history</a><a class="l3" href="#rs47">Step 13: Snipers and early buyers</a><a class="l3" href="#rs48">Step 14: Smart money labels</a><a class="l3" href="#rs49">Step 15: Buy/sell activity and unique traders</a><a class="l3" href="#rs50">Step 16: Volume quality</a><a class="l3" href="#rs51">Step 17: Socials and narrative</a><a class="l3" href="#rs52">Step 18: Chart and entry context</a><a class="l3" href="#rs53">Step 19: Exit plan and position size</a><a class="l2" href="#rs54">8. Scoring system (proposed framework, not validated)</a><a class="l3" href="#rs55">Weights</a><a class="l3" href="#rs56">How to score each category</a><a class="l3" href="#rs57">Security veto</a><a class="l3" href="#rs58">Interpreting the final score</a><a class="l2" href="#rs59">9. Automation: an early-gem scanner design</a><a class="l3" href="#rs60">Data to collect first</a><a class="l3" href="#rs61">API providers (verified to exist; check current pricing and limits yourself)</a><a class="l3" href="#rs62">Checks to run automatically</a><a class="l3" href="#rs63">Signals that could trigger an alert</a><a class="l3" href="#rs64">Reducing false positives</a><a class="l3" href="#rs65">Ranking tokens</a><a class="l2" href="#rs66">Signal categories</a><a class="l3" href="#rs67">Hard rejection filters</a><a class="l3" href="#rs68">Warning signals</a><a class="l3" href="#rs69">Bullish signals</a><a class="l3" href="#rs70">Entry confirmation signals</a><a class="l3" href="#rs71">Unreliable or misleading signals</a><a class="l2" href="#rs72">Bottom line</a></nav>
+<article class="research-doc"><h1 id="rs1">How experienced on-chain traders research newly launched memecoins</h1>
+<h2 id="rs2">Before anything else: what this is and isn't</h2>
+<p>This is the research process that experienced on-chain memecoin traders commonly describe and use. It is not a personal track record, and nothing here is a claim that any checklist can predict a pump.</p>
+<p>A few honest points up front:</p>
+<ul>
+<li><strong>Most newly launched memecoins do not become lasting winners.</strong> Two sources back this up, each with its own definitions:
+<ul>
+<li>A MemeFees on-chain study of pump.fun (published 2026-10-24) drew a random sample of 246 launches. Only <strong>1.6%</strong> had graduated, meaning the bonding curve filled and liquidity moved to a DEX pool. Only <strong>0.8%</strong> graduated "organically", meaning not instantly and not through a first-block insider buy. The sample window was short, and the study itself says launch behaviour changes with program updates. Source: <a href="https://memefees.com/research/pump-fun-graduations-2026" target="_blank" rel="noopener">https://memefees.com/research/pump-fun-graduations-2026</a>
+</li><li>A 2026 academic measurement study, "From Hype to Collapse: Investigating Rug Pull Scams on Solana", looked at <strong>100,063</strong> tokens newly issued on Orca, Raydium and Meteora in the first half of 2025. Its pipeline labelled <strong>76,469</strong> of them as rug pulls. The authors report a 0.26% false-positive rate from a manual audit of 382 samples. Their definition of "rug pull" is their own, and it covers three patterns: freeze authority abuse, liquidity withdrawal, and pump-and-dump. Source: <a href="https://arxiv.org/abs/2603.24625" target="_blank" rel="noopener">https://arxiv.org/abs/2603.24625</a>
+</li><li>Neither number is a "failure rate" for every memecoin. Both point the same way: the base rate for a random new launch is poor.
+</li></ul>
+</li><li><strong>No signal here is proven to give a trading edge.</strong> Unless a source is cited, every numeric threshold below is a <strong>commonly used trader heuristic</strong>. Traders use these numbers as rules of thumb. They have not been shown to be profitable.
+</li><li><strong>Labels used throughout:</strong>
+<ul>
+<li><strong><span class="lbl lbl-evidence">[Evidence]</span></strong>: supported by a source cited here, or directly readable on-chain as a fact, such as "mint authority is not revoked".
+</li><li><strong><span class="lbl lbl-heuristic">[Heuristic]</span></strong>: common practice among experienced traders, not validated.
+</li><li><strong><span class="lbl lbl-speculation">[Speculation]</span></strong>: a plausible interpretation that is easy to get wrong.
+</li></ul>
+</li><li><strong>Venue:</strong> Solana memecoins, mainly pump.fun and similar launchpads, are the main focus. Differences on EVM chains (Ethereum, Base, BSC and others) are noted where they matter.
+</li></ul>
+<h3 id="rs3">How pump.fun launches work, briefly <span class="lbl lbl-evidence">[Evidence]</span></h3>
+<p>A new pump.fun coin starts on a <strong>bonding curve</strong>. Buyers trade against the curve rather than against a liquidity pool.</p>
+<p>For a standard SOL-paired coin, the curve completes once about <strong>793 million of the 1 billion tokens</strong> have been bought, which takes roughly <strong>85 SOL</strong> of buys. The coin then <strong>graduates</strong>: its liquidity moves into a <strong>PumpSwap</strong> pool, and the LP tokens from that migration are burnt. Source: <a href="https://dexsheet.com/learn/pumpswap-graduation/" target="_blank" rel="noopener">https://dexsheet.com/learn/pumpswap-graduation/</a> (checked 2026-12-25).</p>
+<p>The same page reports that pump.fun's BOOST feature uses roughly 20% of migration liquidity for automatic market buys during the first five minutes after migration. It cites The Block, 2026-07-29. So some buying right after graduation can be mechanical, not organic demand.</p>
+<p><strong>Why this matters for research:</strong> a "graduation" is not proof of organic demand. In the MemeFees study, <strong>42% of 138 graduations</strong> happened within 2 blocks of creation, before any outside buyer could trade on the curve. In <strong>29.7%</strong>, the creator bought at least half the supply in the create transaction.</p>
+<hr>
+<h2 id="rs4">1. Token discovery</h2>
+<h3 id="rs5">How traders find tokens before they trend</h3>
+<p>Experienced traders generally watch the <strong>source of launches</strong>, not the trending lists. By the time a token is on a trending page, much of the early move has often already happened. <span class="lbl lbl-heuristic">[Heuristic]</span></p>
+<p>Common discovery sources:</p>
+<ul>
+<li><strong>Launchpad feeds.</strong> The "new" and "about to graduate" lists on pump.fun and similar launchpads. Data providers expose the same thing. For example, Solana Tracker's docs describe REST snapshots and live streams of new pump.fun tokens and migrations, with filters such as launchpad, curve percentage and graduation status (<a href="https://docs.solanatracker.io/guides/pumpfun" target="_blank" rel="noopener">https://docs.solanatracker.io/guides/pumpfun</a>).
+</li><li><strong>DEX screeners filtered by age.</strong> DexScreener's new-pairs views, sorted by creation time rather than by trending rank.
+</li><li><strong>Wallet watching.</strong> Following a self-built list of wallets and seeing what they buy early. This includes deployers with a history worth watching, and traders whose past entries you have checked yourself.
+</li><li><strong>Narrative sources.</strong> X/Twitter, Telegram and Discord communities, news, viral posts, and celebrity or influencer accounts. Memecoins are often reactions to something that just happened.
+</li><li><strong>Deployer monitoring.</strong> Watching wallets that have launched tokens before, to see whether they launch again.
+</li></ul>
+<h3 id="rs6">Where early opportunities come from</h3>
+<ul>
+<li>Tokens in the <strong>first minutes to hours</strong> of life, on the curve or shortly after graduation.
+</li><li>Tokens tied to a <strong>fresh narrative</strong> that has not yet produced many copycat tokens.
+</li><li><strong>Community takeovers (CTOs)</strong>, where a community revives a token whose original developer left. DexScreener's API has a "latest community takeovers" feed. A CTO can be genuine or staged, so it is a lead to check, not a signal by itself.
+</li></ul>
+<h3 id="rs7">Telling a genuine early gem from a random launch</h3>
+<p>Honestly, <strong>in the first few minutes you usually cannot tell.</strong> Most launches look similar at birth. What traders actually do is <strong>eliminate</strong> tokens with disqualifying features, then watch whether the survivors attract independent buyers over time. <span class="lbl lbl-heuristic">[Heuristic]</span></p>
+<p>Things that make a launch worth a second look <span class="lbl lbl-heuristic">[Heuristic]</span>:</p>
+<ul>
+<li>Many <strong>distinct, apparently unrelated</strong> buyer wallets, rather than a handful of wallets funded from the same source.
+</li><li>Holders growing steadily, with buyers who hold rather than flip within seconds.
+</li><li>A clear, timely meme or narrative that people outside the launch team are sharing.
+</li><li>A deployer with no obvious history of serial dumping.
+</li><li>Clean security settings: mint and freeze authority revoked, and no dangerous Token-2022 extensions.
+</li></ul>
+<h3 id="rs8">Signals that draw attention in the first few minutes</h3>
+<ul>
+<li><strong>Who bought in the creation block.</strong> A large creator buy, or several wallets buying in the same block or bundle, means supply is concentrated from the start.
+</li><li><strong>Speed of the curve.</strong> A curve that fills within seconds is suspicious, because one actor may have bought most of it. A curve that fills over minutes through many small buys looks more organic. Neither is conclusive.
+</li><li><strong>Holder count against transaction count.</strong> Many transactions from very few wallets suggests bots or wash activity.
+</li><li><strong>Socials.</strong> Whether the token links to a real account or post, and whether that account existed before the launch.
+</li><li><strong>Name and ticker collisions.</strong> Many tokens with the same name launch around one narrative. Check the contract address, not the name.
+</li></ul>
+<hr>
+<h2 id="rs9">2. Pre-entry analysis</h2>
+<h3 id="rs10">What traders check before buying</h3>
+<p>A typical order, fastest and most disqualifying checks first <span class="lbl lbl-heuristic">[Heuristic]</span>:</p>
+<ol>
+<li><strong>Contract address verification.</strong> Make sure it is the token you think it is, not a copycat.
+</li><li><strong>Security settings.</strong> Mint authority, freeze authority, Token-2022 extensions, and metadata mutability.
+</li><li><strong>Liquidity.</strong> How much, where it sits (curve or pool), and whether it can be removed.
+</li><li><strong>Holder distribution.</strong> Top holders, creator balance, and linked wallet clusters.
+</li><li><strong>Launch forensics.</strong> Creation-block buys, bundles, snipers.
+</li><li><strong>Deployer history.</strong> Previous launches and what happened to them.
+</li><li><strong>Trading activity.</strong> Buy and sell counts, unique traders, volume quality.
+</li><li><strong>Socials and narrative.</strong>
+</li><li><strong>Chart structure.</strong> Where price is relative to recent moves, and whether you would be buying a vertical candle.
+</li></ol>
+<h3 id="rs11">Minimum conditions traders commonly require <span class="lbl lbl-heuristic">[Heuristic]</span></h3>
+<p>These are common screening rules, not proven requirements:</p>
+<ul>
+<li>Mint authority revoked and freeze authority revoked, for classic SPL tokens.
+</li><li>No permanent delegate, transfer hook that can block transfers, or modifiable transfer fee, for Token-2022 tokens.
+</li><li>Liquidity that the deployer cannot simply pull. On pump.fun after graduation, migrated LP tokens are burnt <span class="lbl lbl-evidence">[Evidence, DexSheet above]</span>. On other DEXs, check whether LP is locked or burnt.
+</li><li>No single non-pool wallet holding a very large share of supply.
+</li><li>No evidence that the creator or a linked cluster controls a large share through many wallets.
+</li><li>Enough liquidity that your planned position can be sold without extreme price impact.
+</li><li>A deployer history that is not a clear pattern of repeated launches followed by collapses.
+</li></ul>
+<h3 id="rs12">Evaluating the core metrics</h3>
+<p><strong>Liquidity</strong></p>
+<ul>
+<li><em>What it is:</em> the SOL or other quote asset available in the pool or curve to trade against.
+</li><li><em>Why it matters:</em> it decides how much price moves when you buy or sell, and how much can be extracted if liquidity is removed.
+</li><li><em>What to look at:</em> liquidity relative to market cap. A high market cap with thin liquidity means the displayed value cannot be realised by selling. Also check whether liquidity is locked, burnt, or controlled by someone.
+</li><li><em>Heuristic:</em> many traders want liquidity to be a meaningful fraction of market cap and large enough relative to their position size. There is no validated ratio.
+</li></ul>
+<p><strong>Market cap</strong></p>
+<ul>
+<li><em>What it is:</em> price × supply. On new tokens it is often fully diluted, since supply is usually fixed.
+</li><li><em>Caveat:</em> market cap is not money in the token. A token can show a $1M market cap while its pool holds far less.
+</li><li><em>Heuristic:</em> traders compare market cap with liquidity, holder count and volume to judge whether the valuation is supported.
+</li></ul>
+<p><strong>Volume</strong></p>
+<ul>
+<li><em>What it is:</em> total traded value over a period.
+</li><li><em>Caveat:</em> volume can be manufactured by bots trading back and forth. High volume with few unique wallets, or with buys and sells of near-identical size repeating, is a warning sign. <span class="lbl lbl-heuristic">[Heuristic]</span>
+</li></ul>
+<p><strong>Buy/sell pressure</strong></p>
+<ul>
+<li><em>What it is:</em> the balance of buy and sell transactions and volume.
+</li><li><em>What to look at:</em> not just the ratio, but <strong>who</strong> is buying and selling. Many small buys from new wallets differ from a few large buys from linked wallets. Watch whether early buyers are selling into later buyers.
+</li></ul>
+<p><strong>Holders</strong></p>
+<ul>
+<li><em>What it is:</em> the number of wallets holding the token, and how supply is spread among them.
+</li><li><em>Caveat:</em> holder count can be inflated by distributing tokens to many wallets controlled by one party. Look at clusters, not just the count.
+</li></ul>
+<p><strong>Transaction activity</strong></p>
+<ul>
+<li><em>What it is:</em> trade frequency, unique makers, and the pattern over time.
+</li><li><em>What to look at:</em> whether activity is growing with new participants, or whether the same wallets are recycling volume.
+</li></ul>
+<h3 id="rs13">Which metrics matter more, and why <span class="lbl lbl-heuristic">[Heuristic]</span></h3>
+<p>Experienced traders generally rank them roughly like this:</p>
+<ol>
+<li><strong>Security and exit ability.</strong> If you cannot sell, or the supply can be changed or frozen, nothing else matters.
+</li><li><strong>Who controls supply.</strong> Distribution, clusters, deployer and bundle holdings. This decides who can dump on you.
+</li><li><strong>Liquidity quality.</strong> This decides whether you can exit at a reasonable price.
+</li><li><strong>Deployer history.</strong>
+</li><li><strong>Quality of demand.</strong> Unique buyers, holder growth, organic-looking flow.
+</li><li><strong>Social and narrative.</strong> Important for upside, but easy to fake.
+</li><li><strong>Raw volume and price momentum.</strong> The easiest metrics to manufacture, so they rank last as evidence.
+</li></ol>
+<p>The logic: the top items are about <strong>avoiding catastrophic loss</strong>, and they are relatively objective on-chain facts. The bottom items are about <strong>upside</strong>, and they are noisier and easier to manipulate.</p>
+<hr>
+<h2 id="rs14">3. On-chain intelligence</h2>
+<h3 id="rs15">Analysing developer wallets</h3>
+<p>Steps traders commonly follow <span class="lbl lbl-heuristic">[Heuristic]</span>:</p>
+<ol>
+<li><strong>Identify the creator.</strong> The wallet that created the token. RugCheck's token report includes a creator field and the creator's current balance (<a href="https://fluxrpc.com/docs/rugcheck/getTokenReport" target="_blank" rel="noopener">https://fluxrpc.com/docs/rugcheck/getTokenReport</a>).
+</li><li><strong>Check the creator's current holdings</strong> against what they bought at launch.
+</li><li><strong>Trace the creator's funding.</strong> Where did the SOL come from? A fresh wallet funded shortly before launch from another wallet is worth tracing back.
+</li><li><strong>Find wallets funded by the creator</strong> before or around launch. These may be used to buy supply without it showing as the creator's holding.
+</li><li><strong>List previous launches by the same deployer.</strong> Solana Tracker documents a deployer endpoint that lists tokens launched by a wallet (<a href="https://docs.solanatracker.io/guides/pumpfun" target="_blank" rel="noopener">https://docs.solanatracker.io/guides/pumpfun</a>).
+</li><li><strong>Look at what happened to those previous tokens</strong>, and whether the creator or linked wallets sold into the collapse.
+</li></ol>
+<p>A 2026 preprint, "Serial Rug-Pull-Like Exits on Pump.fun", links launches through shared creators and funding connections. It finds that collapse episodes cluster in inferred groups more than a label-shuffle benchmark would suggest, and that most episodes were collapses sold by a single creator wallet. The authors are explicit that this is a <strong>retrospective measurement</strong>, not proof of fraud or common ownership, and <strong>not a prospective warning system</strong>. Source: <a href="https://www.alphaxiv.org/abs/2610.41597" target="_blank" rel="noopener">https://www.alphaxiv.org/abs/2610.41597</a></p>
+<h3 id="rs16">Tracking smart money, profitable wallets, snipers, insiders and bundlers</h3>
+<ul>
+<li><strong>"Smart money" labels</strong> are assigned by platforms such as GMGN based on their own criteria. GMGN's Agent API documentation says it outputs metrics identifying snipers, insiders and bundled wallets (<a href="https://docs.gmgn.ai/index/gmgn-agent-api" target="_blank" rel="noopener">https://docs.gmgn.ai/index/gmgn-agent-api</a>). Treat these labels as a starting point. A wallet that was profitable before may be lucky, may be an insider, or may be a bot. Past profit does not guarantee future profit. <span class="lbl lbl-heuristic">[Heuristic]</span>
+</li><li><strong>Snipers</strong> are wallets or bots that buy in the first moments of a launch. Their presence is normal on Solana launches. What matters is <strong>how much they hold</strong> and <strong>whether they are selling</strong>.
+</li><li><strong>Insiders.</strong> GMGN's insider percentage is the share of supply held by wallets the platform classifies as insiders. A guide to reading it notes that 0% reflects the platform's classification at that time and does not rule out connections it has not identified (<a href="https://upwelllaw.com/en/insights/gmgn-insiders-bundles-top10" target="_blank" rel="noopener">https://upwelllaw.com/en/insights/gmgn-insiders-bundles-top10</a>).
+</li><li><strong>Bundlers.</strong> A bundle groups transactions so they execute together. On Solana, Jito bundles execute in sequence, all or nothing. Bundler labels flag wallets involved in this. Bundled buys at launch can mean one party spreading supply across wallets, but they can also be independent snipers who happened to land together. The MemeFees study makes the same point: wallet ownership is not visible, and a bundle can be a group of real snipers. <span class="lbl lbl-evidence">[Evidence]</span>
+</li></ul>
+<h3 id="rs17">Identifying suspicious wallet connections or coordinated buying</h3>
+<p>Patterns traders look for <span class="lbl lbl-heuristic">[Heuristic]</span>:</p>
+<ul>
+<li><strong>Common funding source.</strong> Several early buyer wallets received SOL from the same wallet shortly before launch.
+</li><li><strong>Same-block or same-bundle buys</strong> at creation.
+</li><li><strong>Similar buy sizes and timing</strong> across wallets.
+</li><li><strong>Tokens transferred</strong> from the creator or early wallets to other wallets instead of being bought. This hides concentration from "top holder" views that only look at current balances without history.
+</li><li><strong>Coordinated selling.</strong> Several linked wallets selling within a short window.
+</li><li><strong>Cluster views.</strong> Bubblemaps draws links between holders when there has been an on-chain transfer between them. Its wiki notes that a link raises the question of why the wallets are connected, and that maps are guaranteed to have been refreshed within the last six hours, with possible delays for newly launched tokens (<a href="https://wiki.bubblemaps.io/bubblemaps-v2/how-does-it-work" target="_blank" rel="noopener">https://wiki.bubblemaps.io/bubblemaps-v2/how-does-it-work</a>). For a token that is minutes old, a cluster map may be stale or incomplete.
+</li><li><strong>RugCheck insider networks.</strong> RugCheck's token report includes an "Insider Networks" section (<a href="https://fluxrpc.com/docs/rugcheck/getTokenReport" target="_blank" rel="noopener">https://fluxrpc.com/docs/rugcheck/getTokenReport</a>).
+</li></ul>
+<p>Important caveat: <strong>exchange wallets and shared services create links between unrelated people.</strong> A shared funding source is a reason to investigate, not proof of coordination. <span class="lbl lbl-evidence-based">[Evidence-based reasoning]</span></p>
+<h3 id="rs18">Developer history that raises or lowers confidence <span class="lbl lbl-heuristic">[Heuristic]</span></h3>
+<p><strong>Lowers confidence:</strong></p>
+<ul>
+<li>Many previous launches, most of which collapsed quickly.
+</li><li>A pattern of the creator selling early on previous tokens.
+</li><li>Funding links to wallets involved in previous collapses.
+</li><li>Reused names, images or socials from earlier failed launches.
+</li><li>A brand-new wallet funded just before launch, with no history. This is not proof of bad intent, but it gives you nothing to check.
+</li></ul>
+<p><strong>Raises confidence:</strong></p>
+<ul>
+<li>A deployer with previous launches that survived and traded for a meaningful time, with the creator not dumping.
+</li><li>Transparent identity or a public track record. This is weaker than it sounds, because identities can be borrowed or bought.
+</li><li>The creator still holding a reasonable position without selling into strength. Note that holding can also be strategic.
+</li></ul>
+<p>In the MemeFees graduated cohort, <strong>93.4%</strong> of creator wallets (where the creator bought) held 10% or less of their launch buy when checked. Tokens moved to other wallets counted as moved. So creator exits after graduation are common, and a creator still holding is the exception in that sample. <span class="lbl lbl-evidence">[Evidence, MemeFees]</span></p>
+<hr>
+<h2 id="rs19">4. Identifying potential pumps</h2>
+<h3 id="rs20">Observable signals traders associate with a higher chance of a move <span class="lbl lbl-heuristic">[Heuristic]</span></h3>
+<p>None of these is a reliable predictor. Traders treat them as reasons to watch more closely:</p>
+<ul>
+<li>Holder count rising steadily, with new wallets rather than recycled ones.
+</li><li>Buy volume coming from many independent wallets, with early buyers not immediately selling.
+</li><li>Price holding up after early sellers exit, rather than collapsing.
+</li><li>Social mentions growing from accounts that are not obviously coordinated.
+</li><li>A narrative that is spreading to new communities.
+</li></ul>
+<h3 id="rs21">Genuine accumulation vs artificial volume</h3>
+<p>Signs that lean toward <strong>artificial</strong> activity <span class="lbl lbl-heuristic">[Heuristic]</span>:</p>
+<ul>
+<li>Repeated buys and sells of nearly identical size.
+</li><li>High transaction counts from a small number of wallets.
+</li><li>Volume that spikes without a matching rise in unique holders.
+</li><li>Wallets that buy and sell in tight loops, often funded from the same source.
+</li><li>Chart patterns that look mechanically regular.
+</li></ul>
+<p>Signs that lean toward <strong>genuine</strong> activity <span class="lbl lbl-heuristic">[Heuristic]</span>:</p>
+<ul>
+<li>A growing number of distinct holders.
+</li><li>Varied trade sizes.
+</li><li>Buyers who hold for longer than a few seconds or minutes.
+</li><li>Activity that continues after the initial launch bots leave.
+</li></ul>
+<p>Even "genuine-looking" flow can be staged by a well-funded operator using many wallets. Treat this distinction as probabilistic.</p>
+<h3 id="rs22">Recognising buying momentum before it is obvious</h3>
+<p>Traders watch for <strong>changes in the rate</strong> of activity rather than absolute levels <span class="lbl lbl-heuristic">[Heuristic]</span>:</p>
+<ul>
+<li>Holder growth accelerating.
+</li><li>The share of buys from new wallets increasing.
+</li><li>Liquidity increasing alongside price.
+</li><li>The token appearing in wallet trackers of traders you follow, before it appears on trending lists.
+</li></ul>
+<p>The honest limitation: by the time momentum is visible on-chain, bots and fast traders are often already in. Being early is not the same as having an edge.</p>
+<h3 id="rs23">Patterns traders report seeing in tokens that later did well <span class="lbl lbl-heuristic">[Heuristic, not verified]</span></h3>
+<p>Traders commonly describe:</p>
+<ul>
+<li>An early run-up, then a pullback or consolidation where holders do not all leave.
+</li><li>Holder count that keeps rising during the consolidation.
+</li><li>Early snipers and bundles that have sold out, reducing overhead supply.
+</li><li>A narrative that keeps producing new attention.
+</li></ul>
+<p>These are retrospective observations. Patterns that look like this also appear in tokens that then collapse, so they are not confirmation.</p>
+<h3 id="rs24">Potential large upside vs likely rug pull</h3>
+<p>A rug pull cannot be ruled out by chart shape. What traders can do is check <strong>the mechanisms</strong> that make a rug possible, and <strong>the concentration</strong> that makes a dump damaging <span class="lbl lbl-evidence">[Evidence for the mechanisms; Heuristic for the weighting]</span>:</p>
+<ul>
+<li>Can supply be increased? (mint authority)
+</li><li>Can holders be frozen or blocked from selling? (freeze authority, Token-2022 permanent delegate, transfer hooks, default frozen accounts)
+</li><li>Can a fee be raised to make selling uneconomic? (Token-2022 transfer fee)
+</li><li>Can liquidity be removed? (LP not locked or burnt)
+</li><li>Is supply concentrated in the creator, bundles, or linked clusters that could sell at once?
+</li></ul>
+<p>The Solana rug pull study distilled three representative patterns: <strong>freeze authority abuse, liquidity withdrawal, and pump-and-dump</strong> (<a href="https://arxiv.org/abs/2603.24625" target="_blank" rel="noopener">https://arxiv.org/abs/2603.24625</a>). The first three questions above map directly onto the first two patterns. Pump-and-dump is harder to detect in advance because it is behavioural.</p>
+<p>On <strong>EVM chains</strong>, the equivalent checks are different: honeypot logic that blocks sells, buy and sell taxes that can be changed, blacklist functions, proxy contracts, and owner privileges that have not been renounced. GoPlus describes its token security checks as covering honeypots, buy/sell tax, modifiable tax, mint functions, ownership, proxy contracts and liquidity locks (<a href="https://gopluslabs.io/en/token-security-api" target="_blank" rel="noopener">https://gopluslabs.io/en/token-security-api</a>).</p>
+<hr>
+<h2 id="rs25">5. Social and narrative analysis</h2>
+<h3 id="rs26">How important are narratives, memes and social momentum?</h3>
+<p>Very important for <strong>upside</strong>, because memecoin prices are driven largely by attention. But social signals are <strong>among the easiest to fake</strong>: bought followers, bot replies, paid callers, and coordinated posting. So social data is useful for understanding <em>why</em> people might buy, and weak as proof that demand is real. <span class="lbl lbl-heuristic">[Heuristic]</span></p>
+<p>Paid promotion is visible in some places. DexScreener's API exposes latest ads and boosted tokens (<a href="https://docs.dexscreener.com/api/reference" target="_blank" rel="noopener">https://docs.dexscreener.com/api/reference</a>). A boost or ad tells you someone paid for visibility. It does not tell you the token is good or bad, but it means visibility is not purely organic.</p>
+<h3 id="rs27">Evaluating whether attention is growing organically <span class="lbl lbl-heuristic">[Heuristic]</span></h3>
+<ul>
+<li>Are mentions coming from <strong>varied, established accounts</strong>, or from many new or low-activity accounts posting similar text?
+</li><li>Are people discussing the meme itself, or only posting the contract address and price targets?
+</li><li>Does social growth line up with on-chain holder growth?
+</li><li>Did the linked social account exist before the token, and does it have a history unrelated to promotion?
+</li><li>Is engagement proportionate to follower counts?
+</li></ul>
+<h3 id="rs28">Identifying a narrative early rather than after it is crowded <span class="lbl lbl-heuristic">[Heuristic]</span></h3>
+<ul>
+<li>Watch the <strong>origin event</strong>: a viral post, news story, or public figure's comment. The first tokens launched on a fresh event are early by definition, but most of them fail, and copycats appear within minutes.
+</li><li>Count <strong>how many tokens already exist</strong> on the same narrative. A crowded field of copies means attention is split.
+</li><li>Check whether the token you are looking at is the one the community actually rallied around, by contract address.
+</li><li>Be aware that "early" in a narrative can still mean buying after insiders.
+</li></ul>
+<hr>
+<h2 id="rs29">6. Entry and risk management</h2>
+<h3 id="rs30">Determining an entry point <span class="lbl lbl-heuristic">[Heuristic]</span></h3>
+<p>Common approaches:</p>
+<ul>
+<li>Avoid buying the first vertical candle right after launch, when snipers and bundles are positioned to sell.
+</li><li>Wait to see whether the token survives its first wave of early selling.
+</li><li>Prefer entries after a pullback that holds, with holder count stable or rising.
+</li><li>Check price impact for your order size before entering.
+</li><li>Decide the exit plan <strong>before</strong> entering.
+</li></ul>
+<p>None of these guarantees a better outcome. They are ways to avoid the most obvious bad entries.</p>
+<h3 id="rs31">When traders refuse to enter even if a token looks promising <span class="lbl lbl-heuristic">[Heuristic]</span></h3>
+<ul>
+<li>Any hard security failure (see the rejection filters below).
+</li><li>Supply heavily concentrated in linked wallets.
+</li><li>Deployer with a clear history of repeated collapses.
+</li><li>Signs of bundled launch control, such as graduation within the first blocks.
+</li><li>The chart has already gone vertical and you would be buying from early holders.
+</li><li>You cannot verify the contract address.
+</li><li>Social hype is the only positive signal.
+</li><li>Entering would require money you cannot afford to lose.
+</li></ul>
+<h3 id="rs32">Position size, exits and losses <span class="lbl lbl-heuristic">[Heuristic]</span></h3>
+<ul>
+<li><strong>Position size:</strong> many traders size memecoin positions as small fractions of their trading capital, on the assumption that a total loss is possible. Choose a size where losing it all would not change your finances.
+</li><li><strong>Exits:</strong> decide in advance what would make you sell, both on the upside (taking profit in parts) and on the downside (a thesis break, such as the deployer selling or liquidity dropping).
+</li><li><strong>Taking profit in stages</strong> is common, so that a reversal does not erase all gains. It also caps upside.
+</li><li><strong>Losses:</strong> accept that many positions will lose. Track results honestly, including fees and slippage.
+</li><li><strong>Costs:</strong> fees, priority fees, slippage and price impact matter more on small, illiquid tokens.
+</li></ul>
+<h3 id="rs33">Immediate red flags</h3>
+<ul>
+<li>Mint or freeze authority not revoked.
+</li><li>Dangerous Token-2022 extensions.
+</li><li>Liquidity that can be removed by the deployer.
+</li><li>Creator or linked cluster holding a large share.
+</li><li>Graduation or curve completion within seconds or blocks of creation.
+</li><li>Top holders funded from the same source.
+</li><li>Volume far out of proportion to unique holders.
+</li><li>Copied branding with a different contract address.
+</li><li>Socials created at the same time as the token, or impersonating someone.
+</li></ul>
+<hr>
+<h2 id="rs34">7. Real trading checklist</h2>
+<p>Reliability ratings are qualitative judgements: <strong>High</strong> means the item is an objective on-chain fact; <strong>Medium</strong> means it is informative but interpretable; <strong>Low</strong> means it is easy to fake or weakly related to outcomes.</p>
+<h3 id="rs35">Step 1: Verify the token</h3>
+<ul>
+<li><strong>What it means:</strong> confirming the contract address matches the token being discussed.
+</li><li><strong>Why it matters:</strong> copycat tokens with identical names and images are common.
+</li><li><strong>Positive:</strong> the address matches the one from the official or original source.
+</li><li><strong>Negative:</strong> the address comes only from a reply, DM or screenshot.
+</li><li><strong>Threshold:</strong> none; exact match only.
+</li><li><strong>Where:</strong> Solscan, DexScreener, the launchpad page.
+</li><li><strong>Reliability:</strong> High.
+</li></ul>
+<h3 id="rs36">Step 2: Mint authority</h3>
+<ul>
+<li><strong>What it means:</strong> whether someone can create more tokens.
+</li><li><strong>Why it matters:</strong> new supply can dilute holders.
+</li><li><strong>Positive:</strong> revoked (null).
+</li><li><strong>Negative:</strong> still set.
+</li><li><strong>Threshold:</strong> revoked is the common requirement. <span class="lbl lbl-heuristic">[Heuristic]</span>
+</li><li><strong>Where:</strong> Solscan, RugCheck, Birdeye token security.
+</li><li><strong>Reliability:</strong> High as a fact.
+</li></ul>
+<h3 id="rs37">Step 3: Freeze authority</h3>
+<ul>
+<li><strong>What it means:</strong> whether someone can freeze token accounts.
+</li><li><strong>Why it matters:</strong> frozen holders cannot sell. Freeze authority abuse is one of the three rug patterns in the Solana study. <span class="lbl lbl-evidence">[Evidence]</span>
+</li><li><strong>Positive:</strong> revoked.
+</li><li><strong>Negative:</strong> still set.
+</li><li><strong>Threshold:</strong> revoked. <span class="lbl lbl-heuristic">[Heuristic]</span>
+</li><li><strong>Where:</strong> Solscan, RugCheck. RugCheck's docs say a non-null freeze authority triggers a warning and raises its risk score substantially.
+</li><li><strong>Reliability:</strong> High as a fact.
+</li></ul>
+<h3 id="rs38">Step 4: Token-2022 extensions</h3>
+<ul>
+<li><strong>What it means:</strong> optional features on Token-2022 mints.
+</li><li><strong>Why it matters:</strong> a permanent delegate can transfer or burn tokens from any holder's account; transfer fees can be changed by the fee authority; transfer hooks can add custom logic. Revoked mint and freeze authority does not cover these. <span class="lbl lbl-evidence">[Evidence, <a href="https://soltidy.com/blog/token-2022-explained-for-traders]" target="_blank" rel="noopener">https://soltidy.com/blog/token-2022-explained-for-traders]</a></span>
+</li><li><strong>Positive:</strong> classic SPL token, or Token-2022 with no risky extensions.
+</li><li><strong>Negative:</strong> permanent delegate, transfer hook, modifiable transfer fee, default frozen state, non-transferable.
+</li><li><strong>Threshold:</strong> none; presence of a risky extension is the issue.
+</li><li><strong>Where:</strong> Solscan, RugCheck (token program and extensions fields).
+</li><li><strong>Reliability:</strong> High as a fact.
+</li></ul>
+<h3 id="rs39">Step 5: Metadata mutability</h3>
+<ul>
+<li><strong>What it means:</strong> whether name, symbol or image can be changed.
+</li><li><strong>Why it matters:</strong> metadata can be swapped to impersonate another token.
+</li><li><strong>Positive:</strong> immutable.
+</li><li><strong>Negative:</strong> mutable.
+</li><li><strong>Threshold:</strong> none. RugCheck treats mutable metadata as a minor warning.
+</li><li><strong>Where:</strong> Solscan, RugCheck.
+</li><li><strong>Reliability:</strong> Medium.
+</li></ul>
+<h3 id="rs40">Step 6: Liquidity and LP control</h3>
+<ul>
+<li><strong>What it means:</strong> how much can be traded against, and whether it can be withdrawn.
+</li><li><strong>Why it matters:</strong> determines exit price impact and liquidity-removal risk.
+</li><li><strong>Positive:</strong> meaningful liquidity relative to market cap; LP burnt or locked. Pump.fun migrations to PumpSwap burn the LP tokens. <span class="lbl lbl-evidence">[Evidence]</span>
+</li><li><strong>Negative:</strong> thin liquidity, LP held by the deployer, liquidity falling.
+</li><li><strong>Threshold:</strong> no validated minimum. Traders set their own relative to position size. <span class="lbl lbl-heuristic">[Heuristic]</span>
+</li><li><strong>Where:</strong> DexScreener, Birdeye, RugCheck (markets and lockers; RugCheck notes it excludes pools under 1k liquidity from analysis).
+</li><li><strong>Reliability:</strong> High for the amounts; Medium for interpreting lock status across platforms.
+</li></ul>
+<h3 id="rs41">Step 7: Liquidity-to-market-cap relationship</h3>
+<ul>
+<li><strong>What it means:</strong> how much of the displayed valuation is backed by tradable liquidity.
+</li><li><strong>Why it matters:</strong> a high market cap with low liquidity cannot be exited at the displayed price.
+</li><li><strong>Positive:</strong> liquidity substantial relative to market cap.
+</li><li><strong>Negative:</strong> very high market cap on very thin liquidity.
+</li><li><strong>Threshold:</strong> none validated. <span class="lbl lbl-heuristic">[Heuristic]</span>
+</li><li><strong>Where:</strong> DexScreener, Birdeye.
+</li><li><strong>Reliability:</strong> Medium.
+</li></ul>
+<h3 id="rs42">Step 8: Launch forensics (creation block and bundles)</h3>
+<ul>
+<li><strong>What it means:</strong> who bought at creation, and whether buys were bundled.
+</li><li><strong>Why it matters:</strong> early concentrated buying means supply sits with few parties.
+</li><li><strong>Positive:</strong> many independent early buyers over time.
+</li><li><strong>Negative:</strong> creator or bundle bought a large share in the create block; graduation within the first blocks.
+</li><li><strong>Threshold:</strong> MemeFees defined "bundled at launch" as other wallets buying 5% or more in the create block, and found this in 22.4% of sampled launches. That is a measurement definition, not a trading threshold.
+</li><li><strong>Where:</strong> Solscan transaction history, GMGN bundler labels, MemeFees-style launch checks.
+</li><li><strong>Reliability:</strong> Medium. Ownership of wallets is not visible.
+</li></ul>
+<h3 id="rs43">Step 9: Holder distribution</h3>
+<ul>
+<li><strong>What it means:</strong> how supply is spread across holders.
+</li><li><strong>Why it matters:</strong> concentrated supply can be dumped.
+</li><li><strong>Positive:</strong> top holders are mostly pools or the curve, and no single wallet dominates.
+</li><li><strong>Negative:</strong> a few wallets hold large shares.
+</li><li><strong>Threshold:</strong> traders often look at top-10 holder share excluding pools. Common cutoffs vary and are not validated. <span class="lbl lbl-heuristic">[Heuristic]</span>
+</li><li><strong>Where:</strong> Solscan holders, RugCheck top holders, GMGN top-10, Birdeye.
+</li><li><strong>Reliability:</strong> Medium. Distribution across many wallets can hide one owner.
+</li></ul>
+<h3 id="rs44">Step 10: Wallet clusters</h3>
+<ul>
+<li><strong>What it means:</strong> groups of holders linked by transfers or funding.
+</li><li><strong>Why it matters:</strong> reveals hidden concentration.
+</li><li><strong>Positive:</strong> no large linked clusters outside pools.
+</li><li><strong>Negative:</strong> clusters holding a large combined share, especially linked to the creator.
+</li><li><strong>Threshold:</strong> none validated. <span class="lbl lbl-heuristic">[Heuristic]</span>
+</li><li><strong>Where:</strong> Bubblemaps, RugCheck insider networks, manual funding traces on Solscan.
+</li><li><strong>Reliability:</strong> Medium. Links can come from exchanges; new-token maps can lag.
+</li></ul>
+<h3 id="rs45">Step 11: Creator holdings and behaviour</h3>
+<ul>
+<li><strong>What it means:</strong> what the creator bought, holds and sold.
+</li><li><strong>Why it matters:</strong> creator selling is a direct source of supply.
+</li><li><strong>Positive:</strong> creator holds a modest share and is not selling into buyers.
+</li><li><strong>Negative:</strong> creator sold or moved most of the launch buy; creator sends tokens to fresh wallets.
+</li><li><strong>Threshold:</strong> none validated. <span class="lbl lbl-heuristic">[Heuristic]</span>
+</li><li><strong>Where:</strong> Solscan, RugCheck creator balance, GMGN dev wallet info.
+</li><li><strong>Reliability:</strong> Medium to High for observed balances; Medium for intent.
+</li></ul>
+<h3 id="rs46">Step 12: Deployer history</h3>
+<ul>
+<li><strong>What it means:</strong> previous tokens from the same deployer and linked wallets.
+</li><li><strong>Why it matters:</strong> repeated patterns can recur, though history is not destiny.
+</li><li><strong>Positive:</strong> few launches, none with obvious dumps.
+</li><li><strong>Negative:</strong> many launches that collapsed, with creator or linked selling.
+</li><li><strong>Threshold:</strong> none validated. <span class="lbl lbl-heuristic">[Heuristic]</span>
+</li><li><strong>Where:</strong> Solana Tracker deployer endpoint, Solscan, GMGN.
+</li><li><strong>Reliability:</strong> Medium. Deployers can switch wallets.
+</li></ul>
+<h3 id="rs47">Step 13: Snipers and early buyers</h3>
+<ul>
+<li><strong>What it means:</strong> wallets that bought in the first moments.
+</li><li><strong>Why it matters:</strong> they often sell into later demand.
+</li><li><strong>Positive:</strong> early buyers have mostly sold and price held.
+</li><li><strong>Negative:</strong> snipers still hold a large share.
+</li><li><strong>Threshold:</strong> none validated. <span class="lbl lbl-heuristic">[Heuristic]</span>
+</li><li><strong>Where:</strong> GMGN, Solscan.
+</li><li><strong>Reliability:</strong> Low to Medium.
+</li></ul>
+<h3 id="rs48">Step 14: Smart money labels</h3>
+<ul>
+<li><strong>What it means:</strong> platform labels for wallets with past profits.
+</li><li><strong>Why it matters:</strong> may indicate informed buying, or may not.
+</li><li><strong>Positive:</strong> several independently profitable wallets buying and holding.
+</li><li><strong>Negative:</strong> labelled wallets buying and quickly selling; wallets that are actually insiders.
+</li><li><strong>Threshold:</strong> none.
+</li><li><strong>Where:</strong> GMGN and similar trackers.
+</li><li><strong>Reliability:</strong> Low. Labels are platform-defined and backward-looking.
+</li></ul>
+<h3 id="rs49">Step 15: Buy/sell activity and unique traders</h3>
+<ul>
+<li><strong>What it means:</strong> counts and volumes of buys and sells, and how many distinct wallets trade.
+</li><li><strong>Why it matters:</strong> shows whether demand is broad.
+</li><li><strong>Positive:</strong> many unique buyers, varied sizes, holders rising.
+</li><li><strong>Negative:</strong> few wallets producing most volume; repeated identical trades.
+</li><li><strong>Threshold:</strong> none validated. <span class="lbl lbl-heuristic">[Heuristic]</span>
+</li><li><strong>Where:</strong> DexScreener, Birdeye trade data, GMGN.
+</li><li><strong>Reliability:</strong> Low to Medium.
+</li></ul>
+<h3 id="rs50">Step 16: Volume quality</h3>
+<ul>
+<li><strong>What it means:</strong> whether volume reflects independent trading.
+</li><li><strong>Why it matters:</strong> volume is easy to manufacture.
+</li><li><strong>Positive:</strong> volume grows with unique holders.
+</li><li><strong>Negative:</strong> volume spikes without holder growth.
+</li><li><strong>Threshold:</strong> none validated. <span class="lbl lbl-heuristic">[Heuristic]</span>
+</li><li><strong>Where:</strong> DexScreener, Birdeye.
+</li><li><strong>Reliability:</strong> Low.
+</li></ul>
+<h3 id="rs51">Step 17: Socials and narrative</h3>
+<ul>
+<li><strong>What it means:</strong> the story and community around the token.
+</li><li><strong>Why it matters:</strong> attention drives memecoin demand.
+</li><li><strong>Positive:</strong> organic discussion from varied accounts, a timely meme, holder growth alongside social growth.
+</li><li><strong>Negative:</strong> bot-like engagement, paid promotion as the only visibility, impersonation.
+</li><li><strong>Threshold:</strong> none.
+</li><li><strong>Where:</strong> X, Telegram, DexScreener token profile, ads and boosts feeds.
+</li><li><strong>Reliability:</strong> Low.
+</li></ul>
+<h3 id="rs52">Step 18: Chart and entry context</h3>
+<ul>
+<li><strong>What it means:</strong> where price is relative to recent moves.
+</li><li><strong>Why it matters:</strong> entering after a vertical move means buying from earlier holders.
+</li><li><strong>Positive:</strong> consolidation with stable holders.
+</li><li><strong>Negative:</strong> parabolic candle, large early holders yet to sell.
+</li><li><strong>Threshold:</strong> none.
+</li><li><strong>Where:</strong> DexScreener, Birdeye, GMGN charts.
+</li><li><strong>Reliability:</strong> Low.
+</li></ul>
+<h3 id="rs53">Step 19: Exit plan and position size</h3>
+<ul>
+<li><strong>What it means:</strong> deciding size and exits before buying.
+</li><li><strong>Why it matters:</strong> limits damage when the token fails.
+</li><li><strong>Positive:</strong> small size, predefined exits.
+</li><li><strong>Negative:</strong> oversized position, no plan.
+</li><li><strong>Threshold:</strong> personal risk tolerance.
+</li><li><strong>Where:</strong> your own records.
+</li><li><strong>Reliability:</strong> High as a risk control; it does not improve the token.
+</li></ul>
+<hr>
+<h2 id="rs54">8. Scoring system (proposed framework, not validated)</h2>
+<p><strong>This is a proposed framework for organising checks. The weights have not been tested against outcomes and should not be treated as a predictive model.</strong></p>
+<h3 id="rs55">Weights</h3>
+<div class="tw"><table><thead><tr><th>Category</th><th>Weight</th></tr></thead><tbody><tr><td>Security risks</td><td>20</td></tr><tr><td>Liquidity quality</td><td>15</td></tr><tr><td>Developer behavior</td><td>15</td></tr><tr><td>Holder distribution</td><td>12</td></tr><tr><td>Wallet activity</td><td>10</td></tr><tr><td>Buying pressure</td><td>8</td></tr><tr><td>Smart money activity</td><td>6</td></tr><tr><td>Social momentum</td><td>7</td></tr><tr><td>Narrative strength</td><td>7</td></tr><tr><td><strong>Total</strong></td><td><strong>100</strong></td></tr></tbody></table></div>
+<h3 id="rs56">How to score each category</h3>
+<p>Give each category a fraction from 0 to 1, then multiply by its weight.</p>
+<p><strong>Security risks (20)</strong></p>
+<ul>
+<li>Start at 1.0.
+</li><li>Subtract 0.3 for mutable metadata.
+</li><li>Subtract 0.3 if LP is not locked or burnt on a DEX pool where that applies.
+</li><li>Subtract 0.2 if a security scanner reports other warnings.
+</li><li>Any hard security failure sets the whole token to <strong>Rejected</strong> (see veto).
+</li></ul>
+<p><strong>Liquidity quality (15)</strong></p>
+<ul>
+<li>1.0: liquidity substantial relative to market cap, locked or burnt, stable or growing.
+</li><li>0.5: adequate but thin, or falling.
+</li><li>0.0: very thin relative to market cap or position size.
+</li></ul>
+<p><strong>Developer behavior (15)</strong></p>
+<ul>
+<li>1.0: creator holds modestly, not selling, no bad history.
+</li><li>0.5: unknown history, or creator partly exited.
+</li><li>0.0: creator dumped, or history of repeated collapses.
+</li></ul>
+<p><strong>Holder distribution (12)</strong></p>
+<ul>
+<li>1.0: broad distribution, no large clusters.
+</li><li>0.5: moderate concentration or unclear clusters.
+</li><li>0.0: heavy concentration or large linked clusters.
+</li></ul>
+<p><strong>Wallet activity (10)</strong></p>
+<ul>
+<li>1.0: growing unique holders, varied trades.
+</li><li>0.5: mixed.
+</li><li>0.0: few wallets, bot-like loops.
+</li></ul>
+<p><strong>Buying pressure (8)</strong></p>
+<ul>
+<li>1.0: sustained buying from many wallets, early holders not dumping.
+</li><li>0.5: balanced.
+</li><li>0.0: selling dominates, or early holders selling into buyers.
+</li></ul>
+<p><strong>Smart money activity (6)</strong></p>
+<ul>
+<li>1.0: several independently profitable wallets buying and holding.
+</li><li>0.5: some labelled wallets, mixed behaviour.
+</li><li>0.0: none, or labelled wallets selling.
+</li></ul>
+<p><strong>Social momentum (7)</strong></p>
+<ul>
+<li>1.0: organic, varied engagement growing with holders.
+</li><li>0.5: some activity, unclear quality.
+</li><li>0.0: bot-like or paid-only visibility.
+</li></ul>
+<p><strong>Narrative strength (7)</strong></p>
+<ul>
+<li>1.0: clear, timely narrative, token is a leading one for it.
+</li><li>0.5: derivative or crowded narrative.
+</li><li>0.0: no discernible narrative.
+</li></ul>
+<h3 id="rs57">Security veto</h3>
+<p>If any of the following is true, the token is <strong>Rejected regardless of score</strong>:</p>
+<ul>
+<li>Mint authority not revoked.
+</li><li>Freeze authority not revoked.
+</li><li>Permanent delegate, or another Token-2022 extension that lets the issuer move, block or tax holder balances.
+</li><li>Liquidity removable by the deployer.
+</li><li>On EVM: honeypot behaviour, modifiable taxes, blacklist capability, or unrenounced dangerous owner privileges.
+</li></ul>
+<h3 id="rs58">Interpreting the final score <span class="lbl lbl-heuristic">[Heuristic]</span></h3>
+<ul>
+<li><strong>Rejected:</strong> veto triggered. Do not buy.
+</li><li><strong>Below 50:</strong> weak. Multiple concerns.
+</li><li><strong>50–69:</strong> mixed. Watch, do not rush.
+</li><li><strong>70–84:</strong> relatively clean on the checks above. Still speculative.
+</li><li><strong>85–100:</strong> clean across most checks. Still no guarantee.
+</li></ul>
+<p>A high score means <strong>fewer detected risks</strong>, not a higher probability of profit. The bands are arbitrary cutoffs for organising decisions.</p>
+<hr>
+<h2 id="rs59">9. Automation: an early-gem scanner design</h2>
+<h3 id="rs60">Data to collect first</h3>
+<ol>
+<li>New token creation events: mint, creator, timestamp, launchpad.
+</li><li>Mint account data: mint authority, freeze authority, token program, Token-2022 extensions, metadata mutability.
+</li><li>Early trades: creation-block and first-minutes buys, buyer wallets, amounts.
+</li><li>Funding sources of the creator and early buyers.
+</li><li>Liquidity and pool state, LP lock or burn status.
+</li><li>Holder balances over time.
+</li></ol>
+<h3 id="rs61">API providers (verified to exist; check current pricing and limits yourself)</h3>
+<ul>
+<li><strong>Helius</strong>: Solana RPC, DAS API for token data and holders, and webhooks for parsed transactions (<a href="https://www.helius.dev/docs/das/get-tokens" target="_blank" rel="noopener">https://www.helius.dev/docs/das/get-tokens</a>, <a href="https://www.helius.dev/docs/webhooks/quickstart" target="_blank" rel="noopener">https://www.helius.dev/docs/webhooks/quickstart</a>).
+</li><li><strong>Solana Tracker</strong>: pump.fun launch and graduation tracking, search filters, deployer lookups (<a href="https://docs.solanatracker.io/guides/pumpfun" target="_blank" rel="noopener">https://docs.solanatracker.io/guides/pumpfun</a>).
+</li><li><strong>DexScreener API</strong>: pairs, token data, profiles, boosts, ads, community takeovers, trending metas (<a href="https://docs.dexscreener.com/api/reference" target="_blank" rel="noopener">https://docs.dexscreener.com/api/reference</a>).
+</li><li><strong>Birdeye Data API</strong>: token overview, trade data, creation info, token security (<a href="https://birdeye.so/data-api/types-of-data" target="_blank" rel="noopener">https://birdeye.so/data-api/types-of-data</a>).
+</li><li><strong>RugCheck API</strong>: token risk reports, authorities, top holders, insider networks, markets and lockers (<a href="https://fluxrpc.com/docs/rugcheck/getTokenReport" target="_blank" rel="noopener">https://fluxrpc.com/docs/rugcheck/getTokenReport</a>).
+</li><li><strong>GMGN Agent API</strong>: market data and labels for snipers, insiders and bundled wallets (<a href="https://docs.gmgn.ai/index/gmgn-agent-api" target="_blank" rel="noopener">https://docs.gmgn.ai/index/gmgn-agent-api</a>).
+</li><li><strong>Bubblemaps</strong>: holder cluster visualisation; a B2B API is documented, but I did not verify its access terms.
+</li><li><strong>GoPlus</strong>: token security checks, mainly relevant for EVM (<a href="https://gopluslabs.io/en/token-security-api" target="_blank" rel="noopener">https://gopluslabs.io/en/token-security-api</a>).
+</li><li><strong>Solscan</strong>: explorer and Pro API for holders and transactions.
+</li></ul>
+<h3 id="rs62">Checks to run automatically</h3>
+<ul>
+<li>Authority and extension checks (veto).
+</li><li>LP lock or burn status.
+</li><li>Creation-block buy share by creator and other wallets.
+</li><li>Time from creation to graduation.
+</li><li>Top holder concentration excluding pools and curve.
+</li><li>Funding-source clustering of early buyers.
+</li><li>Deployer history lookup.
+</li><li>Holder count and unique trader trends.
+</li><li>Volume vs unique wallet ratios.
+</li></ul>
+<h3 id="rs63">Signals that could trigger an alert <span class="lbl lbl-heuristic">[Heuristic]</span></h3>
+<ul>
+<li>Token passes all veto checks, <strong>and</strong>
+</li><li>No large creation-block concentration, <strong>and</strong>
+</li><li>Holder count growing over a defined window with many unique buyers, <strong>and</strong>
+</li><li>No large linked cluster, <strong>and</strong>
+</li><li>Deployer has no clear history of repeated collapses.
+</li></ul>
+<p>An alert should mean "worth a human look", not "buy".</p>
+<h3 id="rs64">Reducing false positives</h3>
+<ul>
+<li>Require signals to <strong>persist</strong> across several time windows rather than one snapshot.
+</li><li>Combine on-chain demand with holder growth, not volume alone.
+</li><li>Re-check cluster data after launch, since early maps can be incomplete.
+</li><li>Track alerts afterwards, including tokens that failed, to measure how the scanner actually performs. Without this, there is no way to know whether it helps.
+</li><li>Penalise paid boosts as evidence of organic attention, without treating them as proof of a scam.
+</li></ul>
+<h3 id="rs65">Ranking tokens</h3>
+<ol>
+<li>Remove vetoed tokens.
+</li><li>Compute the score from section 8.
+</li><li>Rank by score, then by data completeness. Flag tokens where key data was missing.
+</li><li>Show the reasons behind each score, including warnings, so the trader can review them.
+</li></ol>
+<hr>
+<h2 id="rs66">Signal categories</h2>
+<h3 id="rs67">Hard rejection filters</h3>
+<ul>
+<li>Mint authority active.
+</li><li>Freeze authority active.
+</li><li>Dangerous Token-2022 extensions (permanent delegate, blocking transfer hook, modifiable transfer fee, default frozen).
+</li><li>Liquidity removable by the deployer.
+</li><li>EVM honeypot, blacklist, or modifiable tax.
+</li><li>Contract address does not match the token being discussed.
+</li></ul>
+<h3 id="rs68">Warning signals</h3>
+<ul>
+<li>Large creator or bundle buy in the creation block.
+</li><li>Graduation within the first blocks.
+</li><li>Creator sold or moved most of its launch buy.
+</li><li>Linked wallet clusters among top holders.
+</li><li>Deployer with repeated collapsed launches.
+</li><li>Volume high relative to unique holders.
+</li><li>Mutable metadata.
+</li><li>Paid boosts or ads as the main source of visibility.
+</li><li>Thin liquidity relative to market cap.
+</li></ul>
+<h3 id="rs69">Bullish signals <span class="lbl lbl-heuristic">[Heuristic]</span></h3>
+<ul>
+<li>Clean security settings.
+</li><li>LP burnt or locked.
+</li><li>Broad holder distribution without large clusters.
+</li><li>Holder count rising with many unique buyers.
+</li><li>Early snipers and bundles already sold, with price holding.
+</li><li>Deployer without a bad history.
+</li><li>Organic social discussion aligned with holder growth.
+</li></ul>
+<h3 id="rs70">Entry confirmation signals <span class="lbl lbl-heuristic">[Heuristic]</span></h3>
+<ul>
+<li>Token survives the first wave of early selling.
+</li><li>Pullback holds while holders stay stable or rise.
+</li><li>Liquidity stable or increasing.
+</li><li>Price impact acceptable for the planned size.
+</li><li>Exit plan and position size decided.
+</li></ul>
+<h3 id="rs71">Unreliable or misleading signals</h3>
+<ul>
+<li>High volume alone.
+</li><li>High market cap alone.
+</li><li>Trending-list placement.
+</li><li>Paid boosts.
+</li><li>"Smart money" labels taken at face value.
+</li><li>A 0% insider or bundler reading, which reflects only what the platform detected.
+</li><li>Graduation alone, since many graduations are instant or insider-driven.
+</li><li>Holder count alone, which can be inflated by one party using many wallets.
+</li><li>KOL calls and screenshots of gains.
+</li><li>Chart patterns that resemble past winners.
+</li></ul>
+<hr>
+<h2 id="rs72">Bottom line</h2>
+<p>The most reliable part of this process is <strong>rejecting tokens with clear structural risks</strong>, because those risks are objective on-chain facts. Everything about predicting upside is weaker, noisier and easier to manipulate. A careful process can reduce exposure to obvious rugs and bad entries. It cannot turn newly launched memecoins into a reliably profitable activity, and most new launches do not last. Only trade amounts you can afford to lose entirely.</p></article></section>
+
   <p class="disclaimer">Not financial advice. New meme coins are extremely risky and most go to zero. Risk scores here come only from market data (liquidity, volume, age, price moves, socials). They don't check contracts, holders, honeypots or liquidity locks. Launchpad tags come from the DEX venue ID, which doesn't prove where a token launched.</p>
 </main>
 
-<div class="mobilebar">
-  <button class="btn" id="homeBtnM" type="button" aria-pressed="true">Home</button>
-  <button class="btn" id="filtersBtnM" type="button">Filters <span class="badge" id="fCountM" hidden>0</span></button>
-  <button class="btn" id="degenBtnM" type="button"><span class="degenLabel">Degen</span></button>
-  <button class="btn" id="autoBtnM" type="button" aria-pressed="false"><span id="autoLabelM">Auto off</span></button>
-  <button class="btn primary" id="goM" type="button"><span id="goLabelM">Scan</span></button>
-</div>
+<nav class="viewnav" aria-label="Main">
+  <button type="button" data-view="home" aria-pressed="true">Home</button>
+  <button type="button" data-view="new" aria-pressed="false">New</button>
+  <button type="button" data-view="degen" aria-pressed="false">Degen</button>
+  <button type="button" data-view="portfolio" aria-pressed="false">Portfolio</button>
+  <button type="button" data-view="research" aria-pressed="false">Research</button>
+</nav>
 
 <div class="scrim" id="scrim"></div>
 
@@ -779,6 +1666,7 @@ thead th{background:rgba(16,18,25,.94);-webkit-backdrop-filter:blur(12px);backdr
     <div class="fgroup">
       <label for="liq">Min liquidity</label>
       <div class="field pre"><span class="pre">$</span><input type="number" id="liq" min="0" inputmode="numeric"></div>
+      <label class="chk-row" style="margin-top:8px"><input type="checkbox" id="includeEarly" checked><span>Keep fresh launches below this liquidity<small>Tokens under 24h old from launchpads, or under 6h old, stay visible and are labelled Early or Pending. Turn off to apply the liquidity minimum to them too.</small></span></label>
       <div class="presets" data-for="liq"><button type="button" data-v="0">Any</button><button type="button" data-v="5000">5K</button><button type="button" data-v="20000">20K</button><button type="button" data-v="50000">50K</button><button type="button" data-v="100000">100K</button></div>
     </div>
     <div class="fgroup">
@@ -869,8 +1757,8 @@ const API = "https://api.dexscreener.com";
 const $ = id => document.getElementById(id);
 const SEARCH_TERMS = ["pump","meme","pepe","doge","inu","cat","frog","trump","ai","moon"];
 const FEEDS = ["/token-profiles/recent-updates/v1","/token-profiles/latest/v1","/token-boosts/latest/v1"];
-const SKIP_BASE = new Set(["SOL","WSOL","USDC","USDT","ETH","WETH","BNB","WBNB"]);
-const MAX_SHOWN = 200;
+const SKIP_BASE = new Set(["SOL","WSOL","USDC","USDT","ETH","WETH","BNB","WBNB","USD1","USDC.E","USDBC","DAI","FDUSD","BUSD","PYUSD","USDE","CBBTC","WBTC","BTCB","JITOSOL","MSOL","JUPSOL","BSOL"]);
+const MAX_SHOWN = 600;
 const WATCH_KEY = "mcs_v8_watchlist";      // kept so saved tokens from older versions carry over
 const FILTER_KEY = "mcs_v12_filters";
 const AUTO_MS = 90000;
@@ -880,7 +1768,7 @@ const CHAIN_NAMES = {solana:"Solana",ethereum:"Ethereum",bsc:"BSC",base:"Base",a
 const CHAIN_COLORS = {solana:"#9945ff",ethereum:"#627eea",bsc:"#f0b90b",base:"#0052ff",arbitrum:"#28a0f0",polygon:"#8247e5",optimism:"#ff0420",avalanche:"#e84142",sui:"#4da2ff",ton:"#0098ea",tron:"#ff060a"};
 const LAUNCHPAD_NAMES = {pumpfun:"Pump.fun",flap:"Flap.sh",pons:"Pons",raydium_launchlab:"Raydium LaunchLab",bonk:"Bonk.fun",fourmeme:"Four.meme"};
 
-const DEFAULTS = {tab:"all",tf:"h24",sortKey:"age",sortDir:"asc",chain:"all",search:"",age:72,liq:5000,volume:0,mcapMin:0,mcapMax:0,launchpad:"all",risk:"any",socialX:false,socialTelegram:false,socialDiscord:false,socialWeb:false};
+const DEFAULTS = {tab:"all",tf:"h24",sortKey:"age",sortDir:"asc",chain:"all",search:"",age:72,liq:5000,volume:0,mcapMin:0,mcapMax:0,launchpad:"all",risk:"any",socialX:false,socialTelegram:false,socialDiscord:false,socialWeb:false,includeEarly:true};
 let S = {...DEFAULTS};
 let rows = [];            // processed tokens
 let visibleRows = [];
@@ -1007,7 +1895,9 @@ function dedupe(items){
     const key = p.chainId + ":" + p.baseToken.address.toLowerCase();
     const cur = best.get(key);
     const merged = (links?.length ? links : cur?.links) || [];
-    if (!cur || (p.liquidity?.usd || 0) > (cur.pair.liquidity?.usd || 0)) {
+    const pGT = !!p.scangemGT, curGT = !!cur?.pair.scangemGT;
+    const better = !cur || ((p.liquidity?.usd || 0) > (cur.pair.liquidity?.usd || 0) && !(pGT && !curGT)) || (curGT && !pGT);
+    if (better) {
       best.set(key, {pair:{...p, scangemEarly:!!p.scangemEarly || !!cur?.pair.scangemEarly, scangemLaunchpad:p.scangemLaunchpad || cur?.pair.scangemLaunchpad || "", scangemSource:p.scangemSource || cur?.pair.scangemSource || ""}, links:merged});
     } else {
       cur.links = merged;
@@ -1026,6 +1916,9 @@ async function fetchLaunchpadFeed(){
   }
   if (!feed) throw lastErr || new Error("feed unavailable");
   const items = Array.isArray(feed.tokens) ? feed.tokens : [];
+  sourceStats.feed = items.length;
+  const gen = feed.generatedAt ? Date.parse(feed.generatedAt) : NaN;
+  sourceStats.feedAge = isFinite(gen) ? ago(gen) + " ago" : null;
   const pairs = items.map(item => ({
     chainId:item.chain, dexId:item.launchpad,
     baseToken:{name:item.name || "Unknown token", symbol:item.symbol || "UNKNOWN", address:item.address},
@@ -1174,7 +2067,7 @@ function passes(t, now, ignoreChain){
   const maxAge = (S.tab === "new" ? Math.min(6, +S.age || 72) : (+S.age || 72)) * 3600000;
   if (!t.created || now - t.created > maxAge) return "old";
   // Keep fresh launch announcements visible while pool/liquidity indexing is pending.
-  if (t.liq < (+S.liq || 0) && !(t.isEarlyLaunch && !(t.liq > 0))) return "liq";
+  if (t.liq < (+S.liq || 0) && !(S.includeEarly && isFreshEarly(t, now)) && !(t.isEarlyLaunch && !(t.liq > 0))) return "liq";
   if (t.vol24 < (+S.volume || 0)) return "volume";
   if (+S.mcapMin && t.mcap < +S.mcapMin) return "mcap";
   if (+S.mcapMax && t.mcap > +S.mcapMax) return "mcap";
@@ -1247,7 +2140,7 @@ function rowHTML(t, i){
   const on = watchlist.has(t.key);
   return `<tr data-open="${esc(t.key)}">
     <td class="rank sticky-1"><button class="star ${on ? "on" : ""}" data-watch="${esc(t.key)}" aria-label="${on ? "Remove from" : "Add to"} watchlist" type="button">${on ? "★" : "☆"}</button><div>${i+1}</div></td>
-    <td class="l sticky-2">${tokenCell(t) + (t.isEarlyLaunch && !(t.liq > 0) ? '<small class="dim" style="display:block;margin:3px 0 0 42px">EARLY LAUNCH · market data pending</small>' : '')}</td>
+    <td class="l sticky-2">${tokenCell(t) + earlyBadge(t)}</td>
     <td>${fmtPrice(t.price)}</td>
     <td class="dim">${ago(t.created)}</td>
     <td>${(() => { const x = t.tx[S.tf]; return x ? fmtN(x.b + x.s) : "–"; })()}</td>
@@ -1265,7 +2158,7 @@ function rowHTML(t, i){
 function cardHTML(t){
   const on = watchlist.has(t.key), ch = t.chg[S.tf];
   return `<article class="card" data-open="${esc(t.key)}" tabindex="0">
-    <div class="card-top"><div>${tokenCell(t) + (t.isEarlyLaunch && !(t.liq > 0) ? '<small class="dim" style="display:block;margin:4px 0 0 42px">EARLY LAUNCH · market data pending</small>' : '')}</div><div class="card-px"><div class="p">${fmtPrice(t.price)}</div><span class="pill ${dirCls(ch)}" style="min-width:0;margin-top:3px">${TF_LABEL[S.tf]} ${pct(ch)}</span></div></div>
+    <div class="card-top"><div>${tokenCell(t) + earlyBadge(t)}</div><div class="card-px"><div class="p">${fmtPrice(t.price)}</div><span class="pill ${dirCls(ch)}" style="min-width:0;margin-top:3px">${TF_LABEL[S.tf]} ${pct(ch)}</span></div></div>
     <div class="card-grid">
       <div><span>Age</span><b>${ago(t.created)}</b></div>
       <div><span>Vol ${TF_LABEL[S.tf]}</span><b>${t.vol[S.tf] ? fmt(t.vol[S.tf]) : "–"}</b></div>
@@ -1295,6 +2188,7 @@ function activeFilterList(){
   const L = [];
   if (+S.age !== DEFAULTS.age) L.push(["age", `Age ≤ ${S.age}h`]);
   if (+S.liq !== DEFAULTS.liq) L.push(["liq", `Liq ≥ ${fmt(+S.liq)}`]);
+  if (!S.includeEarly) L.push(["includeEarly", "Early launches filtered by liquidity"]);
   if (+S.volume) L.push(["volume", `Vol ≥ ${fmt(+S.volume)}`]);
   if (+S.mcapMin) L.push(["mcapMin", `MC ≥ ${fmt(+S.mcapMin)}`]);
   if (+S.mcapMax) L.push(["mcapMax", `MC ≤ ${fmt(+S.mcapMax)}`]);
@@ -1345,7 +2239,7 @@ function render(){
   $("watchCount").textContent = watchlist.size;
   const af = activeFilterList();
   $("activeFilters").innerHTML = af.map(([k,l]) => `<button class="chip active-f" type="button" data-clear="${k}">${esc(l)}<span class="x" aria-hidden="true">✕</span><span class="sr">Remove filter</span></button>`).join("") + (af.length > 1 ? `<button class="btn ghost sm" type="button" data-reset>Clear all</button>` : "");
-  for (const id of ["fCount","fCountM"]) { $(id).textContent = af.filter(a => a[0] !== "search").length; $(id).hidden = !af.filter(a => a[0] !== "search").length; }
+  for (const id of ["fCount"]) { $(id).textContent = af.filter(a => a[0] !== "search").length; $(id).hidden = !af.filter(a => a[0] !== "search").length; }
   $("showRes").textContent = rows.length ? `Show ${keep.length.toLocaleString()} results` : "Done";
   renderSortSelect();
 
@@ -1355,6 +2249,9 @@ function render(){
     const parts = [["too old",funnel.old],["low liquidity",funnel.liq],["low volume",funnel.volume],["market cap",funnel.mcap],["venue",funnel.venue],["risk",funnel.risk],["socials",funnel.social],["search",funnel.search],["other chains",funnel.chain],["view",funnel.tab]].filter(p => p[1]);
     $("funnel").innerHTML = parts.length ? parts.map(([l,n]) => `<span>${l} <b>${n}</b></span>`).join("") : "<span>Nothing hidden.</span>";
   }
+  const hs = $("hiddenSummary");
+  if (hs) { hs.innerHTML = rows.length ? hiddenSummaryHTML(keep) : ""; hs.hidden = !rows.length; }
+
   const probs = [...new Set(problems)];
   $("notice").classList.toggle("show", probs.length > 0 && !scanning);
   $("notice").textContent = probs.length ? (visibleRows.length ? "Some sources had problems (results may be partial):\n" : "Scan problems:\n") + probs.slice(0,5).join("\n") : "";
@@ -1707,6 +2604,7 @@ const NUM_FIELDS = ["age","liq","volume","mcapMin","mcapMax"];
 function syncControls(){
   for (const k of NUM_FIELDS) $(k).value = +S[k] ? S[k] : (k === "age" || k === "liq" ? S[k] : "");
   $("launchpad").value = S.launchpad; $("risk").value = S.risk; $("search").value = S.search;
+  if ($("includeEarly")) $("includeEarly").checked = !!S.includeEarly;
   document.querySelectorAll("[data-social]").forEach(b => b.setAttribute("aria-pressed", !!S[b.dataset.social]));
 }
 function serial(){
@@ -1723,11 +2621,11 @@ function applyObj(o){
   if (!TFS.includes(S.tf)) S.tf = "h24";
 }
 function writeURL(){
-  try { const p = new URLSearchParams(serial()); const u = location.pathname + (p.toString() ? "?" + p : ""); history.replaceState(null, "", u); } catch(e) {}
+  try { const p = new URLSearchParams(serial()); const keepView = window.__viewsReady ? appView : (initialView || appView); if (keepView && keepView !== "home") p.set("view", keepView); const u = location.pathname + (p.toString() ? "?" + p : ""); history.replaceState(null, "", u); } catch(e) {}
 }
 function loadState(){
   const p = new URLSearchParams(location.search);
-  if ([...p.keys()].filter(k => k !== "token").length) { const o = {}; p.forEach((v,k) => o[k] = v); applyObj(o); return; }
+  if ([...p.keys()].filter(k => k !== "token" && k !== "view").length) { const o = {}; p.forEach((v,k) => o[k] = v); applyObj(o); return; }
   try { applyObj(JSON.parse(localStorage.getItem(FILTER_KEY) || localStorage.getItem("mcs_v8_filters") || "null")); } catch(e) {}
 }
 
@@ -1735,10 +2633,10 @@ function loadState(){
 function setLive(state, text){ $("liveDot").className = "dot " + (state === "on" ? "on" : state === "busy" ? "busy" : ""); $("liveText").textContent = text; }
 function setScanning(on){
   scanning = on;
-  for (const id of ["go","goM"]) $(id).disabled = on;
+  for (const id of ["go","goT"]) $(id).disabled = on;
   $("goIcon").innerHTML = on ? '<span class="spin"></span>' : "";
   $("goLabel").textContent = on ? "Scanning" : "Scan";
-  $("goLabelM").textContent = on ? "Scanning…" : "Scan";
+  $("goLabelT").textContent = on ? "Scanning…" : "Scan";
 }
 async function scan(){
   if (scanning) return;
@@ -1746,9 +2644,21 @@ async function scan(){
   if (!rows.length) { skeleton(); renderHead(); }
   setLive("busy", "Scanning markets…");
   try {
-    const [{tokens, pairs}, lf] = await Promise.all([discover(), fetchLaunchpadFeed().catch(e => { problems.push("launchpad collector: " + e.message); return {pairs:[], feed:null}; })]);
+    const [{tokens, pairs}, lf, extra, gt] = await Promise.all([
+      discover(),
+      fetchLaunchpadFeed().catch(e => { problems.push("launchpad collector: " + e.message); return {pairs:[], feed:null}; }),
+      fetchExtraFeeds().catch(() => []),
+      fetchGeckoNewPools().catch(e => { problems.push("GeckoTerminal new pools: " + e.message); return []; })
+    ]);
+    const seenTok = new Set(tokens.map(t => t.chainId + ":" + t.tokenAddress.toLowerCase()));
+    for (const t of extra) { const k = t.chainId + ":" + t.tokenAddress.toLowerCase(); if (!seenTok.has(k)) { seenTok.add(k); tokens.push(t); } }
     const enriched = await enrich(tokens);
-    const raw = dedupe([...enriched, ...pairs.map(p => ({pair:p, links:[]})), ...lf.pairs.map(p => ({pair:p, links:[]}))]);
+    // Enrich launch-feed and new-pool tokens with DexScreener market data when available.
+    const have = new Set([...enriched, ...pairs].map(x => { const p = x.pair || x; return p.chainId + ":" + String(p.baseToken?.address || "").toLowerCase(); }));
+    const missing = new Map();
+    for (const p of [...lf.pairs, ...gt]) { const k = p.chainId + ":" + p.baseToken.address.toLowerCase(); if (!have.has(k) && !missing.has(k)) missing.set(k, {chainId:p.chainId, tokenAddress:p.baseToken.address, links:[]}); }
+    const more = missing.size ? await enrichAddresses([...missing.values()]).catch(() => []) : [];
+    const raw = dedupe([...enriched, ...more, ...pairs.map(p => ({pair:p, links:[]})), ...lf.pairs.map(p => ({pair:p, links:[]})), ...gt.map(p => ({pair:p, links:[]}))]);
     rows = raw.map(toRow);
     lastUpdate = Date.now();
     // the launchpad collector is optional; only show its error if nothing else worked
@@ -1762,6 +2672,7 @@ async function scan(){
     render();
     if (autoOn) scheduleAuto();
     if (degenOn && rows.length) degenCycle();
+    if (rows.length && (appView === "degen" || degenOn)) runDegenRanking();
     if (deepToken) openDeepToken();
     refreshPortfolioPrices();
   }
@@ -1769,13 +2680,13 @@ async function scan(){
 function scheduleAuto(){ clearTimeout(autoTimer); const ms = degenOn ? DEGEN_MS : AUTO_MS; nextAt = Date.now() + ms; autoTimer = setTimeout(scan, ms); }
 function setAuto(on){
   autoOn = on;
-  for (const id of ["autoBtn","autoBtnM"]) { $(id).setAttribute("aria-pressed", on); $(id).classList.toggle("primary", false); $(id).style.borderColor = on ? "rgba(34,197,139,.5)" : ""; $(id).style.color = on ? "var(--up)" : ""; }
+  for (const id of ["autoBtn","autoBtnT"]) { $(id).setAttribute("aria-pressed", on); $(id).classList.toggle("primary", false); $(id).style.borderColor = on ? "rgba(34,197,139,.5)" : ""; $(id).style.color = on ? "var(--up)" : ""; }
   if (on) { scheduleAuto(); toast(degenOn ? "Auto-refresh on: every 60 seconds" : "Auto-refresh on: every 90 seconds"); } else { clearTimeout(autoTimer); nextAt = 0; }
   tickAuto();
 }
 function tickAuto(){
   const txt = autoOn && nextAt ? "Auto " + Math.max(0, Math.ceil((nextAt - Date.now()) / 1000)) + "s" : "Auto off";
-  $("autoLabel").textContent = txt; $("autoLabelM").textContent = txt;
+  $("autoLabel").textContent = txt; $("autoLabelT").textContent = txt;
   if (lastUpdate && !scanning && rows.length) $("liveText").textContent = "Live · updated " + agoSec(lastUpdate);
 }
 function agoSec(ms){ const s = Math.round((Date.now() - ms) / 1000); return s < 60 ? s + "s ago" : Math.round(s/60) + "m ago"; }
@@ -1914,7 +2825,7 @@ function removePortfolioPosition(id){
   portfolio.positions=portfolio.positions.filter(p=>p.id!==id);savePortfolio();renderPortfolio();
 }
 $("portfolioForm").addEventListener("submit",e=>{e.preventDefault();addPortfolioToken(e.currentTarget);});
-$("portfolioBtn").addEventListener("click",()=>{$("portfolio").scrollIntoView({behavior:"smooth",block:"start"});});
+$("includeEarly")?.addEventListener("change", e => { S.includeEarly = e.target.checked; render(); });
 $("portfolioRefresh").addEventListener("click",refreshPortfolioPrices);
 document.addEventListener("click",e=>{
   const close=e.target.closest("[data-portfolio-close]");if(close)return recordPortfolioSell(close.dataset.portfolioClose);
@@ -1992,10 +2903,10 @@ for (const k of NUM_FIELDS) $(k).addEventListener("input", () => { S[k] = +$(k).
 $("launchpad").addEventListener("change", () => { S.launchpad = $("launchpad").value; render(); });
 $("risk").addEventListener("change", () => { S.risk = $("risk").value; render(); });
 $("sortM").addEventListener("change", () => { const [k, d] = $("sortM").value.split(":"); S.sortKey = k; S.sortDir = d; render(); });
-for (const id of ["filtersBtn","filtersBtnM"]) $(id).addEventListener("click", () => openDrawer("filterDrawer"));
+for (const id of ["filtersBtn"]) $(id).addEventListener("click", () => openDrawer("filterDrawer"));
 for (const id of ["tipsBtn","tipsBtnM"]) $(id).addEventListener("click", () => openDrawer("tipsDrawer"));
-for (const id of ["go","goM"]) $(id).addEventListener("click", scan);
-for (const id of ["autoBtn","autoBtnM"]) $(id).addEventListener("click", () => setAuto(!autoOn));
+for (const id of ["go","goT"]) $(id).addEventListener("click", scan);
+for (const id of ["autoBtn","autoBtnT"]) $(id).addEventListener("click", () => setAuto(!autoOn));
 for (const id of ["testBtn","testBtnM"]) $(id).addEventListener("click", testApi);
 for (const id of ["shareBtn","shareBtnM"]) $(id).addEventListener("click", shareView);
 for (const id of ["csvBtn","csvBtnM"]) $(id).addEventListener("click", exportCsv);
@@ -2721,8 +3632,7 @@ function renderDegen(){
   $("degen").classList.toggle("show", document.body.classList.contains("view-degen") || degenOn || picks.length > 0);
   $("dgState").textContent = degenOn ? "ON" : "OFF"; $("dgState").className = "st " + (degenOn ? "mon" : "off");
   $("dgOff").textContent = degenOn ? "Turn off" : "Turn on";
-  document.querySelectorAll(".degenLabel").forEach(el => el.textContent = degenOn ? (el.closest("#degenBtnM") ? "Degen on" : "Degen on") : (el.closest("#degenBtnM") ? "Degen" : "Degen mode"));
-  for (const id of ["degenBtn","degenBtnM"]) $(id).classList.toggle("degen-on", degenOn);
+  renderDegenCandidates(dgRankBusy);
   $("picks").innerHTML = picks.length ? picks.map(pickCard).join("") : `<div class="dg-empty"><span class="spin" style="border-color:var(--line-2);border-top-color:var(--accent)"></span>No pick yet. I only pick a token when it passes every safety check, so this can take a few scans.</div>`;
   $("feedCount").textContent = feed.length;
   $("feed").innerHTML = feed.map(f => `<div class="pa ${f.kind === "pick" ? "info" : f.kind}"><time>${new Date(f.t).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"})}</time><span><b>${esc(f.title)}</b> ${esc(f.body)}</span></div>`).join("") || `<span class="dim" style="font-size:12px">No alerts yet.</span>`;
@@ -2741,24 +3651,15 @@ async function startDegen(){
   if (rows.length) degenCycle();
 }
 function stopDegen(){ degenOn = false; clearInterval(monitorTimer); saveDegen(); renderDegen(); toast("Degen mode off"); }
-function setAppView(view){
-  const isDegen = view === "degen";
-  document.body.classList.toggle("view-degen", isDegen);
-  document.body.classList.toggle("view-home", !isDegen);
-  for (const id of ["homeBtn","homeBtnM"]) $(id).setAttribute("aria-pressed", String(!isDegen));
-  for (const id of ["degenBtn","degenBtnM"]) $(id).setAttribute("aria-pressed", String(isDegen));
-  renderDegen();
-  window.scrollTo({top:0,behavior:"smooth"});
-}
+function setAppView(view){ setView(view === "degen" ? "degen" : "home"); }
 function degenBoot(){
-  document.body.classList.add("view-home");
-  $("homeBtn").addEventListener("click", () => setAppView("home"));
-  $("homeBtnM").addEventListener("click", () => setAppView("home"));
+  initViews();
   const wasOn = loadDegen();
   // AUTO_MS for degen: refresh the scan every 60s while on
   renderDegen();
   if (wasOn) { degenOn = true; if (!autoOn) setAuto(true); monitorTimer = setInterval(monitorTick, DEGEN_MS); renderDegen(); }
-  for (const id of ["degenBtn","degenBtnM"]) $(id).addEventListener("click", () => { setAppView("degen"); if (!degenOn && !picks.length) openDrawer("degenIntro"); });
+  $("dgRecheck")?.addEventListener("click", () => runDegenRanking());
+  $("dgShowRejected")?.addEventListener("click", () => { dgShowRejected = !dgShowRejected; renderDegenCandidates(dgRankBusy); });
   $("dgStart").addEventListener("click", startDegen);
   $("dgOff").addEventListener("click", () => degenOn ? stopDegen() : openDrawer("degenIntro"));
   $("dgTest").addEventListener("click", async () => { await askPermission(); notify("Test alert", "Notifications are working. You'll hear this sound for picks and sell alerts.", "info", "test"); });
@@ -2797,7 +3698,6 @@ async function openDeepToken(){
 }
 
 /* ---------- Mandatory X follow gate + Boot ---------- */
-const FOLLOW_KEY = "scangem_x_follow_confirmed_v1";
 function bootApp(){
   loadState();
   syncControls();
@@ -2806,29 +3706,489 @@ function bootApp(){
   degenBoot();
   scan();
 }
-function unlockAfterFollow(){
-  try { localStorage.setItem(FOLLOW_KEY, "1"); } catch(e) {}
-  try { sessionStorage.setItem(FOLLOW_KEY, "1"); } catch(e) {}
-  const gate = $("followGate");
-  if (gate) {
-    gate.hidden = true;
-    gate.style.display = "none";
-  }
-  document.body.classList.remove("follow-locked");
-  bootApp();
+function unlockAfterFollow(){ /* follow gate no longer blocks the app */ }
+(function initFollowBanner(){
+  const b = $("followBanner");
+  let dismissed = false;
+  try { dismissed = localStorage.getItem("scangem_follow_banner_dismissed") === "1"; } catch(e) {}
+  if (b && dismissed) b.hidden = true;
+  $("followDismiss")?.addEventListener("click", () => { if (b) b.hidden = true; try { localStorage.setItem("scangem_follow_banner_dismissed", "1"); } catch(e) {} });
+})();
+/* =========================================================
+   SCANGEM v14 additions: wider discovery, views, hidden summary
+   ========================================================= */
+const GT_NEW_POOLS = "https://api.geckoterminal.com/api/v2/networks/";
+const GT_NEW_NETS = [["solana","solana",3],["base","base",1],["bsc","bsc",1],["eth","ethereum",1]];
+const EXTRA_FEEDS = ["/token-boosts/top/v1","/community-takeovers/latest/v1"];
+const EARLY_WINDOW_H = 24;     // fresh launches younger than this are not hidden by the default liquidity floor
+let sourceStats = {gecko:0, feed:0, feedAge:null, extra:0};
+let appView = "home";
+let initialView = null;
+try { initialView = new URLSearchParams(location.search).get("view"); } catch(e) {}
+
+function numOr0(v){ const n = Number(v); return isFinite(n) ? n : 0; }
+
+async function fetchExtraFeeds(){
+  const res = await Promise.allSettled(EXTRA_FEEDS.map(u => getJSON(API + u)));
+  const out = [];
+  res.forEach((r, i) => {
+    if (r.status === "rejected") { problems.push(EXTRA_FEEDS[i] + ": " + r.reason.message); return; }
+    for (const t of (Array.isArray(r.value) ? r.value : [])) if (t.chainId && t.tokenAddress) out.push({chainId:t.chainId, tokenAddress:t.tokenAddress, links:t.links || [], icon:t.icon || ""});
+  });
+  sourceStats.extra = out.length;
+  return out;
 }
-function initFollowGate(){
-  let confirmed = false;
-  try { confirmed = localStorage.getItem(FOLLOW_KEY) === "1"; } catch(e) {}
-  try { confirmed = confirmed || sessionStorage.getItem(FOLLOW_KEY) === "1"; } catch(e) {}
-  if (confirmed) {
-    $("followGate").hidden = true;
-    document.body.classList.remove("follow-locked");
-    bootApp();
-    return;
+
+function gtPair(pool, chain){
+  const a = pool.attributes || {};
+  const net = String(pool.id || "").split("_")[0];
+  const baseId = pool.relationships?.base_token?.data?.id || "";
+  const address = baseId.startsWith(net + "_") ? baseId.slice(net.length + 1) : "";
+  if (!address) return null;
+  const parts = String(a.name || "").split(" / ");
+  const nm = (parts[0] || "").trim(), qt = (parts[1] || "").trim();
+  const pc = a.price_change_percentage || {}, v = a.volume_usd || {}, tx = a.transactions || {};
+  const txo = {};
+  for (const k of TFS) if (tx[k]) txo[k] = {buys:numOr0(tx[k].buys), sells:numOr0(tx[k].sells)};
+  const dex = pool.relationships?.dex?.data?.id || "";
+  const created = a.pool_created_at ? Date.parse(a.pool_created_at) : null;
+  const num = x => x == null ? undefined : Number(x);
+  return {
+    chainId:chain, dexId:dex, pairAddress:a.address || "",
+    baseToken:{name:nm || "Unknown token", symbol:nm, address},
+    quoteToken:{symbol:qt},
+    priceUsd:a.base_token_price_usd || null,
+    liquidity:{usd:numOr0(a.reserve_in_usd)},
+    volume:{m5:numOr0(v.m5), h1:numOr0(v.h1), h6:numOr0(v.h6), h24:numOr0(v.h24)},
+    priceChange:{m5:num(pc.m5), h1:num(pc.h1), h6:num(pc.h6), h24:num(pc.h24)},
+    txns:txo,
+    marketCap:numOr0(a.market_cap_usd), fdv:numOr0(a.fdv_usd),
+    pairCreatedAt:created && isFinite(created) ? created : null,
+    url:"https://www.geckoterminal.com/" + net + "/pools/" + (a.address || ""),
+    scangemEarly:true, scangemLaunchpad:dex, scangemSource:"GeckoTerminal new pools", scangemGT:true
+  };
+}
+
+async function fetchGeckoNewPools(){
+  const jobs = [];
+  for (const [net, chain, pages] of GT_NEW_NETS) for (let p = 1; p <= pages; p++) jobs.push({net, chain, p});
+  const res = await Promise.allSettled(jobs.map(j => getJSON(GT_NEW_POOLS + j.net + "/new_pools?page=" + j.p)));
+  const out = []; let failed = 0;
+  res.forEach((r, i) => {
+    if (r.status === "rejected") { failed++; return; }
+    for (const pool of (r.value?.data || [])) { const p = gtPair(pool, jobs[i].chain); if (p) out.push(p); }
+  });
+  if (failed === jobs.length) problems.push("GeckoTerminal new pools: unavailable");
+  else if (failed) problems.push("GeckoTerminal new pools: " + failed + " of " + jobs.length + " requests failed");
+  sourceStats.gecko = new Set(out.map(p => p.chainId + ":" + p.baseToken.address.toLowerCase())).size;
+  return out;
+}
+
+// Look up DexScreener market data for launch-feed / new-pool tokens that have no DexScreener pair yet.
+async function enrichAddresses(items){
+  const byChain = {};
+  for (const it of items) (byChain[it.chainId] ||= []).push(it);
+  const jobs = [];
+  for (const chain in byChain) { const arr = byChain[chain]; for (let i = 0; i < arr.length; i += 30) jobs.push({chain, batch:arr.slice(i, i + 30)}); }
+  const out = [];
+  for (let i = 0; i < jobs.length; i += 4) {
+    const got = await Promise.all(jobs.slice(i, i + 4).map(j => fetchBatch(j.chain, j.batch)));
+    got.forEach(g => out.push(...g));
+  }
+  return out;
+}
+
+function isFreshEarly(t, now){
+  if (!t.created) return !!t.isEarlyLaunch;
+  const ageH = (now - t.created) / 3600000;
+  if (ageH > EARLY_WINDOW_H) return false;
+  return !!t.isEarlyLaunch || !!t.launchpad || ageH <= 6;
+}
+function earlyBadge(t){
+  const now = Date.now();
+  if (!(t.liq > 0) && (t.isEarlyLaunch || isFreshEarly(t, now))) return '<span class="ebadge pending">Pending · no liquidity data yet</span>';
+  if (t.liq < (+S.liq || 0) && isFreshEarly(t, now) && S.includeEarly) return '<span class="ebadge early">Early · below liquidity filter</span>';
+  if (t.isEarlyLaunch && t.created && now - t.created <= 6 * 3600000) return '<span class="ebadge early">New launch</span>';
+  return "";
+}
+
+/* ---------- Views ---------- */
+const VIEW_TITLES = {home:"Token discovery", new:"New launches", degen:"Degen mode", portfolio:"Portfolio", research:"Research methodology"};
+function setView(view, opts = {}){
+  if (!VIEW_TITLES[view]) view = "home";
+  appView = view;
+  for (const v of Object.keys(VIEW_TITLES)) document.body.classList.toggle("view-" + v, v === view);
+  document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
+  if (view === "new" && S.tab !== "new") { S.tab = "new"; S.sortKey = "age"; S.sortDir = "asc"; }
+  if (view === "home" && opts.fromNav && S.tab === "new") S.tab = "all";
+  const pt = $("pageTitle"), ps = $("pageSub");
+  const subs = {home:"Live pairs from DexScreener, GeckoTerminal new pools and the launchpad feed. Market-data risk scores do not check contracts.", new:"Tokens under 6 hours old, newest first, including launchpad launches whose liquidity is still pending.", degen:"Ranked candidates from the last 24 hours, screened with hard rejections from the research methodology. A screen result, not a prediction.", portfolio:"Your positions and watchlist, saved on this browser.", research:"The research process experienced on-chain traders describe, with Evidence, Heuristic and Speculation labels kept."};
+  if (pt) pt.textContent = VIEW_TITLES[view];
+  if (ps) ps.textContent = subs[view];
+  if (view === "home" || view === "new") render();
+  if (view === "portfolio") renderPortfolio();
+  if (view === "degen") { renderDegen(); if (rows.length && !degenBusy && Date.now() - dgLastRun > 60000) runDegenRanking(); }
+  try { const p = new URLSearchParams(location.search); p.delete("token"); if (view === "home") p.delete("view"); else p.set("view", view); const s = serial(); for (const k in s) p.set(k, s[k]); history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : "")); } catch(e) {}
+  if (!opts.keepScroll) window.scrollTo({top:0});
+}
+function initViews(){
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-view]");
+    if (b) { e.preventDefault(); setView(b.dataset.view, {fromNav:true}); return; }
+    const rx = e.target.closest("[data-relax]");
+    if (rx) { if (rx.dataset.relax === "liq") { S.liq = 0; } if (rx.dataset.relax === "age") { S.age = 168; } syncControls(); render(); }
+  });
+  window.__viewsReady = true;
+  const want = initialView || new URLSearchParams(location.search).get("view");
+  setView(want && VIEW_TITLES[want] ? want : "home", {keepScroll:true});
+}
+
+/* ---------- Hidden-token summary ---------- */
+function hiddenSummaryHTML(keep){
+  const labels = {old:"older than the max age", liq:"below the minimum liquidity", volume:"below the minimum volume", mcap:"outside the market-cap range", venue:"other venues", risk:"higher risk than allowed", social:"missing required socials", search:"not matching the search", chain:"on other chains", tab:"outside this tab"};
+  const parts = Object.keys(labels).filter(k => funnel[k]).map(k => `<span class="hchip"><b>${funnel[k]}</b> ${labels[k]}</span>`);
+  const hidden = rows.length - keep.length;
+  const capped = keep.length > visibleRows.length ? `<span class="hchip"><b>${keep.length - visibleRows.length}</b> matching but beyond the ${MAX_SHOWN}-row display limit</span>` : "";
+  const early = keep.filter(t => t.liq < (+S.liq || 0)).length;
+  const src = [];
+  if (sourceStats.gecko) src.push(`GeckoTerminal new pools: ${sourceStats.gecko}`);
+  if (sourceStats.feed) src.push(`launchpad collector feed: ${sourceStats.feed}${sourceStats.feedAge ? " (updated " + sourceStats.feedAge + ")" : ""}`);
+  return `<div class="hsum-top"><b>${keep.length.toLocaleString()}</b> of <b>${rows.length.toLocaleString()}</b> discovered tokens match${hidden > 0 ? ` · <b>${hidden.toLocaleString()}</b> hidden` : ""}${early ? ` · <b>${early}</b> early launches kept even though they are below the ${fmt(+S.liq)} liquidity filter` : ""}</div>` +
+    (parts.length || capped ? `<div class="hsum-list">${parts.join("")}${capped}</div>` : "") +
+    (src.length ? `<div class="hsum-src dim">Extra sources this scan: ${esc(src.join(" · "))}</div>` : "") +
+    `<div class="hsum-actions">${funnel.liq ? `<button class="btn sm" type="button" data-relax="liq">Also show tokens below ${fmt(+S.liq)} liquidity</button>` : ""}${funnel.old ? `<button class="btn sm" type="button" data-relax="age">Include older tokens (up to 7 days)</button>` : ""}${hidden ? `<button class="btn ghost sm" type="button" data-reset>Clear filters</button>` : ""}</div>`;
+}
+
+/* =========================================================
+   Degen mode v14: wider candidate pool, hard rejections, proposed methodology score
+   ========================================================= */
+let dgLastRun = 0;
+let dgCandidates = [];
+let dgRankBusy = false;
+let dgShowRejected = false;
+const DG_MAX_DEEP = 24;
+const CURVE_MARKETS = /pump_fun|pumpfun|launchlab|moonshot|boop|meteora_dbc|dynamic_bonding|bonding/i;
+
+function momentumSignal(t){
+  // Separate activity signal (0-100). Describes recent trading activity only; not a safety or profit measure.
+  const h1 = t.tx.h1, m5 = t.tx.m5;
+  const n1 = h1 ? h1.b + h1.s : 0;
+  if (!n1 && !(t.vol.h1 > 0)) return null;
+  let s = 0;
+  const br = n1 ? h1.b / n1 : 0.5;
+  s += Math.max(0, Math.min(35, (br - 0.35) * 100));
+  s += Math.min(25, Math.log10(1 + n1) * 10);
+  s += Math.min(20, Math.log10(1 + (t.vol.h1 || 0)) * 4);
+  const c1 = typeof t.chg.h1 === "number" ? t.chg.h1 : 0;
+  s += c1 > 0 ? Math.min(15, c1 / 10) : Math.max(-10, c1 / 5);
+  const n5 = m5 ? m5.b + m5.s : 0;
+  if (n5 >= 5) s += 5;
+  return Math.max(0, Math.min(100, Math.round(s)));
+}
+
+function token2022Check(d){
+  const prog = String(d.tokenProgram || "");
+  const ext = d.token_extensions;
+  if (!prog && !ext) return {state:"unknown", issues:[]};
+  const is2022 = /TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb/.test(prog);
+  if (!is2022 && !ext) return {state:"classic", issues:[]};
+  if (!ext) return {state:"unknown", issues:[]};
+  const issues = [], notes = [];
+  if (ext.permanentDelegate) issues.push("permanent delegate (can move or burn holder tokens)");
+  if (ext.transferHook && (ext.transferHook.programId || ext.transferHook.program_id)) issues.push("transfer hook (custom transfer logic)");
+  if (ext.nonTransferable) issues.push("non-transferable");
+  const das = ext.defaultAccountState;
+  if (das && /frozen/i.test(typeof das === "string" ? das : JSON.stringify(das))) issues.push("default frozen accounts");
+  const tf = ext.transferFeeConfig;
+  if (tf) {
+    const auth = tf.transferFeeConfigAuthority || tf.transfer_fee_config_authority;
+    const bps = Number(tf.newerTransferFee?.transferFeeBasisPoints ?? tf.newer_transfer_fee?.transfer_fee_basis_points ?? 0);
+    if (auth && !/^1{32}$/.test(auth)) issues.push("modifiable transfer fee");
+    else if (bps > 0) notes.push(`fixed transfer fee of ${bps / 100}%`);
+  }
+  if (ext.pausableConfig) {
+    const pa = ext.pausableConfig.authority;
+    if (pa && !/^1{32}$/.test(pa)) issues.push("pausable transfers");
+  }
+  return {state: issues.length ? "danger" : "ok", issues, notes};
+}
+
+function authorityState(v){
+  if (v === undefined) return "unknown";
+  if (v === null || v === "" || /^1{32}$/.test(String(v))) return "revoked";
+  return "active";
+}
+
+async function assessCandidate(t){
+  const hard = [], warn = [], unknown = [], good = [];
+  const f = {mint:"unknown", freeze:"unknown", ext:"unknown", lp:"unknown", lpPct:null, top10:null, creatorPct:null, deployerLaunches:null, holders:null, insiders:null, mutable:null, securitySource:"none"};
+  let dep = null;
+  if (t.chain === "solana") {
+    let d = null;
+    try { d = await rugcheck(t.address); } catch(e) { unknown.push("RugCheck security report unavailable (" + String(e.message || e).slice(0, 60) + ")"); }
+    if (d) {
+      f.securitySource = "RugCheck";
+      if (d.rugged) hard.push("RugCheck marks this token as rugged");
+      const mintV = d.mintAuthority !== undefined ? d.mintAuthority : d.token?.mintAuthority;
+      const freezeV = d.freezeAuthority !== undefined ? d.freezeAuthority : d.token?.freezeAuthority;
+      f.mint = authorityState(mintV); f.freeze = authorityState(freezeV);
+      if (f.mint === "active") hard.push("Mint authority is active: more tokens can be created");
+      else if (f.mint === "unknown") unknown.push("Mint authority status unknown"); else good.push("Mint authority revoked");
+      if (f.freeze === "active") hard.push("Freeze authority is active: holder accounts can be frozen");
+      else if (f.freeze === "unknown") unknown.push("Freeze authority status unknown"); else good.push("Freeze authority revoked");
+      const ex = token2022Check(d);
+      f.ext = ex.state;
+      if (ex.state === "danger") hard.push("Dangerous Token-2022 extension: " + ex.issues.join("; "));
+      else if (ex.state === "unknown") unknown.push("Token-2022 extensions unknown");
+      else if (ex.state === "ok") good.push("Token-2022 mint with no dangerous extensions found");
+      for (const n of (ex.notes || [])) warn.push("Token-2022: " + n);
+      if (d.tokenMeta && typeof d.tokenMeta.mutable === "boolean") { f.mutable = d.tokenMeta.mutable; if (f.mutable) warn.push("Metadata is mutable: name, symbol or image can be changed"); }
+      const markets = Array.isArray(d.markets) ? d.markets : [];
+      if (!markets.length) { f.lp = "unknown"; unknown.push("Liquidity lock status unknown: no markets reported"); }
+      else {
+        const poolMarkets = markets.filter(m => !CURVE_MARKETS.test(String(m.marketType || "")));
+        if (!poolMarkets.length) { f.lp = "curve"; warn.push("Still on a launchpad bonding curve: no LP tokens to lock yet; re-check after graduation"); }
+        else {
+          const lp = Math.max(0, ...poolMarkets.map(m => Number(m.lp?.lpLockedPct || 0)));
+          f.lpPct = lp;
+          if (lp >= 90) { f.lp = "locked"; good.push(`Liquidity ${Math.round(lp)}% locked or burnt`); }
+          else if (lp >= 50) { f.lp = "partial"; warn.push(`Only ${Math.round(lp)}% of liquidity is locked`); }
+          else { f.lp = "removable"; hard.push(`Liquidity can be removed: only ${Math.round(lp)}% locked or burnt`); }
+        }
+      }
+      try { const t10 = solTop10(d); if (isFinite(t10) && t10 > 0) f.top10 = t10; } catch(e) {}
+      if (f.top10 == null) unknown.push("Top-holder data unknown");
+      else if (f.top10 > 50) warn.push(`Top 10 holders own ${f.top10.toFixed(0)}% of supply (pools may be included)`);
+      else if (f.top10 > 30) warn.push(`Top 10 holders own ${f.top10.toFixed(0)}% of supply`);
+      try { const cp = creatorPct(d); if (isFinite(cp)) f.creatorPct = cp; } catch(e) {}
+      if (f.creatorPct != null && f.creatorPct > 10) warn.push(`Creator holds ${f.creatorPct.toFixed(1)}% of supply`);
+      if (Array.isArray(d.creatorTokens)) f.deployerLaunches = d.creatorTokens.filter(x => x.mint !== t.address).length;
+      if (f.deployerLaunches != null && f.deployerLaunches >= 8) warn.push(`Deployer has ${f.deployerLaunches} other launches recorded`);
+      if (d.totalHolders) f.holders = Number(d.totalHolders);
+      if (d.graphInsidersDetected != null) f.insiders = Number(d.graphInsidersDetected);
+      if (f.insiders) warn.push(`${f.insiders} insider wallets flagged by RugCheck's graph`);
+      if (Array.isArray(d.insiderNetworks) && d.insiderNetworks.length) warn.push(`${d.insiderNetworks.length} insider network${d.insiderNetworks.length > 1 ? "s" : ""} reported`);
+      for (const r of (d.risks || [])) {
+        if (r.level === "danger" && !/mint|freeze|liquidity|holder/i.test(r.name || "")) warn.push("RugCheck danger: " + r.name);
+        else if (r.level === "warn") warn.push("RugCheck: " + r.name);
+      }
+      dep = d.creator || null;
+    }
+  } else if (GOPLUS_CHAIN[t.chain]) {
+    let g = null;
+    try { g = await goplus(t.chain, t.address); } catch(e) { unknown.push("GoPlus security data unavailable"); }
+    if (!g) unknown.push("GoPlus has no security data for this token yet");
+    else {
+      f.securitySource = "GoPlus";
+      const flag = (k) => g[k] === undefined || g[k] === "" ? "unknown" : g[k] === "1" ? "yes" : "no";
+      const hp = flag("is_honeypot");
+      if (hp === "yes") hard.push("Honeypot: selling may be blocked"); else if (hp === "unknown") unknown.push("Honeypot status unknown"); else good.push("Not flagged as a honeypot");
+      if (g.cannot_sell_all === "1") hard.push("Cannot sell the whole balance");
+      const bl = flag("is_blacklisted");
+      if (bl === "yes") hard.push("Blacklist function: wallets can be blocked from selling"); else if (bl === "unknown") unknown.push("Blacklist status unknown");
+      const mod = [flag("slippage_modifiable"), flag("personal_slippage_modifiable")];
+      if (mod.includes("yes")) hard.push("Buy/sell tax can be modified"); else if (mod.every(x => x === "unknown")) unknown.push("Whether the tax can be modified is unknown");
+      const st = Number(g.sell_tax || 0) * 100, bt = Number(g.buy_tax || 0) * 100;
+      if (st > 10 || bt > 10) hard.push(`High tax: buy ${bt.toFixed(0)}%, sell ${st.toFixed(0)}%`);
+      else if (st > 0 || bt > 0) warn.push(`Tax: buy ${bt.toFixed(1)}%, sell ${st.toFixed(1)}%`);
+      const mint = flag("is_mintable");
+      f.mint = mint === "unknown" ? "unknown" : mint === "yes" ? "active" : "revoked";
+      if (mint === "yes") hard.push("Mintable: more tokens can be created"); else if (mint === "unknown") unknown.push("Mintable status unknown");
+      if (g.transfer_pausable === "1") hard.push("Transfers can be paused");
+      if (g.owner_change_balance === "1" || g.hidden_owner === "1" || g.can_take_back_ownership === "1") hard.push("Owner has dangerous privileges (balance changes or reclaiming ownership)");
+      if (g.is_open_source === "0") warn.push("Contract source is not verified");
+      if (!g.lp_holders?.length) { f.lp = "unknown"; unknown.push("LP lock status unknown"); }
+      else {
+        const lp = (g.lp_holders || []).filter(h => h.is_locked === 1 || /0x0{30,}|dead/i.test(h.address)).reduce((a, h) => a + Number(h.percent || 0) * 100, 0);
+        f.lpPct = lp;
+        if (lp >= 90) { f.lp = "locked"; good.push(`Liquidity ${lp.toFixed(0)}% locked or burned`); }
+        else if (lp >= 50) { f.lp = "partial"; warn.push(`Only ${lp.toFixed(0)}% of liquidity locked`); }
+        else { f.lp = "removable"; hard.push(`Liquidity can be removed: only ${lp.toFixed(0)}% locked or burned`); }
+      }
+      const holders = (g.holders || []).filter(h => !h.is_locked && !/0x0{30,}|dead/i.test(h.address) && h.is_contract !== 1).slice(0, 10);
+      if (holders.length) f.top10 = holders.reduce((a, h) => a + Number(h.percent || 0) * 100, 0);
+      if (f.top10 == null) unknown.push("Top-holder data unknown");
+      else if (f.top10 > 50) warn.push(`Top 10 wallets hold ${f.top10.toFixed(0)}% of supply`);
+      if (g.creator_percent != null) f.creatorPct = Number(g.creator_percent) * 100;
+      if (g.holder_count) f.holders = Number(g.holder_count);
+    }
+  } else {
+    unknown.push("No contract-security source for " + chainName(t.chain) + ": security checks unknown");
+  }
+  if (t.mcap > 0 && t.liq > 0 && t.mcap / t.liq > 50) warn.push(`Market cap is ${Math.round(t.mcap / t.liq)}x liquidity`);
+  if (!(t.liq > 0)) warn.push("No liquidity reported yet (pending or on curve)");
+  else if (t.liq < 5000) warn.push(`Thin liquidity: ${fmt(t.liq)}`);
+  const tx24 = t.tx.h24 ? t.tx.h24.b + t.tx.h24.s : 0;
+  if (tx24 > 0 && f.holders && tx24 / f.holders > 20) warn.push("Volume/transactions high relative to holder count");
+  unknown.push("Bundle and funding-cluster checks are not available from these sources");
+  const secIncomplete = f.securitySource === "none" || f.mint === "unknown" || (t.chain === "solana" && (f.freeze === "unknown" || f.ext === "unknown")) || unknown.some(u => /Honeypot status unknown|Blacklist status unknown|tax can be modified is unknown/.test(u));
+  const meth = methodologyScore(t, f, hard);
+  return {t, hard, warn:[...new Set(warn)], unknown:[...new Set(unknown)], good, f, meth, secIncomplete, momentum:momentumSignal(t), dep, at:Date.now()};
+}
+
+function methodologyScore(t, f, hard){
+  // Proposed framework from the research methodology. Weights have not been tested against outcomes.
+  const cats = [];
+  const C = (name, weight, frac, status, note) => cats.push({name, weight, frac, status, note, pts: frac == null ? 0 : Math.round(frac * weight * 10) / 10});
+  // Security (20)
+  if (hard.length) C("Security risks", 20, 0, "fail", "Hard rejection");
+  else if (f.securitySource === "none") C("Security risks", 20, null, "unknown", "No security data");
+  else {
+    let s = 1; const notes = [];
+    if (f.mutable === true) { s -= 0.3; notes.push("mutable metadata"); }
+    if (f.lp === "removable" || f.lp === "partial") { s -= 0.3; notes.push("LP not fully locked"); }
+    if (f.lp === "unknown") notes.push("LP status unknown");
+    if (f.ext === "unknown" && t.chain === "solana") notes.push("extensions unknown");
+    C("Security risks", 20, Math.max(0, s), f.lp === "unknown" ? "partial" : "checked", notes.join(", ") || "No security warning found");
+  }
+  // Liquidity quality (15)
+  if (!(t.liq > 0)) C("Liquidity quality", 15, null, "unknown", "No liquidity data");
+  else {
+    const ratio = t.mcap > 0 ? t.liq / t.mcap : null;
+    let frac;
+    if (ratio == null) frac = t.liq >= 20000 ? 0.5 : 0;
+    else if (ratio >= 0.1 && (f.lp === "locked" || f.lp === "curve")) frac = 1;
+    else if (ratio >= 0.05) frac = 0.5;
+    else frac = 0;
+    if (t.liq < 5000) frac = Math.min(frac, 0.5);
+    C("Liquidity quality", 15, frac, f.lp === "unknown" ? "partial" : "checked", `${fmt(t.liq)} liquidity${ratio != null ? ", " + Math.round(ratio * 100) + "% of market cap" : ""}`);
+  }
+  // Developer behaviour (15)
+  if (f.creatorPct == null && f.deployerLaunches == null) C("Developer behavior", 15, null, "unknown", "Creator data unavailable");
+  else {
+    let frac = 1;
+    if ((f.creatorPct != null && f.creatorPct > 5) || (f.deployerLaunches != null && f.deployerLaunches >= 3)) frac = 0.5;
+    if ((f.creatorPct != null && f.creatorPct > 10) || (f.deployerLaunches != null && f.deployerLaunches >= 8)) frac = 0;
+    C("Developer behavior", 15, frac, "partial", `${f.creatorPct != null ? "creator holds " + f.creatorPct.toFixed(1) + "%" : "creator holding unknown"}${f.deployerLaunches != null ? ", " + f.deployerLaunches + " other launches" : ""}`);
+  }
+  // Holder distribution (12)
+  if (f.top10 == null) C("Holder distribution", 12, null, "unknown", "Holder data unavailable");
+  else C("Holder distribution", 12, f.top10 <= 30 ? 1 : f.top10 <= 50 ? 0.5 : 0, "partial", `Top 10 hold ${f.top10.toFixed(0)}% (may include pools)`);
+  // Wallet activity (10)
+  const h1 = t.tx.h1; const n1 = h1 ? h1.b + h1.s : 0;
+  if (!n1 && !f.holders) C("Wallet activity", 10, null, "unknown", "No trade data");
+  else C("Wallet activity", 10, n1 >= 100 || (f.holders || 0) >= 300 ? 1 : n1 >= 20 || (f.holders || 0) >= 50 ? 0.5 : 0, "partial", `${n1} trades in 1h${f.holders ? ", " + f.holders.toLocaleString() + " holders" : ""}`);
+  // Buying pressure (8)
+  if (!n1) C("Buying pressure", 8, null, "unknown", "No trades in the last hour");
+  else { const br = h1.b / n1; C("Buying pressure", 8, br >= 0.55 ? 1 : br >= 0.45 ? 0.5 : 0, "checked", `${Math.round(br * 100)}% buys in 1h`); }
+  // Smart money (6): no reliable source connected
+  C("Smart money activity", 6, null, "unknown", "No smart-money source connected");
+  // Social momentum (7)
+  const soc = [t.hasX, t.socials.telegram, t.socials.website, t.socials.discord].filter(Boolean).length;
+  C("Social momentum", 7, soc >= 2 ? 0.5 : 0, "partial", soc ? `${soc} social link${soc > 1 ? "s" : ""} found; organic quality not assessed` : "No social links found");
+  // Narrative (7): cannot be assessed automatically
+  C("Narrative strength", 7, null, "unknown", "Needs human review");
+  const known = cats.filter(c => c.frac != null);
+  const earned = known.reduce((a, c) => a + c.pts, 0);
+  const possible = known.reduce((a, c) => a + c.weight, 0);
+  return {cats, earned:Math.round(earned * 10) / 10, possible, unknownWeight:100 - possible, rejected:hard.length > 0};
+}
+
+function degenCandidatePool(){
+  const now = Date.now();
+  const pool = [];
+  for (const t of rows) {
+    const ageH = t.created ? (now - t.created) / 3600000 : null;
+    const young = ageH != null && ageH <= 24;
+    if (!young && !(t.isEarlyLaunch && (ageH == null || ageH <= 72))) continue;
+    const early = (t.isEarlyLaunch || !!t.launchpad || (ageH != null && ageH <= 6)) ? 1 : 0;
+    const mom = momentumSignal(t) || 0;
+    const prio = (early ? 20 : 0) + mom / 5 + (ageH != null ? Math.max(0, 12 - ageH) : 0) + Math.min(10, Math.log10(1 + (t.vol.h1 || 0)) * 2);
+    pool.push({t, early, mom, prio, ageH});
+  }
+  pool.sort((a, b) => b.prio - a.prio);
+  const earlyOnes = pool.filter(x => x.early).slice(0, Math.ceil(DG_MAX_DEEP * 0.6));
+  const chosen = new Map(earlyOnes.map(x => [x.t.key, x]));
+  for (const x of pool) { if (chosen.size >= DG_MAX_DEEP) break; if (!chosen.has(x.t.key)) chosen.set(x.t.key, x); }
+  return {pool, chosen:[...chosen.values()]};
+}
+
+async function runDegenRanking(){
+  if (dgRankBusy || !rows.length) return;
+  dgRankBusy = true; dgLastRun = Date.now();
+  const prog = $("dgProg"); if (prog) prog.hidden = false;
+  try {
+    const {pool, chosen} = degenCandidatePool();
+    $("dgSub").textContent = `Checking ${chosen.length} of ${pool.length} candidates from the last 24h, including early launches…`;
+    renderDegenCandidates(true);
+    const out = [];
+    for (let i = 0; i < chosen.length; i += 3) {
+      const batch = chosen.slice(i, i + 3);
+      const res = await Promise.all(batch.map(c => assessCandidate(c.t).then(r => ({...r, early:c.early})).catch(e => ({t:c.t, early:c.early, hard:[], warn:[], unknown:["Check failed: " + String(e.message || e).slice(0, 80)], good:[], f:{}, meth:methodologyScore(c.t, {}, []), momentum:momentumSignal(c.t), error:true}))));
+      out.push(...res);
+      dgCandidates = sortCandidates(out);
+      renderDegenCandidates(true);
+      await new Promise(r => setTimeout(r, 300));
+    }
+    dgCandidates = sortCandidates(out);
+    dgPoolSize = pool.length;
+    const okN = dgCandidates.filter(c => !c.hard.length).length;
+    $("dgSub").textContent = `Checked ${dgCandidates.length} of ${pool.length} candidates from the last 24h · ${okN} passed hard checks · ${dgCandidates.length - okN} rejected. Screen results, not predictions.`;
+    dgLastRun = Date.now();
+  } finally {
+    dgRankBusy = false; if (prog) prog.hidden = true;
+    renderDegenCandidates(false);
   }
 }
-initFollowGate();
+let dgPoolSize = 0;
+function sortCandidates(list){
+  return list.slice().sort((a, b) => {
+    const ar = a.hard.length ? 1 : 0, br = b.hard.length ? 1 : 0;
+    if (ar !== br) return ar - br;
+    const an = a.meth.possible ? a.meth.earned / a.meth.possible : 0, bn = b.meth.possible ? b.meth.earned / b.meth.possible : 0;
+    if (Math.abs(bn - an) > 0.001) return bn - an;
+    if (b.meth.earned !== a.meth.earned) return b.meth.earned - a.meth.earned;
+    return (b.momentum || 0) - (a.momentum || 0);
+  });
+}
+function bandLabel(m){
+  if (m.rejected) return ["Rejected", "rej"];
+  const pctKnown = m.possible ? m.earned / m.possible : 0;
+  if (m.possible < 50) return ["Insufficient data", "unk"];
+  if (pctKnown < 0.5) return ["Weak on checked items", "weak"];
+  if (pctKnown < 0.7) return ["Mixed", "mix"];
+  if (pctKnown < 0.85) return ["Relatively few risks on checked items", "ok"];
+  return ["Few risks on checked items", "ok"];
+}
+function candidateCard(c, rank){
+  const t = c.t, m = c.meth;
+  let [band, cls] = bandLabel(m);
+  if (!c.hard.length && c.secIncomplete) { band = "Security incomplete · not a pass"; cls = "unk"; }
+  const rejected = c.hard.length > 0;
+  const cats = m.cats.map(x => `<div class="mcat ${x.status}"><span>${esc(x.name)} <small>/${x.weight}</small></span><b>${x.frac == null ? "Unknown" : x.pts}</b><small class="dim">${esc(x.note || "")}</small></div>`).join("");
+  return `<article class="cand ${rejected ? "rejected" : ""}">
+    <div class="cand-rank">${rejected ? "✕" : rank}</div>
+    <div class="cand-main">
+      <div class="cand-top"><div data-open="${esc(t.key)}" class="cand-tok">${tokenCell(t)}</div>
+        <div class="cand-scores">
+          <div class="sc"><span>Proposed score</span><b>${rejected ? "—" : m.earned}<small>/${m.possible} checked</small></b></div>
+          <div class="sc"><span>Momentum</span><b>${c.momentum == null ? "Unknown" : c.momentum}<small>${c.momentum == null ? "" : "/100"}</small></b></div>
+        </div>
+      </div>
+      <div class="cand-meta"><span class="band ${cls}">${esc(band)}</span>${c.early ? '<span class="ebadge early">Early launch</span>' : ""}<span class="dim">Age ${ago(t.created)}</span><span class="dim">Liq ${t.liq > 0 ? fmt(t.liq) : "pending"}</span><span class="dim">MC ${t.mcap ? fmt(t.mcap) : "–"}</span><span class="dim">${esc(c.f?.securitySource && c.f.securitySource !== "none" ? c.f.securitySource : "security unknown")}</span></div>
+      ${rejected ? `<div class="clist hard"><b>Hard rejection</b><ul>${c.hard.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+      ${c.warn.length ? `<div class="clist warn"><b>Warnings (${c.warn.length})</b><ul>${c.warn.slice(0, 6).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+      ${c.unknown.length ? `<div class="clist unk"><b>Unknown, not a pass</b><ul>${c.unknown.slice(0, 5).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+      <details class="mcats"><summary>Proposed methodology breakdown</summary><div class="mgrid">${cats}</div><p class="dim">Unknown categories add no points and are excluded from the checked total. The weights are proposed and have not been validated against outcomes.</p></details>
+      <div class="cand-actions"><button class="btn sm" type="button" data-open="${esc(t.key)}">Chart + analysis</button><button class="btn sm" type="button" data-copy="${esc(t.address)}">Copy CA</button></div>
+    </div>
+  </article>`;
+}
+function renderDegenCandidates(busy){
+  const box = $("dgCandidates"); if (!box) return;
+  const list = dgCandidates;
+  const ok = list.filter(c => !c.hard.length), rej = list.filter(c => c.hard.length);
+  const incomplete = ok.filter(c => c.secIncomplete).length;
+  const sum = $("dgCandSummary");
+  if (sum) sum.innerHTML = list.length ? `<span><b>${ok.length}</b> with no hard rejection found</span>${incomplete ? `<span><b>${incomplete}</b> with incomplete security data</span>` : ""}<span><b>${rej.length}</b> rejected</span><span><b>${dgPoolSize || "–"}</b> in the 24h candidate pool</span><span class="dim">${busy ? "Checking…" : "Last check " + new Date(dgLastRun).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"})}</span>` : `<span class="dim">${busy ? "Checking candidates…" : rows.length ? "No candidates checked yet." : "Waiting for the market scan…"}</span>`;
+  let rank = 0;
+  const shown = dgShowRejected ? list : ok;
+  box.innerHTML = shown.length ? shown.map(c => candidateCard(c, c.hard.length ? 0 : ++rank)).join("") : (list.length ? `<div class="dg-empty">Every checked candidate hit a hard rejection. Turn on “Show rejected” to see why.</div>` : `<div class="dg-empty">${busy ? "Running security checks on candidates…" : "Candidates appear after the market scan."}</div>`);
+  const rb = $("dgShowRejected"); if (rb) rb.textContent = dgShowRejected ? `Hide rejected (${rej.length})` : `Show rejected (${rej.length})`;
+}
+
+
+bootApp();
 </script>
 </body>
 </html>
