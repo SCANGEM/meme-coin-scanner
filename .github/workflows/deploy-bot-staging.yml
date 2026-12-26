@@ -25,7 +25,8 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy --config cloudflare/alert-engine/wrangler.staging.toml
+          workingDirectory: cloudflare/alert-engine
+          command: deploy --config wrangler.staging.toml
           secrets: |
             TELEGRAM_BOT_TOKEN
             TELEGRAM_CHAT_ID
