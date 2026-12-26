@@ -5,6 +5,29 @@
   ],
   "picks": [
     {
+      "key": "solana:g1yhssbegqtfhnx2nwrdevxkleasqvtmz88ugaakpump",
+      "chain": "solana",
+      "address": "G1YHssBEgqtFhnx2NwRdevXkLeAsqVtMz88uGaaKpump",
+      "symbol": "Fuku ",
+      "name": "Fuku chan",
+      "url": "https://dexscreener.com/solana/953h9oy5cnzdcxtbhqeiqtx27bpde11c3r7pkrx5e6jg",
+      "pickedAt": 1798280971077,
+      "pickPrice": 0.00002934,
+      "pickLiq": 10138.91,
+      "peak": 0.00002934,
+      "last": {
+        "price": 0.00002934,
+        "liq": 10138.91,
+        "mcap": 29323
+      },
+      "score": 72,
+      "base": {
+        "creatorBal": 0,
+        "top10": 28.138848596605285
+      },
+      "status": "mon"
+    },
+    {
       "key": "solana:3gshjsyxewdejmyfqwkab24jlkafuimkk5qlbhw7w5wd",
       "chain": "solana",
       "address": "3gSHjSYxeWdEJmyFqwkab24jLKAFUimkK5QLbHW7W5WD",
@@ -16,10 +39,10 @@
       "pickLiq": 18780.24,
       "peak": 0.000132,
       "last": {
-        "price": 0.00006502,
-        "liq": 16993.7,
-        "mcap": 65028,
-        "at": 1798255679677
+        "price": 0.00002737,
+        "liq": 10934.42,
+        "mcap": 27376,
+        "at": 1798280967433
       },
       "score": 72,
       "base": {
@@ -28,7 +51,9 @@
       },
       "status": "sell",
       "sent": {
-        "peak": 1798255679677
+        "peak": 1798280967433,
+        "liq": 1798280967433,
+        "pick": 1798280967433
       }
     },
     {
@@ -43,10 +68,10 @@
       "pickLiq": 15790.09,
       "peak": 0.0000622,
       "last": {
-        "price": 0.00001711,
-        "liq": 8002.4,
-        "mcap": 17092,
-        "at": 1798255680391
+        "price": 0.00001217,
+        "liq": 6549.8,
+        "mcap": 12160,
+        "at": 1798280967703
       },
       "score": 79,
       "base": {
@@ -55,10 +80,10 @@
       },
       "status": "sell",
       "sent": {
-        "liq": 1798255681266,
-        "peak": 1798255681266,
-        "pick": 1798255681266,
-        "dev": 1798255681266
+        "liq": 1798280968217,
+        "peak": 1798280968217,
+        "pick": 1798280968217,
+        "dev": 1798280968217
       }
     },
     {
@@ -73,10 +98,10 @@
       "pickLiq": 16787.4,
       "peak": 0.00007242,
       "last": {
-        "price": 0.000003885,
-        "liq": 3328.41,
-        "mcap": 3885,
-        "at": 1798255681522
+        "price": 0.00000376,
+        "liq": 3242.1,
+        "mcap": 3760,
+        "at": 1798280968495
       },
       "score": 79,
       "base": {
@@ -85,9 +110,9 @@
       },
       "status": "sell",
       "sent": {
-        "liq": 1798255681522,
-        "peak": 1798255681522,
-        "pick": 1798255681522
+        "liq": 1798280968495,
+        "peak": 1798280968495,
+        "pick": 1798280968495
       }
     },
     {
@@ -102,21 +127,21 @@
       "pickLiq": 88390.47,
       "peak": 0.001029,
       "last": {
-        "price": 0.000001591,
-        "liq": 1925.93,
-        "mcap": 1591,
-        "at": 1798255681794
+        "price": 0.000001725,
+        "liq": 2037.27,
+        "mcap": 1726,
+        "at": 1798280968765
       },
       "score": 81,
       "base": {
         "creatorBal": 0,
         "top10": 7.34329093740042
       },
-      "status": "sell",
+      "status": "done",
       "sent": {
-        "liq": 1798255681794,
-        "peak": 1798255681794,
-        "pick": 1798255681794
+        "liq": 1798280968765,
+        "peak": 1798280968765,
+        "pick": 1798280968765
       }
     },
     {
@@ -610,38 +635,9 @@
         "peak": 1797894249811,
         "pick": 1797894249811
       }
-    },
-    {
-      "key": "solana:6gjuppprkkwngatyb83rv3bfcgfd3igfxd2cls4spump",
-      "chain": "solana",
-      "address": "6gJUpPPrkkWNgaTyb83rV3Bfcgfd3iGfxd2cLS4spump",
-      "symbol": "SCLAUDE",
-      "name": "Santa Claude",
-      "url": "https://dexscreener.com/solana/ew1q8hcf9eu9uwjzzvdjsz4qjtgbma1e8qm9h1bmji3a",
-      "pickedAt": 1797667059962,
-      "pickPrice": 0.0001898,
-      "pickLiq": 28564.02,
-      "peak": 0.0001898,
-      "last": {
-        "price": 0.00000126,
-        "liq": 1352.61,
-        "mcap": 1259,
-        "at": 1797869773532
-      },
-      "score": 86,
-      "base": {
-        "creatorBal": 0,
-        "top10": 5.347423102887028
-      },
-      "status": "done",
-      "sent": {
-        "liq": 1797869773532,
-        "peak": 1797869773532,
-        "pick": 1797869773532
-      }
     }
   ],
-  "lastPickAt": 1798229084360,
+  "lastPickAt": 1798280971077,
   "recentKeys": [
     "solana:c2mumlpuxap7ttsuxnuypg41bphvrnrmzdkfn79xpump",
     "solana:7rruhfq2zfdphom65wdecgn2fzgusz4ezrpt5jynpump",
@@ -796,6 +792,9 @@
     "solana:9yimk9gjtqfwxrg8rifg8vayk9bbq1p4upfrxsqrpump",
     "solana:gjrf89vnfwgtja92y5xe7ydu95gv2tngv8fenfaxpump",
     "ethereum:0x7ccf69e44da6126e89dad9e455aa4b8e5397b369",
-    "solana:flweqpdc9sfvptksdo5kcotvfsvbovadh4bgqgfhpump"
+    "solana:flweqpdc9sfvptksdo5kcotvfsvbovadh4bgqgfhpump",
+    "solana:4flusibtimsjrmyqny5sguvsadr7uwrt3cztur4npump",
+    "solana:g1yhssbegqtfhnx2nwrdevxkleasqvtmz88ugaakpump",
+    "solana:catcgfmatg2qr1srx2bl5htqpctnt5fnzlr4qnxzdjq"
   ]
 }
