@@ -259,10 +259,12 @@ export class BotState {
  fetch(request){
  if(request.method!=="POST") return new Response("Method not allowed",{status:405});
  const job=this.queue.then(async()=>{
- if(!this.env.TELEGRAM_BOT_TOKEN) return Response.json({ok:false,error:"Token missing"},{status:503});
- const state=await this.state.storage.get("bot")||{lastUpdateId:0,subscribers:[],picks:[],lastPickAt:0,recentKeys:[]};
- try{await runBot(this.env,state);await this.state.storage.put("bot",state);return Response.json({ok:true,dryRun:this.env.BOT_DRY_RUN!=="false"});}
- catch(e){await this.state.storage.put("bot",state);console.error("Bot run failed",String(e));return Response.json({ok:false},{status:500});}
+ const dryRun=this.env.BOT_DRY_RUN!=="false";
+ if(!dryRun&&!this.env.TELEGRAM_BOT_TOKEN) return Response.json({ok:false,error:"Token missing"},{status:503});
+ const key=dryRun?"bot-dry-run":"bot";
+ const state=await this.state.storage.get(key)||{lastUpdateId:0,subscribers:[],picks:[],lastPickAt:0,recentKeys:[]};
+ try{await runBot(this.env,state);await this.state.storage.put(key,state);await this.state.storage.put("last-run",{at:new Date().toISOString(),ok:true,dryRun,candidates:state.picks.length});return Response.json({ok:true,dryRun});}
+ catch(e){console.error("Bot run failed",String(e));await this.state.storage.put("last-run",{at:new Date().toISOString(),ok:false,dryRun});return Response.json({ok:false},{status:500});}
  });
  this.queue=job.catch(()=>{});return job;
  }
