@@ -26,3 +26,6 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy --config cloudflare/alert-engine/wrangler.staging.toml
+      - name: Verify public health endpoint
+        run: |
+          curl --fail --silent --show-error --retry 3 --retry-all-errors --retry-delay 5 "https://scangem-bot-staging.gbadegesinstephen620.workers.dev/" | node -e "let s='';process.stdin.on('data',x=>s+=x);process.stdin.on('end',()=>{const d=JSON.parse(s);if(d.service!=='scangem-bot-staging'||d.dryRun!==true)process.exit(1);console.log('Staging health verified')})"
