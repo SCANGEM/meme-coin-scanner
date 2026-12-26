@@ -79,6 +79,7 @@ async function handleCommands(state){
 async function scan(){
   const urls = [...FEEDS, ...SEARCH_TERMS.map(q => `/latest/dex/search?q=${q}`)];
   const res = await Promise.allSettled(urls.map(u => getJSON(API + u)));
+  if (!res.some(r => r.status === "fulfilled")) throw new Error("All discovery feeds failed");
   const tokens = new Map(), pairs = [];
   res.forEach((r, i) => {
     if (r.status !== "fulfilled") return;
@@ -224,18 +225,19 @@ async function monitor(state){
 
 /* ---------- Pick ---------- */
 async function pick(state){
+  const rows = await scan();
+  state.lastScan = {at:new Date().toISOString(),tokens:rows.length};
   const active = state.picks.filter(p => p.status !== "done").length;
   if (active >= MAX_ACTIVE) return console.log("Max active picks reached.");
   if (Date.now() - (state.lastPickAt || 0) < MIN_MINUTES_BETWEEN_PICKS * 60000) return console.log("Waiting between picks.");
-  const rows = await scan();
   const seen = new Set([...state.picks.map(p => p.key), ...(state.recentKeys || [])]);
   const cands = rows.map(t => [t, moverScore(t)]).filter(([t, s]) => s > 0 && !seen.has(t.key) && (t.chain === "solana" || GOPLUS_CHAIN[t.chain])).sort((a, b) => b[1] - a[1]).slice(0, 6).map(x => x[0]);
   console.log(`Scanned ${rows.length} tokens, ${cands.length} candidates.`);
   let best = null;
   for (const t of cands) {
-    try { const r = await deepCheck(t); console.log(t.symbol, t.chain, r.score, r.hard.join(",")); if (!r.hard.length && r.score >= PICK_MIN_SCORE && (!best || r.score > best.r.score)) best = {t, r}; }
-    catch(e) { console.log(t.symbol, "check failed:", e.message); }
+    try { const r = await deepCheck(t); console.log(t.symbol, t.chain, r.score, r.hard.join(",")); if (!r.hard.length && r.score >= PICK_MIN_SCORE && (!best || r.score > best.r.score)) best = {t, r};
     state.recentKeys = [...(state.recentKeys || []), t.key].slice(-200);
+    } catch(e) { console.log(t.symbol, "check failed:", e.message); }
     
   }
   if (!best) return console.log("No token passed every check this run.");
@@ -263,7 +265,7 @@ export class BotState {
  if(!dryRun&&!this.env.TELEGRAM_BOT_TOKEN) return Response.json({ok:false,error:"Token missing"},{status:503});
  const key=dryRun?"bot-dry-run":"bot";
  const state=await this.state.storage.get(key)||{lastUpdateId:0,subscribers:[],picks:[],lastPickAt:0,recentKeys:[]};
- try{await runBot(this.env,state);await this.state.storage.put(key,state);await this.state.storage.put("last-run",{at:new Date().toISOString(),ok:true,dryRun,candidates:state.picks.length});return Response.json({ok:true,dryRun});}
+ try{await runBot(this.env,state);await this.state.storage.put(key,state);await this.state.storage.put("last-run",{at:new Date().toISOString(),ok:true,dryRun,candidates:state.picks.length,scan:state.lastScan});return Response.json({ok:true,dryRun});}
  catch(e){console.error("Bot run failed",String(e));await this.state.storage.put("last-run",{at:new Date().toISOString(),ok:false,dryRun});return Response.json({ok:false},{status:500});}
  });
  this.queue=job.catch(()=>{});return job;
