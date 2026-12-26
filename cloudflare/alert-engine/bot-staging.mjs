@@ -265,6 +265,16 @@ export class BotState {
  const last=await this.state.storage.get("last-run");
  return Response.json({ok:!!last?.ok,dryRun:this.env.BOT_DRY_RUN!=="false",lastRun:last?.at||null,scanAt:last?.scan?.at||null,scanned:last?.scan?.tokens??null},{status:last?.ok?200:503,headers:{"cache-control":"no-store"}});
  }
+ if(new URL(request.url).pathname==="/bootstrap" && request.method==="POST"){
+ const auth=request.headers.get("authorization")||"";
+ if(!this.env.BOT_BOOTSTRAP_TOKEN || auth!=="Bearer "+this.env.BOT_BOOTSTRAP_TOKEN) return new Response("Unauthorized",{status:401});
+ if(this.env.BOT_DRY_RUN!=="true") return new Response("Dry run required",{status:409});
+ if(await this.state.storage.get("bot")) return new Response("Already initialized",{status:409});
+ let incoming;try{incoming=await request.json();}catch{return new Response("Invalid JSON",{status:400});}
+ if(!incoming||!Array.isArray(incoming.picks)||!Array.isArray(incoming.subscribers)||!Number.isSafeInteger(incoming.lastUpdateId)||incoming.lastUpdateId<0) return new Response("Invalid state",{status:400});
+ await this.state.storage.put("bot",incoming);
+ return Response.json({ok:true,picks:incoming.picks.length,subscribers:incoming.subscribers.length});
+ }
  if(request.method!=="POST") return new Response("Method not allowed",{status:405});
  const job=this.queue.then(async()=>{
  const dryRun=this.env.BOT_DRY_RUN!=="false";
