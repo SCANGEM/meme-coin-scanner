@@ -26,6 +26,45 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy --config cloudflare/alert-engine/wrangler.staging.toml
+      - name: Install Telegram and bootstrap secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          BOT_BOOTSTRAP_TOKEN: ${{ secrets.BOT_BOOTSTRAP_TOKEN }}
+        run: |
+          set -eu
+          for name in TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID BOT_BOOTSTRAP_TOKEN; do
+            eval 'value="
+        run: |
+          curl --fail --silent --show-error --retry 3 --retry-all-errors --retry-delay 5 "https://scangem-bot-staging.gbadegesinstephen620.workers.dev/" | node -e "let s='';process.stdin.on('data',x=>s+=x);process.stdin.on('end',()=>{const d=JSON.parse(s);if(d.service!=='scangem-bot-staging'||d.dryRun!==true)process.exit(1);console.log('Staging health verified')})"
+
+      - name: Verify Telegram credentials without sending alerts
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -eu
+          test -n "$TELEGRAM_BOT_TOKEN"
+          test -n "$TELEGRAM_CHAT_ID"
+          response=$(curl --fail --silent --show-error --max-time 15 "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/getMe")
+          printf '%s' "$response" | node -e "let s='';process.stdin.on('data',x=>s+=x);process.stdin.on('end',()=>{const d=JSON.parse(s);if(!d.ok||!d.result?.is_bot)process.exit(1);console.log('Telegram bot credentials verified')})"
+      - name: Verify real scheduled scan
+        shell: bash
+        run: |
+          set -eu
+          for attempt in $(seq 1 24); do
+            result=$(curl --silent --show-error --max-time 10 "https://scangem-bot-staging.gbadegesinstephen620.workers.dev/health" || true)
+            if printf '%s' "$result" | node -e "let s='';process.stdin.on('data',x=>s+=x);process.stdin.on('end',()=>{try{const d=JSON.parse(s);if(d.ok===true&&d.dryRun===true&&Number.isFinite(Date.parse(d.scanAt))&&Date.now()-Date.parse(d.scanAt)<180000&&Number.isInteger(d.scanned)&&d.scanned>=0){console.log('Verified scheduled scan:',d.scanAt,'tokens:',d.scanned);process.exit(0)}}catch{}process.exit(1)})"; then exit 0; fi
+            sleep 10
+          done
+          echo "No fresh successful scheduled scan verified"
+          exit 1
+$name'"'
+            test -n "$value"
+            printf '%s' "$value" | npx wrangler secret put "$name" --config cloudflare/alert-engine/wrangler.staging.toml
+          done
       - name: Verify public health endpoint
         run: |
           curl --fail --silent --show-error --retry 3 --retry-all-errors --retry-delay 5 "https://scangem-bot-staging.gbadegesinstephen620.workers.dev/" | node -e "let s='';process.stdin.on('data',x=>s+=x);process.stdin.on('end',()=>{const d=JSON.parse(s);if(d.service!=='scangem-bot-staging'||d.dryRun!==true)process.exit(1);console.log('Staging health verified')})"
