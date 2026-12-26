@@ -51,6 +51,7 @@ async function broadcast(state, html, buttons){
   for (const chat of recipients(state)) {
     const d = await tg("sendMessage", {chat_id:chat, text:html, parse_mode:"HTML", disable_web_page_preview:true, reply_markup: buttons ? {inline_keyboard:buttons} : undefined});
     if (!d.ok && /blocked|deactivated|not found/i.test(d.description || "")) state.subscribers = state.subscribers.filter(c => String(c) !== chat);
+    else if (!d.ok) throw new Error("Telegram delivery rejected: " + (d.error_code || "unknown"));
     await sleep(60);
   }
 }
@@ -265,8 +266,17 @@ export class BotState {
  if(!dryRun&&!this.env.TELEGRAM_BOT_TOKEN) return Response.json({ok:false,error:"Token missing"},{status:503});
  const key=dryRun?"bot-dry-run":"bot";
  const state=await this.state.storage.get(key)||{lastUpdateId:0,subscribers:[],picks:[],lastPickAt:0,recentKeys:[]};
- try{await runBot(this.env,state);await this.state.storage.put(key,state);await this.state.storage.put("last-run",{at:new Date().toISOString(),ok:true,dryRun,candidates:state.picks.length,scan:state.lastScan});return Response.json({ok:true,dryRun});}
- catch(e){console.error("Bot run failed",String(e));await this.state.storage.put("last-run",{at:new Date().toISOString(),ok:false,dryRun});return Response.json({ok:false},{status:500});}
+ try{
+ if(!dryRun) await handleCommands(state);
+ await runBot(this.env,state);
+ await this.state.storage.put(key,state);
+ await this.state.storage.put("last-run",{at:new Date().toISOString(),ok:true,dryRun,candidates:state.picks.length,scan:state.lastScan});
+ return Response.json({ok:true,dryRun});
+ }catch(e){
+ console.error("Bot run failed",String(e));
+ await this.state.storage.put("last-run",{at:new Date().toISOString(),ok:false,dryRun,scan:state.lastScan||null});
+ return Response.json({ok:false},{status:500});
+ }
  });
  this.queue=job.catch(()=>{});return job;
  }
