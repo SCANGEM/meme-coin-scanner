@@ -1,0 +1,15 @@
+name: Cloudflare bot staging checks
+on:
+  push:
+    branches: [cloudflare-bot-staging]
+  workflow_dispatch:
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --check cloudflare/alert-engine/bot-staging.mjs
+      - run: node --check cloudflare/alert-engine/staging-entry.mjs
