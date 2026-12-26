@@ -1,0 +1,31 @@
+name: Bootstrap isolated bot state
+on:
+  workflow_dispatch:
+  push:
+    branches: [cloudflare-bot-staging]
+    paths: ['.github/workflows/bootstrap-bot-staging.yml']
+permissions:
+  contents: read
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch current production state privately
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw+json" "https://api.github.com/repos/$REPO/contents/data/degen-bot-state.json" > /tmp/bot-state.json
+          jq -e '(.picks|type=="array") and (.subscribers|type=="array") and (.lastUpdateId|type=="number")' /tmp/bot-state.json >/dev/null
+      - name: Import state without printing private data
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          set -eu
+          test -n "$BOT_TOKEN"
+          status=$(curl -sS --max-time 30 -o /tmp/bootstrap-result.json -w '%{http_code}' -X POST -H "Authorization: Bearer $BOT_TOKEN" -H 'Content-Type: application/json' --data-binary @/tmp/bot-state.json 'https://scangem-bot-staging.gbadegesinstephen620.workers.dev/bootstrap')
+          if [ "$status" = 409 ]; then echo "Already initialized; no overwrite"; exit 0; fi
+          test "$status" = 200
+          jq -e '.ok == true' /tmp/bootstrap-result.json >/dev/null
+          echo "State imported successfully"
