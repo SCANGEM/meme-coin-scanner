@@ -30,6 +30,16 @@ jobs:
         run: |
           curl --fail --silent --show-error --retry 3 --retry-all-errors --retry-delay 5 "https://scangem-bot-staging.gbadegesinstephen620.workers.dev/" | node -e "let s='';process.stdin.on('data',x=>s+=x);process.stdin.on('end',()=>{const d=JSON.parse(s);if(d.service!=='scangem-bot-staging'||d.dryRun!==true)process.exit(1);console.log('Staging health verified')})"
 
+      - name: Verify Telegram credentials without sending alerts
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -eu
+          test -n "$TELEGRAM_BOT_TOKEN"
+          test -n "$TELEGRAM_CHAT_ID"
+          response=$(curl --fail --silent --show-error --max-time 15 "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/getMe")
+          printf '%s' "$response" | node -e "let s='';process.stdin.on('data',x=>s+=x);process.stdin.on('end',()=>{const d=JSON.parse(s);if(!d.ok||!d.result?.is_bot)process.exit(1);console.log('Telegram bot credentials verified')})"
       - name: Verify real scheduled scan
         shell: bash
         run: |
