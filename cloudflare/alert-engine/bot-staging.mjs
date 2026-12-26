@@ -269,10 +269,10 @@ export class BotState {
  const auth=request.headers.get("authorization")||"";
  if(!this.env.TELEGRAM_BOT_TOKEN || auth!=="Bearer "+this.env.TELEGRAM_BOT_TOKEN) return new Response("Unauthorized",{status:401});
  if(this.env.BOT_DRY_RUN!=="true") return new Response("Dry run required",{status:409});
- if(await this.state.storage.get("bot")) return new Response("Already initialized",{status:409});
+ if(await this.state.storage.get("bot-dry-run")) return new Response("Already initialized",{status:409});
  let incoming;try{incoming=await request.json();}catch{return new Response("Invalid JSON",{status:400});}
  if(!incoming||!Array.isArray(incoming.picks)||!Array.isArray(incoming.subscribers)||!Number.isSafeInteger(incoming.lastUpdateId)||incoming.lastUpdateId<0) return new Response("Invalid state",{status:400});
- await this.state.storage.put("bot",incoming);
+ await this.state.storage.put("bot-dry-run",incoming);
  return Response.json({ok:true,picks:incoming.picks.length,subscribers:incoming.subscribers.length});
  }
  if(request.method!=="POST") return new Response("Method not allowed",{status:405});
