@@ -253,13 +253,18 @@ async function pick(state){
 
 
 state.subscribers ||= []; state.picks ||= [];
+if(env.BOT_DRY_RUN === "false") await handleCommands(state);
 await monitor(state);
 await pick(state);
 return state;
 }
 export class BotState {
  constructor(state,env){this.state=state;this.env=env;this.queue=Promise.resolve();}
- fetch(request){
+ async fetch(request){
+ if(new URL(request.url).pathname==="/health" && request.method==="GET"){
+ const last=await this.state.storage.get("last-run");
+ return Response.json({ok:!!last?.ok,dryRun:this.env.BOT_DRY_RUN!=="false",lastRun:last?.at||null,scanAt:last?.scan?.at||null,scanned:last?.scan?.tokens??null},{status:last?.ok?200:503,headers:{"cache-control":"no-store"}});
+ }
  if(request.method!=="POST") return new Response("Method not allowed",{status:405});
  const job=this.queue.then(async()=>{
  const dryRun=this.env.BOT_DRY_RUN!=="false";
@@ -267,7 +272,6 @@ export class BotState {
  const key=dryRun?"bot-dry-run":"bot";
  const state=await this.state.storage.get(key)||{lastUpdateId:0,subscribers:[],picks:[],lastPickAt:0,recentKeys:[]};
  try{
- if(!dryRun) await handleCommands(state);
  await runBot(this.env,state);
  await this.state.storage.put(key,state);
  await this.state.storage.put("last-run",{at:new Date().toISOString(),ok:true,dryRun,candidates:state.picks.length,scan:state.lastScan});
