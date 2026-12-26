@@ -32,10 +32,9 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          BOT_BOOTSTRAP_TOKEN: ${{ secrets.BOT_BOOTSTRAP_TOKEN }}
         run: |
           set -eu
-          for name in TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID BOT_BOOTSTRAP_TOKEN; do
+          for name in TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID; do
             eval 'value="
         run: |
           curl --fail --silent --show-error --retry 3 --retry-all-errors --retry-delay 5 "https://scangem-bot-staging.gbadegesinstephen620.workers.dev/" | node -e "let s='';process.stdin.on('data',x=>s+=x);process.stdin.on('end',()=>{const d=JSON.parse(s);if(d.service!=='scangem-bot-staging'||d.dryRun!==true)process.exit(1);console.log('Staging health verified')})"
