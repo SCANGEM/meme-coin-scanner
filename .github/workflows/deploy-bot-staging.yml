@@ -40,6 +40,21 @@ jobs:
           jq -n --arg token "$TELEGRAM_BOT_TOKEN" --arg chat "$TELEGRAM_CHAT_ID" '{TELEGRAM_BOT_TOKEN:$token,TELEGRAM_CHAT_ID:$chat}' > /tmp/scangem-secrets.json
           npx --no-install wrangler secret bulk /tmp/scangem-secrets.json --name scangem-bot-staging
           rm -f /tmp/scangem-secrets.json
+      - name: Import current bot state once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          set -eu
+          curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw+json" "https://api.github.com/repos/$REPO/contents/data/degen-bot-state.json" > /tmp/bot-state.json
+          jq -e '(.picks|type=="array") and (.subscribers|type=="array")' /tmp/bot-state.json >/dev/null
+          status=$(curl -sS --max-time 30 -o /tmp/bootstrap-result.json -w '%{http_code}' -X POST -H "Authorization: Bearer $BOT_TOKEN" -H 'Content-Type: application/json' --data-binary @/tmp/bot-state.json 'https://scangem-bot-staging.gbadegesinstephen620.workers.dev/bootstrap')
+          echo "Bootstrap HTTP status: $status"
+          if [ "$status" = 409 ]; then echo "State already initialized"; exit 0; fi
+          test "$status" = 200
+          jq -e '.ok == true' /tmp/bootstrap-result.json >/dev/null
+          rm -f /tmp/bot-state.json
       - name: Verify public health endpoint
         run: |
           curl --fail --silent --show-error --retry 3 --retry-all-errors --retry-delay 5 "https://scangem-bot-staging.gbadegesinstephen620.workers.dev/" | node -e "let s='';process.stdin.on('data',x=>s+=x);process.stdin.on('end',()=>{const d=JSON.parse(s);if(d.service!=='scangem-bot-staging'||d.dryRun!==true)process.exit(1);console.log('Staging health verified')})"
