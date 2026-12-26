@@ -27,12 +27,19 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: cloudflare/alert-engine
           command: deploy --config wrangler.staging.toml
-          secrets: |
-            TELEGRAM_BOT_TOKEN
-            TELEGRAM_CHAT_ID
+      - name: Install secrets on the explicitly named staging Worker
         env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -eu
+          test -n "$TELEGRAM_BOT_TOKEN"
+          test -n "$TELEGRAM_CHAT_ID"
+          jq -n --arg token "$TELEGRAM_BOT_TOKEN" --arg chat "$TELEGRAM_CHAT_ID" '{TELEGRAM_BOT_TOKEN:$token,TELEGRAM_CHAT_ID:$chat}' > /tmp/scangem-secrets.json
+          npx --no-install wrangler secret bulk /tmp/scangem-secrets.json --name scangem-bot-staging
+          rm -f /tmp/scangem-secrets.json
       - name: Verify public health endpoint
         run: |
           curl --fail --silent --show-error --retry 3 --retry-all-errors --retry-delay 5 "https://scangem-bot-staging.gbadegesinstephen620.workers.dev/" | node -e "let s='';process.stdin.on('data',x=>s+=x);process.stdin.on('end',()=>{const d=JSON.parse(s);if(d.service!=='scangem-bot-staging'||d.dryRun!==true)process.exit(1);console.log('Staging health verified')})"
