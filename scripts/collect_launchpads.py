@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Collect recent launchpad token announcements into data/launchpad-feed.json.
 
+Each run merges into a rolling history (about 72 hours) instead of replacing the file.
+
 Sources:
 - Crius public REST: Pons + Flap.sh (Robinhood Chain)
 - Four.meme public token search REST (BNB Chain)
@@ -19,6 +21,11 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "launchpad-feed.json"
 TIMEOUT = 18
+# Listen longer than the old 28 seconds so more Pump.fun / Bonk launches are captured.
+# The workflow timeout is raised to 5 minutes so this window can finish.
+STREAM_SECONDS = int(os.environ.get("STREAM_SECONDS", "100"))
+HISTORY_HOURS = 72
+HISTORY_CAP = 2500
 HEADERS = {"User-Agent": "MemeCoinScanner/9.0 (+GitHub Actions)", "Accept": "application/json"}
 rows = []
 status = {}
@@ -114,7 +121,7 @@ def collect_solana_stream():
         client.connect("https://sol.shrine.trade",
                        transports=["websocket", "polling"], wait_timeout=15)
         client.emit("subscribe_new_tokens", {"protocols": list(pads.keys())})
-        time.sleep(28)
+        time.sleep(STREAM_SECONDS)
         client.disconnect()
 
         counts = {pad: 0 for pad in pads.values()}
@@ -166,6 +173,33 @@ def main():
         "sources": status,
         "tokens": sorted(unique.values(), key=lambda x: x.get("createdAt") or 0, reverse=True)
     }
+    # Keep a rolling history instead of replacing the file with only this run's captures.
+    previous = []
+    if OUT.exists():
+        try:
+            prev = json.loads(OUT.read_text(encoding="utf-8"))
+            previous = prev.get("tokens") if isinstance(prev, dict) else []
+        except Exception:
+            previous = []
+    merged = {}
+    now_ms = int(time.time() * 1000)
+    cutoff = now_ms - HISTORY_HOURS * 3600 * 1000
+    for row in list(previous or []) + list(unique.values()):
+        if not isinstance(row, dict) or not row.get("address"):
+            continue
+        created = row.get("createdAt")
+        if isinstance(created, (int, float)) and created < cutoff:
+            continue
+        key = str(row.get("chain") or "") + ":" + str(row.get("address")).lower()
+        if key not in merged:
+            merged[key] = row
+    kept = sorted(merged.values(), key=lambda x: x.get("createdAt") or 0, reverse=True)[:HISTORY_CAP]
+    result["tokens"] = kept
+    result["count"] = len(kept)
+    result["newThisRun"] = len(unique)
+    result["historyHours"] = HISTORY_HOURS
+    result["streamSeconds"] = STREAM_SECONDS
+    result["note"] = "Rolling history of recent launchpad tokens. A scheduled GitHub run is not guaranteed to execute every 5 minutes."
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({"count":result["count"],"sources":status}, indent=2))
