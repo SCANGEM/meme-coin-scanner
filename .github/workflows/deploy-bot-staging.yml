@@ -1,0 +1,28 @@
+name: Deploy isolated bot staging
+on:
+  push:
+    branches: [cloudflare-bot-staging]
+    paths:
+      - 'cloudflare/alert-engine/bot-staging.mjs'
+      - 'cloudflare/alert-engine/staging-entry.mjs'
+      - 'cloudflare/alert-engine/wrangler.staging.toml'
+      - '.github/workflows/deploy-bot-staging.yml'
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --check cloudflare/alert-engine/bot-staging.mjs
+      - run: node --check cloudflare/alert-engine/staging-entry.mjs
+      - name: Deploy separate staging worker only
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config cloudflare/alert-engine/wrangler.staging.toml
