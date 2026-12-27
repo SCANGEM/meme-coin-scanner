@@ -266,13 +266,12 @@ export class BotState {
  return Response.json({ok:!!last?.ok,dryRun:this.env.BOT_DRY_RUN!=="false",lastRun:last?.at||null,scanAt:last?.scan?.at||null,scanned:last?.scan?.tokens??null},{status:last?.ok?200:503,headers:{"cache-control":"no-store"}});
  }
  if(new URL(request.url).pathname==="/bootstrap" && request.method==="POST"){
- const auth=request.headers.get("authorization")||"";
- if(!this.env.TELEGRAM_BOT_TOKEN || auth!=="Bearer "+this.env.TELEGRAM_BOT_TOKEN) return new Response("Unauthorized",{status:401});
+ if(new URL(request.url).hostname!=="bot.internal" || request.headers.get("x-scangem-bootstrap")!=="1") return new Response("Forbidden",{status:403});
  if(this.env.BOT_DRY_RUN!=="true") return new Response("Dry run required",{status:409});
- if(await this.state.storage.get("bot-dry-run")) return new Response("Already initialized",{status:409});
+ if(await this.state.storage.get("bootstrap-complete")) return Response.json({ok:true,initialized:true});
  let incoming;try{incoming=await request.json();}catch{return new Response("Invalid JSON",{status:400});}
  if(!incoming||!Array.isArray(incoming.picks)||!Array.isArray(incoming.subscribers)||!Number.isSafeInteger(incoming.lastUpdateId)||incoming.lastUpdateId<0) return new Response("Invalid state",{status:400});
- await this.state.storage.put("bot-dry-run",incoming);
+ await this.state.storage.transaction(async txn=>{if(await txn.get("bootstrap-complete")) return;await txn.put("bot-dry-run",incoming);await txn.put("bootstrap-complete",true);});
  return Response.json({ok:true,picks:incoming.picks.length,subscribers:incoming.subscribers.length});
  }
  if(request.method!=="POST") return new Response("Method not allowed",{status:405});
