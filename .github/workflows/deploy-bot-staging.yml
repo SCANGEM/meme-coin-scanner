@@ -38,7 +38,7 @@ jobs:
           test -n "$TELEGRAM_BOT_TOKEN"
           test -n "$TELEGRAM_CHAT_ID"
           jq -n --arg token "$TELEGRAM_BOT_TOKEN" --arg chat "$TELEGRAM_CHAT_ID" '{TELEGRAM_BOT_TOKEN:$token,TELEGRAM_CHAT_ID:$chat}' > /tmp/scangem-secrets.json
-          npx --no-install wrangler secret bulk /tmp/scangem-secrets.json --name scangem-bot-staging
+          npx --yes --package wrangler@4 wrangler secret bulk /tmp/scangem-secrets.json --name scangem-bot-staging
           rm -f /tmp/scangem-secrets.json
       - name: Import current bot state once
         env:
