@@ -80,6 +80,14 @@ jobs:
           console.log("MadeOnSol source status",JSON.stringify(r.sources));
           if(r.sources.bundle==="upstream_error"||r.sources.bundle==="unavailable")process.exit(1);
           '
+      - name: Verify MadeOnSol through Cloudflare runtime
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          set -eu
+          curl --fail --silent --show-error --max-time 25 -X POST -H "Authorization: Bearer $BOT_TOKEN" "https://scangem-bot-staging.gbadegesinstephen620.workers.dev/diagnostics/madeon" > /tmp/madeon-runtime.json
+          node -e "const d=require('/tmp/madeon-runtime.json');console.log(JSON.stringify({configured:d.configured,sources:d.sources,bundleEvidence:d.bundleEvidence,riskEvidence:d.riskEvidence,dryRun:d.dryRun}));if(d.configured!==true||d.sources?.bundle!=='ok'||d.bundleEvidence!==true||d.dryRun!==true)process.exit(1);if(d.sources.risk==='ok'&&d.riskEvidence!==true)process.exit(1)"
+          rm -f /tmp/madeon-runtime.json
       - name: Verify Telegram credentials without sending alerts
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
