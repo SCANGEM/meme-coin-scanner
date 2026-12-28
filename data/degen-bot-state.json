@@ -5,6 +5,29 @@
   ],
   "picks": [
     {
+      "key": "solana:7c7ztkgreyr7fyyqqdek2ehfnmyjjydqezbtcymspump",
+      "chain": "solana",
+      "address": "7c7ztKGreYR7fYyQQDeK2EHFNmyJjydqeZBtcymSpump",
+      "symbol": "MEOWZILLA",
+      "name": "Meowzilla",
+      "url": "https://dexscreener.com/solana/cx6rbzrxjmy7wuenxzyuq9stqdnafebr4ruampdrrlyf",
+      "pickedAt": 1798418458779,
+      "pickPrice": 0.001141,
+      "pickLiq": 72045.18,
+      "peak": 0.001141,
+      "last": {
+        "price": 0.001141,
+        "liq": 72045.18,
+        "mcap": 1141132
+      },
+      "score": 84,
+      "base": {
+        "creatorBal": 0,
+        "top10": 21.15960846396184
+      },
+      "status": "mon"
+    },
+    {
       "key": "solana:asbipputvr3df1nhfc6xzpatdxyjmmkyvg8za2b9bjud",
       "chain": "solana",
       "address": "ASbipPUTvR3dF1NhFC6xZPAtDXyjMMKYvG8zA2b9BJUd",
@@ -16,10 +39,10 @@
       "pickLiq": 19457.62,
       "peak": 0.00008289,
       "last": {
-        "price": 0.00005269,
-        "liq": 15807.06,
-        "mcap": 52695,
-        "at": 1798405124300
+        "price": 0.00003284,
+        "liq": 12422.22,
+        "mcap": 32848,
+        "at": 1798418454268
       },
       "score": 83,
       "base": {
@@ -28,8 +51,9 @@
       },
       "status": "sell",
       "sent": {
-        "peak": 1798405124300,
-        "pick": 1798405124300
+        "peak": 1798418454268,
+        "pick": 1798418454268,
+        "liq": 1798418454268
       }
     },
     {
@@ -44,10 +68,10 @@
       "pickLiq": 65813.56,
       "peak": 0.0003736,
       "last": {
-        "price": 0.000001217,
-        "liq": 1283.58,
-        "mcap": 1217,
-        "at": 1798405124535
+        "price": 0.000001188,
+        "liq": 1254.6,
+        "mcap": 1189,
+        "at": 1798418454504
       },
       "score": 73,
       "base": {
@@ -56,9 +80,9 @@
       },
       "status": "sell",
       "sent": {
-        "liq": 1798405124535,
-        "peak": 1798405124535,
-        "pick": 1798405124535
+        "liq": 1798418454504,
+        "peak": 1798418454504,
+        "pick": 1798418454504
       }
     },
     {
@@ -73,10 +97,10 @@
       "pickLiq": 46028.07,
       "peak": 0.0004751,
       "last": {
-        "price": 0.000002227,
-        "liq": 2339.7,
-        "mcap": 2227,
-        "at": 1798405124751
+        "price": 0.00000225,
+        "liq": 2353.12,
+        "mcap": 2250,
+        "at": 1798418454731
       },
       "score": 92,
       "base": {
@@ -85,9 +109,9 @@
       },
       "status": "sell",
       "sent": {
-        "liq": 1798405124751,
-        "peak": 1798405124751,
-        "pick": 1798405124751
+        "liq": 1798418454731,
+        "peak": 1798418454731,
+        "pick": 1798418454731
       }
     },
     {
@@ -102,10 +126,10 @@
       "pickLiq": 30173.61,
       "peak": 0.0002228,
       "last": {
-        "price": 0.000001167,
-        "liq": 1231.38,
-        "mcap": 1167,
-        "at": 1798405124976
+        "price": 0.00000116,
+        "liq": 1224.56,
+        "mcap": 1160,
+        "at": 1798418454956
       },
       "score": 92,
       "base": {
@@ -114,9 +138,9 @@
       },
       "status": "sell",
       "sent": {
-        "liq": 1798405124976,
-        "peak": 1798405124976,
-        "pick": 1798405124976
+        "liq": 1798418454956,
+        "peak": 1798418454956,
+        "pick": 1798418454956
       }
     },
     {
@@ -131,10 +155,10 @@
       "pickLiq": 11931.66,
       "peak": 0.00003602,
       "last": {
-        "price": 0.00000182,
-        "liq": 1876.58,
-        "mcap": 1817,
-        "at": 1798405125318
+        "price": 0.000001645,
+        "liq": 1722.85,
+        "mcap": 1643,
+        "at": 1798418455178
       },
       "score": 84,
       "base": {
@@ -143,9 +167,9 @@
       },
       "status": "sell",
       "sent": {
-        "liq": 1798405125318,
-        "peak": 1798405125318,
-        "pick": 1798405125318
+        "liq": 1798418455178,
+        "peak": 1798418455178,
+        "pick": 1798418455178
       }
     },
     {
@@ -160,10 +184,10 @@
       "pickLiq": 10138.91,
       "peak": 0.00002934,
       "last": {
-        "price": 0.00001367,
-        "liq": 6646.44,
-        "mcap": 13667,
-        "at": 1798405125714
+        "price": 0.00002838,
+        "liq": 9979.18,
+        "mcap": 28365,
+        "at": 1798418455438
       },
       "score": 72,
       "base": {
@@ -612,7 +636,7 @@
       }
     }
   ],
-  "lastPickAt": 1798389457503,
+  "lastPickAt": 1798418458779,
   "recentKeys": [
     "solana:c2mumlpuxap7ttsuxnuypg41bphvrnrmzdkfn79xpump",
     "solana:7rruhfq2zfdphom65wdecgn2fzgusz4ezrpt5jynpump",
@@ -791,6 +815,11 @@
     "solana:asbipputvr3df1nhfc6xzpatdxyjmmkyvg8za2b9bjud",
     "bsc:0xfb6e8006fffc30732f397999c6ccbdf905987777",
     "solana:7rr31uurbcfkzlrhcnbh9cmwe4xzjdzhrfwaymqdpump",
-    "bsc:0xb90a13d1c564e27e692f7688096f017a0d817777"
+    "bsc:0xb90a13d1c564e27e692f7688096f017a0d817777",
+    "solana:cashuercrgxqnhk9mu1pa8dfres492bzl7guubf5ltsp",
+    "solana:grrpzojvkagi9wpkdlngfdj6pfaokvckrpynf973pump",
+    "solana:hpcem74tn4lntfwldajk5tnc8umqj28uxpbzuq2chsm8",
+    "solana:9ttptmuhgyrrxpgd51mlk4359yjl3aiqjflsqcqfpump",
+    "solana:7c7ztkgreyr7fyyqqdek2ehfnmyjjydqezbtcymspump"
   ]
 }
