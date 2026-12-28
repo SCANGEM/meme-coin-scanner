@@ -264,7 +264,7 @@ async function pick(state,env){
   state.picks.unshift({key:t.key, chain:t.chain, address:t.address, symbol:t.symbol, name:t.name, url:t.url, pickedAt:Date.now(), pickPrice:t.price, pickLiq:t.liq, peak:t.price, last:{price:t.price, liq:t.liq, mcap:t.mcap}, score:r.score, base:r.base, forensics:r.forensics, status:"mon"});
   state.lastPickAt = Date.now();
   const lines = [...r.good.map(m => "✅ " + esc(m)), ...r.warn.map(m => "⚠️ " + esc(m)), ...r.bad.map(m => "❌ " + esc(m))].slice(0, 10).join("\n");
-  const forensicLine = r.forensics ? "\\n\\nLaunch forensics: "+esc(r.forensics.coverage)+" coverage; bundle held "+esc(String(r.forensics.evidence.bundleHeldPct))+"%. "+(r.forensics.missing.length?"Missing: "+esc(r.forensics.missing.join(", ")):"") : "";
+  const forensicLine = r.forensics ? "\n\nLaunch forensics: "+esc(r.forensics.coverage)+" coverage; bundle held "+esc(String(r.forensics.evidence.bundleHeldPct))+"%. "+(r.forensics.missing.length?"Missing: "+esc(r.forensics.missing.join(", ")):"") : "";
   await broadcast(state,
     `🔥 <b>Scanner pick: $${esc(t.symbol)}</b> · ${esc(t.name)}\n${chainName(t.chain)} · Score <b>${r.score}/100</b>\n\n<b>CA</b> (tap to copy)\n<code>${esc(t.address)}</code>\n\nPrice ${price(t.price)} · MC ${fmt(t.mcap)} · Liq ${fmt(t.liq)}\n${r.dep ? "Deployer: " + r.dep + "\n" : ""}\n<b>Why I picked it</b>\n${lines}\n\nHope say you go dey so you can sell at the right time. I'll keep monitoring and alert you if I see a bad move.\n\n<i>Not financial advice. A pick is a screen result, not a promise. DYOR.</i>`,
     [[{text:"Check it on the website", url:siteLink(t.chain, t.address)}]]);
