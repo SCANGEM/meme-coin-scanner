@@ -40,8 +40,7 @@ jobs:
           set -eu
           test -n "$TELEGRAM_BOT_TOKEN"
           test -n "$TELEGRAM_CHAT_ID"
-          test -n "$MADEONSOL_KEY"
-          jq -n --arg token "$TELEGRAM_BOT_TOKEN" --arg chat "$TELEGRAM_CHAT_ID" --arg made "$MADEONSOL_KEY" '{TELEGRAM_BOT_TOKEN:$token,TELEGRAM_CHAT_ID:$chat,MADEONSOL_KEY:$made}' > /tmp/scangem-secrets.json
+          jq -n --arg token "$TELEGRAM_BOT_TOKEN" --arg chat "$TELEGRAM_CHAT_ID" --arg made "$MADEONSOL_KEY" '{TELEGRAM_BOT_TOKEN:$token,TELEGRAM_CHAT_ID:$chat} + (if $made == "" then {} else {MADEONSOL_KEY:$made} end)' > /tmp/scangem-secrets.json
           npx --yes --package wrangler@4 wrangler secret bulk /tmp/scangem-secrets.json --name scangem-bot-staging
           rm -f /tmp/scangem-secrets.json
       - name: Import current bot state once
