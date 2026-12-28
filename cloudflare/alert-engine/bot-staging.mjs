@@ -238,7 +238,7 @@ async function pick(state,env){
   console.log(`Scanned ${rows.length} tokens, ${cands.length} candidates.`);
   let best = null;
   for (const t of cands) {
-    try { const r = await deepCheck(t); if(!r.hard.length && r.score>=PICK_MIN_SCORE && t.chain==="solana"){ const f=await forensics.inspect(t.address); r.forensics=f; if(f.reject) r.hard.push(...f.reasons.map(x=>x.detail)); else { r.score=Math.max(0,r.score-f.penalty); r.warn.push(...f.reasons.map(x=>x.detail)); if(f.coverage!=="available") r.warn.push("Launch forensics incomplete: "+f.missing.join(", ")); } } console.log(t.symbol, t.chain, r.score, r.hard.join(",")); if (!r.hard.length && r.score >= PICK_MIN_SCORE && (!best || r.score > best.r.score)) best = {t, r};
+    try { const r = await deepCheck(t); if(!r.hard.length && r.score>=PICK_MIN_SCORE && t.chain==="solana"){ const f=await forensics.inspect(t.address); r.forensics=f; console.log("MadeOnSol",t.symbol,JSON.stringify(f.sources),f.coverage,"reject",f.reject); if(f.reject) r.hard.push(...f.reasons.map(x=>x.detail)); else { r.score=Math.max(0,r.score-f.penalty); r.warn.push(...f.reasons.map(x=>x.detail)); if(f.coverage!=="available") r.warn.push("Launch forensics incomplete: "+f.missing.join(", ")); } } console.log(t.symbol, t.chain, r.score, r.hard.join(",")); if (!r.hard.length && r.score >= PICK_MIN_SCORE && (!best || r.score > best.r.score)) best = {t, r};
     state.recentKeys = [...(state.recentKeys || []), t.key].slice(-200);
     } catch(e) { console.log(t.symbol, "check failed:", e.message); }
     
