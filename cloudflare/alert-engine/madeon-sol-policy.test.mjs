@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { assessLaunch } from "./madeon-sol-policy.mjs";
+test("reject concentrated bundle",()=>assert.equal(assessLaunch({bundleHeldPct:18}).reject,true));
+test("reject same slot above five",()=>assert.equal(assessLaunch({bundleHeldPct:6,sameSlot:true}).reject,true));
+test("missing data never implies safety",()=>{const r=assessLaunch({});assert.equal(r.coverage,"partial");assert.ok(r.missing.length>0);});
+test("wallet denominator cannot be zero",()=>assert.ok(assessLaunch({wallets:{total:0,bundlers:4}}).missing.includes("wallet_classification")));
+test("prior launches alone are not proof of rugs",()=>assert.equal(assessLaunch({deployer:{priorLaunches:12}}).reject,false));
+test("verified rug evidence rejects",()=>assert.equal(assessLaunch({deployer:{verifiedRugs:1}}).reject,true));
+test("penalties accumulate",()=>assert.equal(assessLaunch({bundleHeldPct:8,riskScore:30,riskBand:"caution",wallets:{total:10,bundlers:1,dumpers:5}}).penalty,30));
