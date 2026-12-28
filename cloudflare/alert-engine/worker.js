@@ -1506,7 +1506,7 @@ export default {
       async function read(path){
         try{
           const res=await fetch("https://madeonsol.com/api/v1/tokens/"+encodeURIComponent(mint)+"/"+path,{headers:{Authorization:"Bearer "+env.MADEONSOL_KEY,Accept:"application/json"},signal:AbortSignal.timeout(8000)});
-          if(!res.ok) return {status:res.status===429?"rate_limited":res.status===403?"tier_unavailable":"upstream_error"};
+          if(!res.ok) return {status:res.status===401?"authentication_failed":res.status===403?"forbidden_or_tier_unavailable":res.status===404?"not_found":res.status===429?"rate_limited":"upstream_error",httpStatus:res.status};
           return {status:"ok",data:await res.json()};
         }catch{return {status:"unavailable"};}
       }
@@ -1515,8 +1515,8 @@ export default {
       const raw=bundle?.held_pct_of_supply;
       const pct=typeof raw==="number"&&raw>=0&&raw<=1?raw*100:null;
       const score=r.data?.score;
-      const data={ok:b.status==="ok"||r.status==="ok",sources:{bundle:b.status,risk:r.status},bundlePct:pct,riskScore:typeof score==="number"?score:null,riskBand:typeof r.data?.band==="string"?r.data.band.slice(0,40):null};
-      if(data.ok){if(cache.size>=200) cache.delete(cache.keys().next().value);cache.set(mint,{at:now,data});}
+      const data={ok:b.status==="ok"||r.status==="ok",sources:{bundle:b.status,risk:r.status},upstreamStatus:{bundle:b.httpStatus??null,risk:r.httpStatus??null},bundlePct:pct,riskScore:typeof score==="number"?score:null,riskBand:typeof r.data?.band==="string"?r.data.band.slice(0,40):null};
+      if(b.status==="ok" && pct!==null){if(cache.size>=200) cache.delete(cache.keys().next().value);cache.set(mint,{at:now,data});}
       return reply(data,data.ok?200:503);
     }
 
