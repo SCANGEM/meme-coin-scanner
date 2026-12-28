@@ -72,7 +72,7 @@ async function handleCommands(state){
     } else if (cmd === "/status") {
       const live = state.picks.filter(p => p.status !== "done");
       const lines = live.length ? live.map(p => `• <b>$${esc(p.symbol)}</b> (${chainName(p.chain)}) ${pct((p.last.price / p.pickPrice - 1) * 100)} since pick${p.status === "sell" ? " · SELL ALERT sent" : ""}\n<code>${esc(p.address)}</code>`).join("\n\n") : "No tokens under monitoring right now. I'll send a pick when one passes every check.";
-      await tg("sendMessage", {chat_id:chat, parse_mode:"HTML", disable_web_page_preview:true, text:`<b>Monitoring</b>\n\n${lines}`});
+      await tg("sendMessage", {chat_id:chat, parse_mode:"HTML", disable_web_page_preview:true, text:`<b>Monitoring</b>\n\n${lines}${forensicLine}`});
     }
   }
 }
@@ -238,8 +238,24 @@ async function pick(state,env){
   console.log(`Scanned ${rows.length} tokens, ${cands.length} candidates.`);
   let best = null;
   for (const t of cands) {
-    try { const r = await deepCheck(t); if(!r.hard.length && r.score>=PICK_MIN_SCORE && t.chain==="solana"){ const f=await forensics.inspect(t.address); r.forensics=f; console.log("MadeOnSol",t.symbol,JSON.stringify(f.sources),f.coverage,"reject",f.reject); if(f.reject) r.hard.push(...f.reasons.map(x=>x.detail)); else { r.score=Math.max(0,r.score-f.penalty); r.warn.push(...f.reasons.map(x=>x.detail)); if(f.coverage!=="available") r.warn.push("Launch forensics incomplete: "+f.missing.join(", ")); } } console.log(t.symbol, t.chain, r.score, r.hard.join(",")); if (!r.hard.length && r.score >= PICK_MIN_SCORE && (!best || r.score > best.r.score)) best = {t, r};
-    state.recentKeys = [...(state.recentKeys || []), t.key].slice(-200);
+    try {
+      const r = await deepCheck(t);
+      if (!r.hard.length && r.score >= PICK_MIN_SCORE && t.chain === "solana") {
+        const f = await forensics.inspect(t.address);
+        r.forensics = f;
+        state.lastForensics = {at:new Date().toISOString(), sources:f.sources, coverage:f.coverage};
+        console.log("MadeOnSol",t.symbol,JSON.stringify(f.sources),f.coverage,"reject",f.reject);
+        if (f.sources.bundle !== "ok" || f.evidence.bundleHeldPct === null) r.hard.push("Launch bundle evidence unavailable");
+        if (f.reject) r.hard.push(...f.reasons.map(x=>x.detail));
+        else {
+          r.score = Math.max(0,r.score-f.penalty);
+          r.warn.push(...f.reasons.map(x=>x.detail));
+          if (f.coverage !== "available") r.warn.push("Launch forensics incomplete: "+f.missing.join(", "));
+        }
+      }
+      console.log(t.symbol,t.chain,r.score,r.hard.join(","));
+      if (!r.hard.length && r.score >= PICK_MIN_SCORE && (!best || r.score > best.r.score)) best={t,r};
+      state.recentKeys=[...(state.recentKeys||[]),t.key].slice(-200);
     } catch(e) { console.log(t.symbol, "check failed:", e.message); }
     
   }
@@ -248,6 +264,7 @@ async function pick(state,env){
   state.picks.unshift({key:t.key, chain:t.chain, address:t.address, symbol:t.symbol, name:t.name, url:t.url, pickedAt:Date.now(), pickPrice:t.price, pickLiq:t.liq, peak:t.price, last:{price:t.price, liq:t.liq, mcap:t.mcap}, score:r.score, base:r.base, forensics:r.forensics, status:"mon"});
   state.lastPickAt = Date.now();
   const lines = [...r.good.map(m => "✅ " + esc(m)), ...r.warn.map(m => "⚠️ " + esc(m)), ...r.bad.map(m => "❌ " + esc(m))].slice(0, 10).join("\n");
+  const forensicLine = r.forensics ? "\\n\\nLaunch forensics: "+esc(r.forensics.coverage)+" coverage; bundle held "+esc(String(r.forensics.evidence.bundleHeldPct))+"%. "+(r.forensics.missing.length?"Missing: "+esc(r.forensics.missing.join(", ")):"") : "";
   await broadcast(state,
     `🔥 <b>Scanner pick: $${esc(t.symbol)}</b> · ${esc(t.name)}\n${chainName(t.chain)} · Score <b>${r.score}/100</b>\n\n<b>CA</b> (tap to copy)\n<code>${esc(t.address)}</code>\n\nPrice ${price(t.price)} · MC ${fmt(t.mcap)} · Liq ${fmt(t.liq)}\n${r.dep ? "Deployer: " + r.dep + "\n" : ""}\n<b>Why I picked it</b>\n${lines}\n\nHope say you go dey so you can sell at the right time. I'll keep monitoring and alert you if I see a bad move.\n\n<i>Not financial advice. A pick is a screen result, not a promise. DYOR.</i>`,
     [[{text:"Check it on the website", url:siteLink(t.chain, t.address)}]]);
@@ -265,7 +282,7 @@ export class BotState {
  async fetch(request){
  if(new URL(request.url).pathname==="/health" && request.method==="GET"){
  const last=await this.state.storage.get("last-run");
- return Response.json({ok:!!last?.ok,dryRun:this.env.BOT_DRY_RUN!=="false",lastRun:last?.at||null,scanAt:last?.scan?.at||null,scanned:last?.scan?.tokens??null},{status:last?.ok?200:503,headers:{"cache-control":"no-store"}});
+ return Response.json({ok:!!last?.ok,dryRun:this.env.BOT_DRY_RUN!=="false",lastRun:last?.at||null,scanAt:last?.scan?.at||null,scanned:last?.scan?.tokens??null,forensics:last?.forensics??null},{status:last?.ok?200:503,headers:{"cache-control":"no-store"}});
  }
  if(new URL(request.url).pathname==="/bootstrap" && request.method==="POST"){
  if(new URL(request.url).hostname!=="bot.internal" || request.headers.get("x-scangem-bootstrap")!=="1") return new Response("Forbidden",{status:403});
@@ -285,7 +302,7 @@ export class BotState {
  try{
  await runBot(this.env,state);
  await this.state.storage.put(key,state);
- await this.state.storage.put("last-run",{at:new Date().toISOString(),ok:true,dryRun,candidates:state.picks.length,scan:state.lastScan});
+ await this.state.storage.put("last-run",{at:new Date().toISOString(),ok:true,dryRun,candidates:state.picks.length,scan:state.lastScan,forensics:state.lastForensics||null});
  return Response.json({ok:true,dryRun});
  }catch(e){
  console.error("Bot run failed",String(e));
