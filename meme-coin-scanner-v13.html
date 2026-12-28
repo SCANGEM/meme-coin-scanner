@@ -4020,7 +4020,25 @@ async function assessCandidate(t){
   else if (t.liq < 5000) warn.push(`Thin liquidity: ${fmt(t.liq)}`);
   const tx24 = t.tx.h24 ? t.tx.h24.b + t.tx.h24.s : 0;
   if (tx24 > 0 && f.holders && tx24 / f.holders > 20) warn.push("Volume/transactions high relative to holder count");
-  unknown.push("Bundle and funding-cluster checks are not available from these sources");
+  if(t.chain==="solana"){
+    try{
+      const response=await fetch("https://scangem-alert-engine.gbadegesinstephen620.workers.dev/madeonsol-check?mint="+encodeURIComponent(t.address),{signal:AbortSignal.timeout(12000)});
+      const ms=await response.json();
+      if(!response.ok||!ms.ok) throw new Error("provider unavailable");
+      if(ms.bundlePct!=null){
+        if(ms.bundlePct>15) hard.push("MadeOnSol: bundled wallets still hold "+ms.bundlePct.toFixed(1)+"% of supply");
+        else if(ms.bundlePct>5) warn.push("MadeOnSol: bundled wallets still hold "+ms.bundlePct.toFixed(1)+"% of supply");
+        else good.push("MadeOnSol: reported bundled holdings "+ms.bundlePct.toFixed(1)+"%");
+      } else unknown.push("MadeOnSol bundle holdings unavailable");
+      if(ms.riskScore!=null){
+        warn.push("MadeOnSol risk score: "+ms.riskScore+"/100"+(ms.riskBand?" ("+ms.riskBand+")":""));
+        if(ms.riskScore>=75) hard.push("MadeOnSol reports elevated launch risk ("+ms.riskScore+"/100)");
+      } else unknown.push("MadeOnSol risk score unavailable for this plan");
+      if(ms.sources.bundle!=="ok"||ms.sources.risk!=="ok") unknown.push("MadeOnSol coverage incomplete");
+    }catch{unknown.push("MadeOnSol launch intelligence unavailable");}
+    unknown.push("MadeOnSol wallet classification and funding clusters not verified");
+  } else unknown.push("Bundle and funding-cluster checks unavailable");
+
   const secIncomplete = f.securitySource === "none" || f.mint === "unknown" || (t.chain === "solana" && (f.freeze === "unknown" || f.ext === "unknown")) || unknown.some(u => /Honeypot status unknown|Blacklist status unknown|tax can be modified is unknown/.test(u));
   const meth = methodologyScore(t, f, hard);
   return {t, hard, warn:[...new Set(warn)], unknown:[...new Set(unknown)], good, f, meth, secIncomplete, momentum:momentumSignal(t), dep, at:Date.now()};
