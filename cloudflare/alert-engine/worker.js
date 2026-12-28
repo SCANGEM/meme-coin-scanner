@@ -1482,6 +1482,44 @@ export default {
     }
 
 
+    if (url.pathname === "/madeonsol-check" && request.method === "OPTIONS") {
+      return new Response(null,{status:204,headers:corsHeaders(request.headers.get("Origin"))});
+    }
+    if (url.pathname === "/madeonsol-check" && request.method === "GET") {
+      const origin=request.headers.get("Origin");
+      const reply=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{...corsHeaders(origin),"Content-Type":"application/json","Cache-Control":"no-store"}});
+      if(origin && origin!==SITE_ORIGIN) return reply({ok:false,error:"Origin not allowed"},403);
+      if(!env.MADEONSOL_KEY) return reply({ok:false,status:"unconfigured"},503);
+      const mint=(url.searchParams.get("mint")||"").trim();
+      if(!validSolanaAddress(mint)) return reply({ok:false,error:"Invalid mint"},400);
+      const client=request.headers.get("CF-Connecting-IP")||"unknown";
+      const now=Date.now();
+      if(!globalThis.madeonRate) globalThis.madeonRate=new Map();
+      if(!globalThis.madeonCache) globalThis.madeonCache=new Map();
+      const cache=globalThis.madeonCache, rates=globalThis.madeonRate;
+      const hit=cache.get(mint);
+      if(hit && now-hit.at<60000) return reply(hit.data);
+      if(rates.size>500) for(const [k,v] of rates) if(now-v.at>60000) rates.delete(k);
+      const rate=rates.get(client);
+      if(rate && now-rate.at<60000 && rate.n>=12) return reply({ok:false,status:"rate_limited"},429);
+      rates.set(client,rate&&now-rate.at<60000?{at:rate.at,n:rate.n+1}:{at:now,n:1});
+      async function read(path){
+        try{
+          const res=await fetch("https://madeonsol.com/api/v1/tokens/"+encodeURIComponent(mint)+"/"+path,{headers:{Authorization:"Bearer "+env.MADEONSOL_KEY,Accept:"application/json"},signal:AbortSignal.timeout(8000)});
+          if(!res.ok) return {status:res.status===429?"rate_limited":res.status===403?"tier_unavailable":"upstream_error"};
+          return {status:"ok",data:await res.json()};
+        }catch{return {status:"unavailable"};}
+      }
+      const [b,r]=await Promise.all([read("bundle"),read("risk")]);
+      const bundle=b.data?.bundle;
+      const raw=bundle?.held_pct_of_supply;
+      const pct=typeof raw==="number"&&raw>=0&&raw<=1?raw*100:null;
+      const score=r.data?.score;
+      const data={ok:b.status==="ok"||r.status==="ok",sources:{bundle:b.status,risk:r.status},bundlePct:pct,riskScore:typeof score==="number"?score:null,riskBand:typeof r.data?.band==="string"?r.data.band.slice(0,40):null};
+      if(data.ok){if(cache.size>=200) cache.delete(cache.keys().next().value);cache.set(mint,{at:now,data});}
+      return reply(data,data.ok?200:503);
+    }
+
     if (url.pathname === "/helius-pump-history" && request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: corsHeaders(request.headers.get("Origin")) });
     }
