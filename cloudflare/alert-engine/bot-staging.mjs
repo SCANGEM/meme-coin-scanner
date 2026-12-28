@@ -1,3 +1,4 @@
+import { createMadeOnSol } from "./madeon-sol-client.mjs";
 // Staging only. Not connected to production.
 async function runBot(env,state){
 const TOKEN = env.TELEGRAM_BOT_TOKEN;
@@ -225,7 +226,8 @@ async function monitor(state){
 }
 
 /* ---------- Pick ---------- */
-async function pick(state){
+async function pick(state,env){
+  const forensics=createMadeOnSol(env);
   const rows = await scan();
   state.lastScan = {at:new Date().toISOString(),tokens:rows.length};
   const active = state.picks.filter(p => p.status !== "done").length;
@@ -236,14 +238,14 @@ async function pick(state){
   console.log(`Scanned ${rows.length} tokens, ${cands.length} candidates.`);
   let best = null;
   for (const t of cands) {
-    try { const r = await deepCheck(t); console.log(t.symbol, t.chain, r.score, r.hard.join(",")); if (!r.hard.length && r.score >= PICK_MIN_SCORE && (!best || r.score > best.r.score)) best = {t, r};
+    try { const r = await deepCheck(t); if(!r.hard.length && r.score>=PICK_MIN_SCORE && t.chain==="solana"){ const f=await forensics.inspect(t.address); r.forensics=f; if(f.reject) r.hard.push(...f.reasons.map(x=>x.detail)); else { r.score=Math.max(0,r.score-f.penalty); r.warn.push(...f.reasons.map(x=>x.detail)); if(f.coverage!=="available") r.warn.push("Launch forensics incomplete: "+f.missing.join(", ")); } } console.log(t.symbol, t.chain, r.score, r.hard.join(",")); if (!r.hard.length && r.score >= PICK_MIN_SCORE && (!best || r.score > best.r.score)) best = {t, r};
     state.recentKeys = [...(state.recentKeys || []), t.key].slice(-200);
     } catch(e) { console.log(t.symbol, "check failed:", e.message); }
     
   }
   if (!best) return console.log("No token passed every check this run.");
   const {t, r} = best;
-  state.picks.unshift({key:t.key, chain:t.chain, address:t.address, symbol:t.symbol, name:t.name, url:t.url, pickedAt:Date.now(), pickPrice:t.price, pickLiq:t.liq, peak:t.price, last:{price:t.price, liq:t.liq, mcap:t.mcap}, score:r.score, base:r.base, status:"mon"});
+  state.picks.unshift({key:t.key, chain:t.chain, address:t.address, symbol:t.symbol, name:t.name, url:t.url, pickedAt:Date.now(), pickPrice:t.price, pickLiq:t.liq, peak:t.price, last:{price:t.price, liq:t.liq, mcap:t.mcap}, score:r.score, base:r.base, forensics:r.forensics, status:"mon"});
   state.lastPickAt = Date.now();
   const lines = [...r.good.map(m => "✅ " + esc(m)), ...r.warn.map(m => "⚠️ " + esc(m)), ...r.bad.map(m => "❌ " + esc(m))].slice(0, 10).join("\n");
   await broadcast(state,
@@ -255,7 +257,7 @@ async function pick(state){
 state.subscribers ||= []; state.picks ||= [];
 if(env.BOT_DRY_RUN === "false") await handleCommands(state);
 await monitor(state);
-await pick(state);
+await pick(state,env);
 return state;
 }
 export class BotState {
