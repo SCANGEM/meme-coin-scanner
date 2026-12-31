@@ -3431,6 +3431,13 @@ async function deepCheck(t){
     {name:"Tools & verification",status:securityChecked?"checked":"unavailable",detail:securityChecked?`${safetySource} security data was queried; unavailable fields remain visible in the detailed evidence.`:"No supported contract-security provider is available for this chain."},
     {name:"Preserve capital",status:(t.liq>0 && t.mcap>0)?"partial":"unavailable",detail:(t.liq>0 && t.mcap>0)?`Liquidity ${fmt(t.liq)} and market cap ${fmt(t.mcap)} are available for sizing context; slippage, execution and personal stop-loss remain your responsibility.`:"Liquidity or market-cap data is missing, so entry-risk context is incomplete."}
   ];
+  if(t.chain==="solana" && dep?.wallet && /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(dep.wallet)){
+    try {
+      const sr=await fetch("https://scangem-alert-engine.gbadegesinstephen620.workers.dev/solscan-deployer-history?wallet="+encodeURIComponent(dep.wallet)+"&mint="+encodeURIComponent(t.address),{signal:AbortSignal.timeout(45000)});
+      const sd=await sr.json();
+      dep.solscanHistory=sr.ok&&sd.ok?sd:{error:sd.error||"Solscan history unavailable"};
+    } catch(e){dep.solscanHistory={error:"Solscan history unavailable"};}
+  }
   const res = {score, confidence, verdict, coverage, good, warn, bad, hard, dep, base, earlyRetention, playbook};
   deepCache.set(t.key, {at:Date.now(), res});
   return res;
@@ -3597,7 +3604,7 @@ function depBlock(d){
   else line = `At least <b class="num">${d.count}</b> other launch${d.count > 1 ? "es" : ""} recorded. Holds <span class="num">${d.holdPct.toFixed(1)}%</span>.${d.best > 0 ? ` Best RugCheck token is at <b class="num">${fmt(d.best)}</b> market cap now.` : ""}`;
   const heliusLine = d.chain === "solana" ? (d.heliusStatus === "checked" || d.heliusStatus === "partial" ? `<div class="dim" style="font-size:11px;margin-top:5px">Helius Pump.fun scan: ${d.heliusCount} matching launches · ${d.heliusScanned} transactions scanned${d.heliusMoreHistory ? " · more history may remain" : ""}. Pump.fun coverage only; other launchpads may not be included.</div>` : `<div class="dim" style="font-size:11px;margin-top:5px">Helius Pump.fun history unavailable${d.heliusError ? " — " + esc(d.heliusError) : ""}; RugCheck records are shown where available.</div>`) : "";
   const link = d.wallet ? (d.chain === "solana" ? `https://solscan.io/account/${encodeURIComponent(d.wallet)}` : (checkLinks(d.chain, d.wallet)[0]?.[1] || "").replace("/token/", "/address/")) : "";
-  return `<div class="dep"><div class="h"><span>${d.chain === "solana" ? "RugCheck-reported creator · not independently verified" : "Deployer wallet"}${d.launchpad ? " · " + esc(d.launchpad) : ""}</span>${d.wallet ? `<a href="${safe(link)}" target="_blank" rel="noopener"><code>${esc(shortAddr(d.wallet))}</code> ↗</a>` : ""}</div>${line}${heliusLine}</div>`;
+  return `<div class="dep"><div class="h"><span>${d.chain === "solana" ? "RugCheck-reported creator · not independently verified" : "Deployer wallet"}${d.launchpad ? " · " + esc(d.launchpad) : ""}</span>${d.wallet ? `<a href="${safe(link)}" target="_blank" rel="noopener"><code>${esc(shortAddr(d.wallet))}</code> ↗</a>` : ""}</div>${line}${heliusLine}${d.solscanHistory ? (d.solscanHistory.error ? '<div style="margin-top:8px">Solscan verified history unavailable: '+esc(d.solscanHistory.error)+'</div>' : '<div style="margin-top:8px"><strong>Solscan-verified mint deployments ('+d.solscanHistory.launches.length+')</strong><div style="font-size:11px">Successful mint initialization signed by this wallet and matched to Solscan creator metadata. '+(d.solscanHistory.complete?'Scan exhausted.':'Partial scan; more may exist.')+' Market-cap peaks unavailable; not scored.</div>'+ (d.solscanHistory.launches.length?d.solscanHistory.launches.map(x=>'<div style="padding:8px 0;border-bottom:1px solid #8883"><strong>'+esc(x.symbol||x.name||"Unnamed token")+'</strong><div>Token: <code>'+esc(x.mint)+'</code></div><div>Peak market cap: Unverified / unavailable</div><a target="_blank" rel="noopener noreferrer" href="https://solscan.io/tx/'+encodeURIComponent(x.transaction)+'">View launch transaction ↗ <code>'+esc(shortAddr(x.transaction))+'</code></a></div>').join(""):'<div>No verified prior mints found in scanned pages.</div>')+'</div>') : ''}</div>`;
 }
 function pickCard(p){
   const L = p.last || {}, sincePick = p.pickPrice ? (L.price / p.pickPrice - 1) * 100 : null;
