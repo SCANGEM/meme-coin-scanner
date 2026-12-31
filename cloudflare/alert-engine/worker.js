@@ -1363,14 +1363,20 @@ async function solscanGet(path, params, key) {
   return body.data;
 }
 async function queryVerifiedDeployments(wallet,key,excludeMint) {
+  // Authenticate independently before attempting the protected transaction-history endpoint.
+  try { await solscanGet("account/detail",{address:wallet},key); }
+  catch(e){ e.stage="account-detail"; throw e; }
   const found = new Map(), cursors = new Set();
   let cursor = null, complete = false, pages = 0, truncated = false;
   for (; pages < 3; pages++) {
     const params = {address:wallet,encoding:"jsonParsed",status:true,limit:100};
     if(cursor) params.cursor=cursor;
-    const page = await solscanGet("account/transactions/enhanced",params,key);
-    if(!Array.isArray(page?.transactions)) throw new Error("Unexpected transaction schema");
-    for(const tx of page.transactions) {
+    let page;
+    try { page = await solscanGet("account/transactions/enhanced",params,key); }
+    catch(e){e.stage="transaction-history";throw e;}
+    const transactions=Array.isArray(page)?page:page?.transactions;
+    if(!Array.isArray(transactions)) throw new Error("Unexpected transaction schema");
+    for(const tx of transactions) {
       if(tx.meta?.err !== null) continue;
       const message=tx.transaction?.message;
       const keys=message?.accountKeys || [];
@@ -1386,6 +1392,7 @@ async function queryVerifiedDeployments(wallet,key,excludeMint) {
         found.set(mint,{mint,signature:sig});
       }
     }
+    if(Array.isArray(page)){truncated=true;pages++;break;}
     if(!page.cursor){complete=true;pages++;break;}
     if(cursors.has(String(page.cursor))) throw new Error("Repeated pagination cursor");
     cursor=String(page.cursor);cursors.add(cursor);
@@ -1395,10 +1402,10 @@ async function queryVerifiedDeployments(wallet,key,excludeMint) {
   for(const item of found.values()) {
     try {
       const m=await solscanGet("token/meta",{address:item.mint},key);
-      if(m?.address!==item.mint||m.creator!==wallet||m.create_tx!==item.signature) continue;
+      if(m?.address!==item.mint||m.creator!==wallet||m.tx_hash!==item.signature) continue;
       launches.push({mint:item.mint,symbol:typeof m.symbol==="string"?m.symbol.slice(0,30):"",name:typeof m.name==="string"?m.name.slice(0,80):"",transaction:item.signature,createdTime:Number(m.created_time)||null,peakMarketCap:null,marketCapStatus:"unverified",transactionUrl:"https://solscan.io/tx/"+item.signature});
     } catch(e) {
-      if(e.status===401||e.status===403||e.status===429) throw e;
+      if(e.status===401||e.status===403||e.status===429){e.stage="token-metadata";throw e;}
       // Metadata unavailable: omit the unverified candidate and mark partial.
       truncated=true;
     }
@@ -1434,7 +1441,7 @@ export default {
       if(count>=3)return reply({ok:false,error:"Try again later"},429);
       solscanHistoryRate.set(id,count+1);
       try{return reply({ok:true,...await cachedVerifiedDeployments(wallet,env.SOLSCAN_API_KEY,mint)});}
-      catch(e){return reply({ok:false,error:e.status===401||e.status===403?"Solscan authorization failed":e.status===429?"Solscan rate limit reached":"Solscan history unavailable"},502);}
+      catch(e){const stage=e.stage||"unknown";const auth=e.status===401||e.status===403;return reply({ok:false,error:auth?(stage==="account-detail"?"Solscan API key rejected or inactive (HTTP "+e.status+")":"Solscan endpoint access denied: "+stage+" (HTTP "+e.status+")"):e.status===429?"Solscan rate limit reached":"Solscan history unavailable ("+stage+")",stage},502);}
     }
 
 
