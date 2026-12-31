@@ -1344,9 +1344,99 @@ async function handleTelegramUpdate(update, env) {
   }
 }
 
+
+const solscanHistoryCache = new Map();
+const solscanHistoryPending = new Map();
+const solscanHistoryRate = new Map();
+const SOLSCAN_PROGRAMS = [
+  "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+  "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+];
+async function solscanGet(path, params, key) {
+  const url = new URL("https://pro-api.solscan.io/v2.0/" + path);
+  for (const [k,v] of Object.entries(params)) url.searchParams.set(k,String(v));
+  const r = await fetch(url,{headers:{token:key},signal:AbortSignal.timeout(10000)});
+  const body = await r.json().catch(()=>null);
+  if (!r.ok || !body || body.success !== true) {
+    const e = new Error("Solscan request failed"); e.status = r.status; throw e;
+  }
+  return body.data;
+}
+async function queryVerifiedDeployments(wallet,key,excludeMint) {
+  const found = new Map(), cursors = new Set();
+  let cursor = null, complete = false, pages = 0, truncated = false;
+  for (; pages < 3; pages++) {
+    const params = {address:wallet,encoding:"jsonParsed",status:true,limit:100};
+    if(cursor) params.cursor=cursor;
+    const page = await solscanGet("account/transactions/enhanced",params,key);
+    if(!Array.isArray(page?.transactions)) throw new Error("Unexpected transaction schema");
+    for(const tx of page.transactions) {
+      if(tx.meta?.err !== null) continue;
+      const message=tx.transaction?.message;
+      const keys=message?.accountKeys || [];
+      if(!keys.some(k=>typeof k==="object" && k.pubkey===wallet && k.signer===true)) continue;
+      const sig=tx.transaction?.signatures?.[0];
+      if(typeof sig!=="string" || !/^[1-9A-HJ-NP-Za-km-z]{64,88}$/.test(sig)) continue;
+      const ix=[...(message?.instructions||[]),...(tx.meta?.innerInstructions||[]).flatMap(x=>x.instructions||[])];
+      for(const x of ix) {
+        if(!SOLSCAN_PROGRAMS.includes(x.programId) || !["initializeMint","initializeMint2"].includes(x.parsed?.type)) continue;
+        const mint=x.parsed?.info?.mint;
+        if(!validSolanaAddress(mint)||mint===excludeMint||found.has(mint)) continue;
+        if(found.size>=10){truncated=true;break;}
+        found.set(mint,{mint,signature:sig});
+      }
+    }
+    if(!page.cursor){complete=true;pages++;break;}
+    if(cursors.has(String(page.cursor))) throw new Error("Repeated pagination cursor");
+    cursor=String(page.cursor);cursors.add(cursor);
+    if(truncated){pages++;break;}
+  }
+  const launches=[];
+  for(const item of found.values()) {
+    try {
+      const m=await solscanGet("token/meta",{address:item.mint},key);
+      if(m?.address!==item.mint||m.creator!==wallet||m.create_tx!==item.signature) continue;
+      launches.push({mint:item.mint,symbol:typeof m.symbol==="string"?m.symbol.slice(0,30):"",name:typeof m.name==="string"?m.name.slice(0,80):"",transaction:item.signature,createdTime:Number(m.created_time)||null,peakMarketCap:null,marketCapStatus:"unverified",transactionUrl:"https://solscan.io/tx/"+item.signature});
+    } catch(e) {
+      if(e.status===401||e.status===403||e.status===429) throw e;
+      // Metadata unavailable: omit the unverified candidate and mark partial.
+      truncated=true;
+    }
+  }
+  return {wallet,launches,complete:complete&&!truncated,pages,scope:"Solscan indexed SPL mint initializations; maximum 3 pages and 10 candidates. Peak market cap is not verified."};
+}
+async function cachedVerifiedDeployments(wallet,key,excludeMint) {
+  const cacheKey=wallet+":"+excludeMint, now=Date.now(), hit=solscanHistoryCache.get(cacheKey);
+  if(hit&&now-hit.at<3600000)return hit.data;
+  if(solscanHistoryPending.has(cacheKey))return solscanHistoryPending.get(cacheKey);
+  const task=queryVerifiedDeployments(wallet,key,excludeMint).then(data=>{
+    if(solscanHistoryCache.size>=100)solscanHistoryCache.delete(solscanHistoryCache.keys().next().value);
+    solscanHistoryCache.set(cacheKey,{at:Date.now(),data});return data;
+  }).finally(()=>solscanHistoryPending.delete(cacheKey));
+  solscanHistoryPending.set(cacheKey,task);return task;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    if(url.pathname==="/solscan-deployer-history" && request.method==="OPTIONS") return new Response(null,{status:204,headers:corsHeaders(request.headers.get("Origin"))});
+    if(url.pathname==="/solscan-deployer-history" && request.method==="GET"){
+      const origin=request.headers.get("Origin");
+      const reply=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{...corsHeaders(origin),"Cache-Control":"no-store"}});
+      if(origin&&origin!==SITE_ORIGIN)return reply({ok:false,error:"Origin not allowed"},403);
+      if(!env.SOLSCAN_API_KEY)return reply({ok:false,error:"Solscan key not configured"},503);
+      const wallet=url.searchParams.get("wallet"),mint=url.searchParams.get("mint");
+      if(!validSolanaAddress(wallet)||!validSolanaAddress(mint))return reply({ok:false,error:"Invalid address"},400);
+      const bucket=Math.floor(Date.now()/60000), id=wallet+":"+bucket;
+      if(solscanHistoryRate.size>500)for(const k of solscanHistoryRate.keys())if(!k.endsWith(":"+bucket))solscanHistoryRate.delete(k);
+      const count=solscanHistoryRate.get(id)||0;
+      if(count>=3)return reply({ok:false,error:"Try again later"},429);
+      solscanHistoryRate.set(id,count+1);
+      try{return reply({ok:true,...await cachedVerifiedDeployments(wallet,env.SOLSCAN_API_KEY,mint)});}
+      catch(e){return reply({ok:false,error:e.status===401||e.status===403?"Solscan authorization failed":e.status===429?"Solscan rate limit reached":"Solscan history unavailable"},502);}
+    }
+
 
     if (request.method === "GET" && url.pathname === "/health") {
       return json({
