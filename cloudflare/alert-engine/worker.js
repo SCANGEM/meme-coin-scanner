@@ -1402,7 +1402,7 @@ async function queryVerifiedDeployments(wallet,key,excludeMint) {
   for(const item of found.values()) {
     try {
       const m=await solscanGet("token/meta",{address:item.mint},key);
-      if(m?.address!==item.mint||m.creator!==wallet||m.tx_hash!==item.signature) continue;
+      if(m?.address!==item.mint||m.creator!==wallet||m.create_tx!==item.signature) continue;
       launches.push({mint:item.mint,symbol:typeof m.symbol==="string"?m.symbol.slice(0,30):"",name:typeof m.name==="string"?m.name.slice(0,80):"",transaction:item.signature,createdTime:Number(m.created_time)||null,peakMarketCap:null,marketCapStatus:"unverified",transactionUrl:"https://solscan.io/tx/"+item.signature});
     } catch(e) {
       if(e.status===401||e.status===403||e.status===429){e.stage="token-metadata";throw e;}
