@@ -16,16 +16,18 @@
       "pickLiq": 26197.7,
       "peak": 0.000147,
       "last": {
-        "price": 0.000147,
-        "liq": 26197.7,
-        "mcap": 147055
+        "price": 0.0001418,
+        "liq": 26302.74,
+        "mcap": 141813,
+        "at": 1798854190479
       },
       "score": 77,
       "base": {
         "creatorBal": 0,
         "top10": 23.89922802863692
       },
-      "status": "mon"
+      "status": "mon",
+      "sent": {}
     },
     {
       "key": "solana:3eqq5ih823kegagaftarwkedbc9akwmryjylqvntpump",
@@ -39,10 +41,10 @@
       "pickLiq": 8515.69,
       "peak": 0.00002165,
       "last": {
-        "price": 0.000001771,
-        "liq": 1699.77,
-        "mcap": 1769,
-        "at": 1798836434760
+        "price": 0.000001555,
+        "liq": 1523.55,
+        "mcap": 1553,
+        "at": 1798854190479
       },
       "score": 74,
       "base": {
@@ -51,9 +53,9 @@
       },
       "status": "sell",
       "sent": {
-        "liq": 1798836435049,
-        "peak": 1798836435049,
-        "pick": 1798836435049
+        "liq": 1798854190870,
+        "peak": 1798854190870,
+        "pick": 1798854190870
       }
     },
     {
@@ -68,10 +70,10 @@
       "pickLiq": 22938.19,
       "peak": 0.00009858,
       "last": {
-        "price": 0.00006754,
-        "liq": 22886.94,
-        "mcap": 65143,
-        "at": 1798836435322
+        "price": 0.00005385,
+        "liq": 19855.33,
+        "mcap": 51944,
+        "at": 1798854191110
       },
       "score": 77,
       "base": {
@@ -80,7 +82,7 @@
       },
       "status": "sell",
       "sent": {
-        "peak": 1798808499515,
+        "peak": 1798854191110,
         "pick": 1798777492340
       }
     },
@@ -552,8 +554,6 @@
   ],
   "lastPickAt": 1798836438385,
   "recentKeys": [
-    "solana:8fokarvwdburbttujlximugdba6noldvseqmi7inpump",
-    "solana:ecuqmj3d56khargyaft8xmacegv7hg8jqyhgdepwpump",
     "solana:jcwu6trgm6yyjatgkmqv8q3xxtkbts5cmuzaqoznpump",
     "bsc:0x5f262deb44c4d8ae133281c6578296cc00fe7777",
     "solana:8yrf4gqzel4eodebw8wgvablks66fnbncpenhjpzadm",
@@ -751,6 +751,8 @@
     "solana:6v5tq1gxj7gb9zbzmrpshntcydw6b3sftnswzgm6pump",
     "solana:fzxd8d9hzye3svxh9hgogm5fakwucgfcxc2djbcvpnf5",
     "solana:8sxxwbdybddgbt34pea2rj2l6vtvjupknedgdnzopump",
-    "solana:e4lgpw8arkebbcbtt4u25jjgtswsn1bwcmbmkhfjpump"
+    "solana:e4lgpw8arkebbcbtt4u25jjgtswsn1bwcmbmkhfjpump",
+    "bsc:0x10cf7284001b5f4e7c8557a82ed95763592d7777",
+    "ethereum:0xce83b10a1c85e737622f0766cb0833ce5aedb115"
   ]
 }
